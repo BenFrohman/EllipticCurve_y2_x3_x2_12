@@ -1,0 +1,12 @@
+name = "EllipticCurve_y2_x3_x2_12"
+version = "0.1.0"
+keywords = ["elliptic-curve", "point-count"]
+defaultTargets = ["EllipticCurve_y2_x3_x2_12"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.22.0"
+
+[[lean_lib]]
+name = "EllipticCurve_y2_x3_x2_12"

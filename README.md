@@ -1,2 +1,32 @@
 # EllipticCurve_y2_x3_x2_12
-Verified point counts and classical torsion for the elliptic curve y² = x³ + x² - 12 over F7 and F13. Standard Lean 4 toolchain scaffolding. No uncertified torsion claims.
+
+Verified point counts and classical torsion for the elliptic curve
+\[ E : y^2 = x^3 + x^2 - 12. \]
+
+## Verified facts
+
+- Over \(\mathbb{F}_7\): 8 points (including the point at infinity).
+- Over \(\mathbb{F}_{13}\): 16 points (including the point at infinity).
+- Discriminant \(\Delta = -61440 = -2^{12}\cdot 3\cdot 5\). Good reduction at both primes.
+- Rational torsion: \(E(\mathbb{Q})_{\mathrm{tors}} = \{\mathcal{O}, (2,0)\} \cong \mathbb{Z}/2\mathbb{Z}\).
+
+These counts correct earlier incorrect figures of 10 and 19. The reduction homomorphism and formal-group arguments that would make the torsion conclusion fully formal in Lean remain unformalized.
+
+## Toolchain
+
+Standard stack: elan + Lake + Lean 4.22.0 + Mathlib v4.22.0.
+
+```bash
+elan override set leanprover/lean4:v4.22.0
+lake update
+lake exe cache get
+lake build
+```
+
+## License
+
+Apache License 2.0. Copyright (c) 2026 Benjamin Stanley Frohman.
+
+## Status
+
+Point enumeration and the order-2 torsion point are classical and verified by direct computation. No Lean term for the injective reduction map or the full rational torsion subgroup is present.
