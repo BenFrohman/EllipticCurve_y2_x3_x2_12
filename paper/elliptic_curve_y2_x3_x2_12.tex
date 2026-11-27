@@ -1,0 +1,38 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\title{Point Counts and Classical Torsion for the Curve $y^2 = x^3 + x^2 - 12$}
+\author{Benjamin Stanley Frohman\\
+ORCID: 0009-0004-8091-449X}
+\date{27 November 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The elliptic curve $E: y^2 = x^3 + x^2 - 12$ has discriminant $\Delta = -61440 = -2^{12}\cdot 3\cdot 5$. The point counts $\#E(\mathbb{F}_7) = 8$ and $\#E(\mathbb{F}_{13}) = 16$ are verified by direct enumeration. The rational $2$-torsion consists of the origin and the point $(2,0)$. The absence of a rational point of order $4$ is verified by a cubic factorization. The group-theoretic conclusion that the torsion subgroup is cyclic of order $2$ is parameterized over the injective reduction homomorphism at $p = 7$. Local insolubility of the non-trivial homogeneous spaces for the $2$-isogeny $\phi$ is recorded. The dual Selmer group and the Mordell--Weil rank remain parameterized.
+\end{abstract}
+
+\section{The curve}
+Let $E: y^2 = x^3 + x^2 - 12$ over $\mathbb{Q}$. The discriminant is $\Delta = -61440 = -2^{12}\cdot 3\cdot 5$. The primes of bad reduction are $2$, $3$, and $5$.
+
+\section{Point counts}
+Direct enumeration over the finite fields yields
+\[
+\#E(\mathbb{F}_7) = 8,\qquad \#E(\mathbb{F}_{13}) = 16.
+\]
+Both counts are verified by exhaustive search in Lean.
+
+\section{Torsion}
+The point $T = (2,0)$ is nonsingular and satisfies $2T = 0$. The cubic $x^3 + x^2 - 12 = 0$ has the unique rational root $x = 2$. Consequently every rational point of order dividing $2$ is either the origin or $T$. The equation $2P = T$ has no rational solution, verified by a cubic factorization and the absence of rational squares equal to $-16$ or $240$. The conclusion that $E(\mathbb{Q})_{\mathrm{tors}} \simeq \mathbb{Z}/2\mathbb{Z}$ is parameterized over the injective reduction homomorphism $\mathrm{red}_7: E(\mathbb{Q})_{\mathrm{tors}} \to E(\mathbb{F}_7)$.
+
+\section{Local obstructions and rank}
+The non-trivial homogeneous spaces for the $2$-isogeny $\phi$ corresponding to $b_1 \in \{-1,-2,2\}$ are locally insoluble. The dual Selmer group order and the Mordell--Weil rank remain parameterized over the $2$-isogeny descent exact sequence. No unconditional rank statement is claimed.
+
+\section{Status}
+The verified content is the discriminant, the point counts, the rational $2$-torsion classification, and the absence of rational order-$4$ points. The reduction homomorphism, the dual Selmer group, and the rank are not formalized.
+
+\begin{thebibliography}{9}
+\bibitem{Silverman} J.~H.~Silverman, \emph{The Arithmetic of Elliptic Curves}, 2nd ed., Springer, 2009.
+\end{thebibliography}
+\end{document}
