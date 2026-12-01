@@ -1,18 +1,58 @@
+# Copyright (c) 2026 Benjamin Stanley Frohman. Released under Apache 2.0 license.
 name: Lean CI
 
 on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
+  workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - uses: leanprover/lean-action@v1
+      - name: Install elan (toolchain from lean-toolchain = leanprover/lean4:v4.22.0)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Every .lean file is built (no skip list)
+        run: python3 scripts/check_all_modules_built.py
+      - name: Source scan (sorry / admit / native_decide / axiom declarations)
+        run: python3 scripts/check_no_sorry.py
+      - name: Get Mathlib cache
+        run: lake exe cache get
+      - name: Build
+        run: |
+          set -o pipefail
+          lake build 2>&1 | tee build.log
+      - name: Axiom audit
+        run: |
+          set -o pipefail
+          lake env lean AxiomAudit.lean 2>&1 | tee axioms.raw.txt
+          # join continuation lines so each #print axioms result is one line
+          awk '/^[ \t]/{sub(/^[ \t]+/," ");printf "%s",$0;next} NR>1{print ""} {printf "%s",$0} END{print ""}' axioms.raw.txt > axioms.txt
+          cat axioms.txt
+      - name: Full-log scan (sorry in build + audit logs)
+        run: |
+          if grep -nE "declaration uses 'sorry'|error:" build.log axioms.raw.txt; then
+            echo "FAIL: sorry or error in the full log"; exit 1; fi
+          echo "OK: no 'declaration uses sorry' and no error in build.log or axioms log"
+      - name: Standard axioms only
+        run: |
+          OK="depends on axioms: \[(propext|Classical\.choice|Quot\.sound)(, (propext|Classical\.choice|Quot\.sound))*\]$|does not depend on any axioms$"
+          n=$(grep -c "^#print axioms" AxiomAudit.lean)
+          m=$(grep -E "^'" axioms.txt | grep -cE "$OK" || true)
+          t=$(grep -cE "^'" axioms.txt || true)
+          echo "audited $n declarations, $t results, $m standard-only"
+          if [ "$n" -ne "$m" ] || [ "$n" -ne "$t" ]; then echo "FAIL: non-standard axiom output"; exit 1; fi
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
         with:
-          use-mathlib-cache: true
-          build: true
-          test: false
+          name: lean-build-and-axioms
+          path: |
+            build.log
+            axioms.raw.txt
+            axioms.txt
