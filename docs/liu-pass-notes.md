@@ -73,8 +73,19 @@ defined as MinDescHard.
 
 Hypotheses of the main results: the data `I : ℕ → CurveInstance` (prime, primality, p ∤ 30, base
 point), the adversary class `C` with its closure field `closed_reduce`, and, for the conditional
-bridge, `hHard : MinDescHard C`. Axioms: see the CI artifact `axioms.txt`; the CI fails unless every
-audited declaration uses only `propext`, `Classical.choice` and `Quot.sound`.
+bridge, `hHard : MinDescHard C`. Axioms (CI run 46607189167, commit 2100c18, `lake env lean AxiomAudit.lean`):
+
+```
+'EllipticCurve_y2_x3_x2_12.LiuPass.liuPass_style_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurve_y2_x3_x2_12.LiuPass.oneWay_of_minDescHard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurve_y2_x3_x2_12.LiuPass.liuPass_style_equivalence_mild' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurve_y2_x3_x2_12.LiuPass.hard_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurve_y2_x3_x2_12.LiuPass.E_Δ' depends on axioms: [propext, Quot.sound]
+```
+
+All 19 audited declarations use only standard axioms (full list: CI artifact `axioms.txt`).
+CI fails on any other axiom, any `declaration uses 'sorry'` in the full build log, and any
+`sorry`/`admit`/`native_decide`/`axiom` in the sources.
 
 ## 3. Math and meta-analysis
 

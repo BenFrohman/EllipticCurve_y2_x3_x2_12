@@ -30,3 +30,11 @@ Apache License 2.0. Copyright (c) 2026 Benjamin Stanley Frohman.
 ## Status
 
 Point enumeration and the order-2 torsion point are classical and verified by direct computation. No Lean term for the injective reduction map or the full rational torsion subgroup is present.
+
+## Liu–Pass-style bridge (draft)
+
+`EllipticCurve_y2_x3_x2_12/LiuPass/` proves, kernel-checked with standard axioms only, an
+equivalence between one-wayness of the point generator `k ↦ k • Pₙ` on `E(𝔽_{pₙ})` and the
+average-case hardness of computing the minimal generation index, for an abstract adversary class
+closed under reduction mod `ord Pₙ`. It is a formal bridge, not the Liu–Pass theorem, and not a
+resolution of P vs NP. See `docs/liu-pass-notes.md` for scope and caveats.
