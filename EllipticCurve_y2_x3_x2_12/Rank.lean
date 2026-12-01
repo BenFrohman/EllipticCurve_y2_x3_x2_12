@@ -45,19 +45,19 @@ theorem rank_eq_zero_of_two_descent
     (hsha1 : 1 ≤ shaPhi)
     (hsha2 : 1 ≤ shaDualPhi) :
     r = 0 ∧ shaPhi = 1 ∧ shaDualPhi = 1 := by
-  rw [hselPhi, hselDualPhi, one_mul] at hdescent
-  have h1 : 2 ^ r * 4 ≤ 2 ^ r * 4 * shaPhi * shaDualPhi := by
-    calc 2 ^ r * 4 = 2 ^ r * 4 * 1 * 1 := by ring
-      _ ≤ 2 ^ r * 4 * shaPhi * shaDualPhi := by gcongr
-  have hpow : 2 ^ r ≤ 1 := by omega
+  rw [hselPhi, hselDualPhi] at hdescent
+  have hprod : 2 ^ r * (shaPhi * shaDualPhi) = 1 := by
+    have h4 : 2 ^ r * (shaPhi * shaDualPhi) * 4 = 1 * 4 := by
+      rw [← hdescent]; ring
+    exact Nat.eq_of_mul_eq_mul_right (by norm_num) h4
+  obtain ⟨h2r, hsha⟩ := mul_eq_one.mp hprod
+  obtain ⟨hs1, hs2⟩ := mul_eq_one.mp hsha
   have hr : r = 0 := by
     by_contra hne
-    have hge1 : 1 ≤ r := Nat.one_le_iff_ne_zero.mpr hne
-    have h2 : 2 ^ 1 ≤ 2 ^ r := Nat.pow_le_pow_right (by norm_num) hge1
+    have h2 : 2 ≤ 2 ^ r :=
+      calc 2 = 2 ^ 1 := by norm_num
+        _ ≤ 2 ^ r := Nat.pow_le_pow_right (by norm_num) (Nat.one_le_iff_ne_zero.mpr hne)
     omega
-  rw [hr, pow_zero, one_mul] at hdescent
-  have hsha_prod : shaPhi * shaDualPhi = 1 := by omega
-  obtain ⟨hs1, hs2⟩ := Nat.mul_eq_one.mp hsha_prod
   exact ⟨hr, hs1, hs2⟩
 
 end Rank
