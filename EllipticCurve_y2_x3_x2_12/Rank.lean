@@ -6,6 +6,9 @@ Authors: Benjamin Stanley Frohman
 
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.GCongr
+import Mathlib.Data.Fintype.Basic
 
 /-!
 # Local obstruction for the dual Selmer space C'_3
@@ -22,7 +25,17 @@ namespace Rank
 theorem dual_phi_space_3_insoluble_mod64 :
     ∀ u v w : ZMod 64, (u.val % 2 = 1 ∨ v.val % 2 = 1) →
       w ^ 2 ≠ 3 * u ^ 4 - 14 * u ^ 2 * v ^ 2 - 5 * v ^ 4 := by
-  decide
+  -- The values of the quartic on primitive pairs mod 64 ...
+  have hT : ∀ u v : ZMod 64, (u.val % 2 = 1 ∨ v.val % 2 = 1) →
+      3 * u ^ 4 - 14 * u ^ 2 * v ^ 2 - 5 * v ^ 4 ∈
+        ({3, 11, 19, 27, 35, 43, 48, 51, 59} : Finset (ZMod 64)) := by
+    decide +kernel
+  -- ... are all non-squares mod 64.
+  have hS : ∀ w : ZMod 64,
+      w ^ 2 ∉ ({3, 11, 19, 27, 35, 43, 48, 51, 59} : Finset (ZMod 64)) := by
+    decide +kernel
+  intro u v w h heq
+  exact hS w (heq ▸ hT u v h)
 
 theorem rank_eq_zero_of_two_descent
     (r selPhi selDualPhi shaPhi shaDualPhi : ℕ)

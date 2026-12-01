@@ -6,6 +6,10 @@ Authors: Benjamin Stanley Frohman
 
 import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 import Mathlib.Algebra.Field.ZMod
+import Mathlib.Data.Fintype.Option
+import Mathlib.Data.Fintype.Prod
+import Mathlib.Tactic.NormNum.Prime
+import Mathlib.Tactic.NormNum.DivMod
 import EllipticCurve_y2_x3_x2_12.LiuPass.Framework
 
 /-!
@@ -115,8 +119,10 @@ lemma pointCoords_injective {F : Type*} [Field F] {W : WeierstrassCurve.Affine F
 
 /-- Over a finite field the group of points is finite. -/
 instance point_finite {F : Type*} [Field F] [Finite F] (W : WeierstrassCurve.Affine F) :
-    Finite W.Point :=
-  Finite.of_injective _ pointCoords_injective
+    Finite W.Point := by
+  classical
+  haveI : Fintype F := Fintype.ofFinite F
+  exact Finite.of_injective _ pointCoords_injective
 
 /-- An instance of point generation: a prime `p ∤ 30` and a base point `P ∈ E(𝔽_p)`. -/
 structure CurveInstance where
@@ -170,7 +176,7 @@ instance fact_prime_seven : Fact (Nat.Prime 7) := ⟨by norm_num⟩
 /-- A concrete instance: `p = 7`, base point `(2, 0) ∈ E(𝔽₇)`. -/
 def instanceSeven : CurveInstance where
   p := 7
-  good := by norm_num
+  good := by decide
   P := T₂ (ZMod 7) (by decide)
 
 end LiuPass
