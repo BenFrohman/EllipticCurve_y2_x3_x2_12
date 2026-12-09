@@ -184,7 +184,7 @@ end Paper
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 1bc740d26192b2ee4a958f721f7a784b3390a0618624d30309986aa8b8250f03
+@sha256: a180c0dc3247fcac50df2c0646354116237fad023383290bbb0a9a75dcbe3eb8
 @section: Equivalence and reduction
 @quote: "For every $I$: $\mathsf{A2}_I$ if and only if every polynomial-time adversary $A$ (not closed under \lean{reduce}) has negligible inversion success $\invS(A)$."
 @quote: "For a family $I\colon\mathbb{N}\to\mathsf{CurveInstance}$: \emph{every $B\in\mathrm{polyClass}(I)$ has negligible description success}, $\mathsf{A2}_I:=\mathsf{MinDescHard}(\mathrm{polyClass}(I))$, i.e.\ $\forall B\in\mathrm{polyClass}(I)$, $\forall c$, $\exists N$, $\forall n\ge N$, $\descS(B)(n)\le (n+1)^{-c}$."
@@ -199,7 +199,7 @@ def paper_claim_iffpoly : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 1bc740d26192b2ee4a958f721f7a784b3390a0618624d30309986aa8b8250f03
+@sha256: a180c0dc3247fcac50df2c0646354116237fad023383290bbb0a9a75dcbe3eb8
 @section: Equivalence and reduction
 @quote: "For every $I$: $\mathsf{A2}_I\iff\mathsf{OW}_I$, i.e.\ (A2) is exactly one-wayness of $k\mapsto kP_n$ against the class $\mathrm{polyClass}(I)$."
 @quote: "For a family $I\colon\mathbb{N}\to\mathsf{CurveInstance}$: \emph{every $B\in\mathrm{polyClass}(I)$ has negligible description success}, $\mathsf{A2}_I:=\mathsf{MinDescHard}(\mathrm{polyClass}(I))$, i.e.\ $\forall B\in\mathrm{polyClass}(I)$, $\forall c$, $\exists N$, $\forall n\ge N$, $\descS(B)(n)\le (n+1)^{-c}$."
@@ -213,7 +213,7 @@ def paper_claim_iffow : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 1bc740d26192b2ee4a958f721f7a784b3390a0618624d30309986aa8b8250f03
+@sha256: a180c0dc3247fcac50df2c0646354116237fad023383290bbb0a9a75dcbe3eb8
 @section: Equivalence and reduction
 @quote: "$\mathsf{A2}_{\mathrm{faithful}}\iff\mathsf{Core}$: some polynomial-time samplable family satisfies (A2) if and only if some polynomial-time samplable family has the property that \emph{every} polynomial-time Turing machine inverts it with negligible probability."
 @quote: "For a family $I\colon\mathbb{N}\to\mathsf{CurveInstance}$: \emph{every $B\in\mathrm{polyClass}(I)$ has negligible description success}, $\mathsf{A2}_I:=\mathsf{MinDescHard}(\mathrm{polyClass}(I))$, i.e.\ $\forall B\in\mathrm{polyClass}(I)$, $\forall c$, $\exists N$, $\forall n\ge N$, $\descS(B)(n)\le (n+1)^{-c}$."
@@ -228,7 +228,7 @@ def paper_claim_iffcore : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 1bc740d26192b2ee4a958f721f7a784b3390a0618624d30309986aa8b8250f03
+@sha256: a180c0dc3247fcac50df2c0646354116237fad023383290bbb0a9a75dcbe3eb8
 @section: Equivalence and reduction
 @quote: "If $\mathsf{A2}_{\mathrm{faithful}}$, then there is a polynomial-time samplable family $I$ such that $k\mapsto kP_n$ is one-way against $\mathrm{polyClass}(I)$."
 @quote: "For a family $I\colon\mathbb{N}\to\mathsf{CurveInstance}$: \emph{every $B\in\mathrm{polyClass}(I)$ has negligible description success}, $\mathsf{A2}_I:=\mathsf{MinDescHard}(\mathrm{polyClass}(I))$, i.e.\ $\forall B\in\mathrm{polyClass}(I)$, $\forall c$, $\exists N$, $\forall n\ge N$, $\descS(B)(n)\le (n+1)^{-c}$."
@@ -242,7 +242,7 @@ def paper_claim_owfaith : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 1bc740d26192b2ee4a958f721f7a784b3390a0618624d30309986aa8b8250f03
+@sha256: a180c0dc3247fcac50df2c0646354116237fad023383290bbb0a9a75dcbe3eb8
 @section: The audit theorems
 @quote: "For every $I$, the constant adversary $(n,Q)\mapsto0$ belongs to $\mathrm{polyClass}(I)$."
 @quote: "\lean{polyClass}$\,I$ is the least class that contains the polynomial-time adversaries and is closed under reducing outputs modulo $\ord_n$ (assumption (A1)): $B$ is a member iff $B=A$ or $B=\red A$ for some polynomial-time $A$."
@@ -253,7 +253,7 @@ def paper_claim_zeromem : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 1bc740d26192b2ee4a958f721f7a784b3390a0618624d30309986aa8b8250f03
+@sha256: a180c0dc3247fcac50df2c0646354116237fad023383290bbb0a9a75dcbe3eb8
 @section: The audit theorems
 @quote: "For every $I$, $\mathrm{polyClass}(I)$ is non-empty."
 @quote: "\lean{polyClass}$\,I$ is the least class that contains the polynomial-time adversaries and is closed under reducing outputs modulo $\ord_n$ (assumption (A1)): $B$ is a member iff $B=A$ or $B=\red A$ for some polynomial-time $A$."
@@ -264,7 +264,7 @@ def paper_claim_nonempty : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 1bc740d26192b2ee4a958f721f7a784b3390a0618624d30309986aa8b8250f03
+@sha256: a180c0dc3247fcac50df2c0646354116237fad023383290bbb0a9a75dcbe3eb8
 @section: The audit theorems
 @quote: "For every generation family $F$ and every $n$, the constant adversary succeeds at computing the minimal description with probability exactly $1/\ord_n$: $\descS(0)(n)=1/\ord_n$."
 @quote: "$\ord_n:=\operatorname{addOrderOf}(P_n)$, $\gen_n(k):=k\cdot P_n$ and $\minDesc_n(Q):=\min\{k\in\mathbb{N}:kP_n=Q\}$ (and $0$ if there is no such $k$)."
@@ -278,7 +278,7 @@ def paper_claim_descz : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 1bc740d26192b2ee4a958f721f7a784b3390a0618624d30309986aa8b8250f03
+@sha256: a180c0dc3247fcac50df2c0646354116237fad023383290bbb0a9a75dcbe3eb8
 @section: The audit theorems
 @quote: "If $\mathsf{A2}_I$, then $n\mapsto1/\ord_n$ is negligible."
 @quote: "For a family $I\colon\mathbb{N}\to\mathsf{CurveInstance}$: \emph{every $B\in\mathrm{polyClass}(I)$ has negligible description success}, $\mathsf{A2}_I:=\mathsf{MinDescHard}(\mathrm{polyClass}(I))$, i.e.\ $\forall B\in\mathrm{polyClass}(I)$, $\forall c$, $\exists N$, $\forall n\ge N$, $\descS(B)(n)\le (n+1)^{-c}$."
@@ -290,7 +290,7 @@ def paper_claim_negl : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 1bc740d26192b2ee4a958f721f7a784b3390a0618624d30309986aa8b8250f03
+@sha256: a180c0dc3247fcac50df2c0646354116237fad023383290bbb0a9a75dcbe3eb8
 @section: The audit theorems
 @quote: "If $\mathsf{Bdd}(I,M)$ for some $M$, then $\neg\,\mathsf{A2}_I$: (A2) fails for every family of bounded order."
 @quote: "For a family $I\colon\mathbb{N}\to\mathsf{CurveInstance}$: \emph{every $B\in\mathrm{polyClass}(I)$ has negligible description success}, $\mathsf{A2}_I:=\mathsf{MinDescHard}(\mathrm{polyClass}(I))$, i.e.\ $\forall B\in\mathrm{polyClass}(I)$, $\forall c$, $\exists N$, $\forall n\ge N$, $\descS(B)(n)\le (n+1)^{-c}$."
@@ -302,7 +302,7 @@ def paper_claim_bounded : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 1bc740d26192b2ee4a958f721f7a784b3390a0618624d30309986aa8b8250f03
+@sha256: a180c0dc3247fcac50df2c0646354116237fad023383290bbb0a9a75dcbe3eb8
 @section: The audit theorems
 @quote: "For the constant family $I_n=(p,P)=(7,(2,0))$, $\neg\,\mathsf{A2}_I$."
 @quote: "For a family $I\colon\mathbb{N}\to\mathsf{CurveInstance}$: \emph{every $B\in\mathrm{polyClass}(I)$ has negligible description success}, $\mathsf{A2}_I:=\mathsf{MinDescHard}(\mathrm{polyClass}(I))$, i.e.\ $\forall B\in\mathrm{polyClass}(I)$, $\forall c$, $\exists N$, $\forall n\ge N$, $\descS(B)(n)\le (n+1)^{-c}$."
@@ -314,7 +314,7 @@ def paper_claim_seven : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 1bc740d26192b2ee4a958f721f7a784b3390a0618624d30309986aa8b8250f03
+@sha256: a180c0dc3247fcac50df2c0646354116237fad023383290bbb0a9a75dcbe3eb8
 @section: Counting facts
 @quote: "Write $\mathsf{Bits}\,n=\mathrm{Fin}(2^n)$."
 @quote: "For every $M\colon\mathsf{Bits}\,s\to\mathsf{Bits}\,m$ the image of $M$ has at most $2^s$ elements."
@@ -324,7 +324,7 @@ def paper_claim_pigeon : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 1bc740d26192b2ee4a958f721f7a784b3390a0618624d30309986aa8b8250f03
+@sha256: a180c0dc3247fcac50df2c0646354116237fad023383290bbb0a9a75dcbe3eb8
 @section: Counting facts
 @quote: "Write $\mathsf{Bits}\,n=\mathrm{Fin}(2^n)$."
 @quote: "For all $G\colon\mathsf{Bits}\,n\to\mathsf{Bits}\,m$ and all $f\colon\mathsf{Bits}\,m\to\mathsf{Bits}\,n$,"
@@ -337,7 +337,7 @@ def paper_claim_unifbound : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 1bc740d26192b2ee4a958f721f7a784b3390a0618624d30309986aa8b8250f03
+@sha256: a180c0dc3247fcac50df2c0646354116237fad023383290bbb0a9a75dcbe3eb8
 @section: Counting facts
 @quote: "Write $\mathsf{Bits}\,n=\mathrm{Fin}(2^n)$."
 @quote: "Let $G\colon\mathsf{Bits}\,n\to\mathsf{Bits}\,m$, $f\colon\mathsf{Bits}\,m\to\mathsf{Bits}\,n$, and let $D(y):=[\,G(f(y))=y\,]$. If $\varepsilon\le\Pr_x[G(f(G(x)))=G(x)]$ with $x$ uniform on $\mathsf{Bits}\,n$, then"
@@ -353,7 +353,7 @@ def paper_claim_advantage : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 1bc740d26192b2ee4a958f721f7a784b3390a0618624d30309986aa8b8250f03
+@sha256: a180c0dc3247fcac50df2c0646354116237fad023383290bbb0a9a75dcbe3eb8
 @section: Tape-level adequacy and the conditional reduction
 @quote: "Write $\mathsf{Bits}\,n=\mathrm{Fin}(2^n)$."
 @quote: "To speak about Turing machines one needs a link between maps on $\mathsf{Bits}\,n$ and functions on bit lists. A fixed-length codec and the notion ``\emph{the machine implements the bit map on codewords}'' are"
@@ -369,7 +369,7 @@ def paper_claim_adequacy : Prop :=
 open Computability Turing in
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 1bc740d26192b2ee4a958f721f7a784b3390a0618624d30309986aa8b8250f03
+@sha256: a180c0dc3247fcac50df2c0646354116237fad023383290bbb0a9a75dcbe3eb8
 @section: Tape-level adequacy and the conditional reduction
 @quote: "Sequential composition of polynomial-time machines: if $f\colon\alpha\to\beta$ and $g\colon\beta\to\gamma$ are computed by polynomial-time \mlean{FinTM2} machines (for the given finite encodings), so is $g\circ f$."
 @quote: "The duplicate-and-compare gadget: if $h$ is computed by a polynomial-time machine, so is $w\mapsto[\,h(w)=w\,]$."
@@ -386,7 +386,7 @@ def paper_claim_distpoly : Prop :=
 open Computability Turing in
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 1bc740d26192b2ee4a958f721f7a784b3390a0618624d30309986aa8b8250f03
+@sha256: a180c0dc3247fcac50df2c0646354116237fad023383290bbb0a9a75dcbe3eb8
 @section: Tape-level adequacy and the conditional reduction
 @quote: "Write $\mathsf{Bits}\,n=\mathrm{Fin}(2^n)$."
 @quote: "To speak about Turing machines one needs a link between maps on $\mathsf{Bits}\,n$ and functions on bit lists. A fixed-length codec and the notion ``\emph{the machine implements the bit map on codewords}'' are"
@@ -414,7 +414,7 @@ def paper_claim_fullred : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 1bc740d26192b2ee4a958f721f7a784b3390a0618624d30309986aa8b8250f03
+@sha256: a180c0dc3247fcac50df2c0646354116237fad023383290bbb0a9a75dcbe3eb8
 @section: Blinding
 @quote: "For $y\in\langle P\rangle$ the map $r\mapsto y+rP$ from $\mathbb{Z}/N$ ($N=\operatorname{ord}P$) to $\langle P\rangle$ is a bijection, so a uniform blinding scalar $r$ yields a uniform element of $\langle P\rangle$ whose discrete logarithm is shifted by $r$."
 @quote: "For every instance $I$ and every $y\in\langle I.P\rangle\le\EC(\mathbb{F}_{p})$, the blinding map $r\mapsto y+rP$ is a bijection from $\mathbb{Z}/\operatorname{ord}P$ onto $\langle P\rangle$."
@@ -429,7 +429,7 @@ def paper_claim_blindbij : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 1bc740d26192b2ee4a958f721f7a784b3390a0618624d30309986aa8b8250f03
+@sha256: a180c0dc3247fcac50df2c0646354116237fad023383290bbb0a9a75dcbe3eb8
 @section: Blinding
 @quote: "For $y\in\langle P\rangle$ the map $r\mapsto y+rP$ from $\mathbb{Z}/N$ ($N=\operatorname{ord}P$) to $\langle P\rangle$ is a bijection, so a uniform blinding scalar $r$ yields a uniform element of $\langle P\rangle$ whose discrete logarithm is shifted by $r$."
 @quote: "For every instance $I$ and all $y,z\in\langle I.P\rangle$ there is exactly one $r\in\mathbb{Z}/\operatorname{ord}P$ with $y+rP=z$."
@@ -442,7 +442,7 @@ def paper_claim_blinduni : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 1bc740d26192b2ee4a958f721f7a784b3390a0618624d30309986aa8b8250f03
+@sha256: a180c0dc3247fcac50df2c0646354116237fad023383290bbb0a9a75dcbe3eb8
 @section: Generic-group collision counting only
 @quote: "Let $p$ be prime and $u\neq v$ in $\mathbb{F}_p\times\mathbb{F}_p$. Then $|\{s\in\mathbb{F}_p: u_1s+u_2=v_1s+v_2\}|\le1$."
 -/
@@ -452,7 +452,7 @@ def paper_claim_collpair : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 1bc740d26192b2ee4a958f721f7a784b3390a0618624d30309986aa8b8250f03
+@sha256: a180c0dc3247fcac50df2c0646354116237fad023383290bbb0a9a75dcbe3eb8
 @section: Generic-group collision counting only
 @quote: "For every list $L$ of $q$ linear forms, the set of secrets on which two distinct forms of $L$ collide has at most $q(q-1)$ elements."
 -/
@@ -463,7 +463,7 @@ def paper_claim_badsec : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 1bc740d26192b2ee4a958f721f7a784b3390a0618624d30309986aa8b8250f03
+@sha256: a180c0dc3247fcac50df2c0646354116237fad023383290bbb0a9a75dcbe3eb8
 @section: Generic-group collision counting only
 @quote: "If $0<p$ and $\tfrac12\le q(q-1)/p$ (as a real number), then $\sqrt{p/2}\le q$."
 -/
@@ -473,7 +473,7 @@ def paper_claim_sqrtq : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 1bc740d26192b2ee4a958f721f7a784b3390a0618624d30309986aa8b8250f03
+@sha256: a180c0dc3247fcac50df2c0646354116237fad023383290bbb0a9a75dcbe3eb8
 @section: Generic-group collision counting only
 @quote: "If $0<p$, $2^n\le p$ and $\tfrac12\le q(q-1)/p$, then $2^{\lfloor n/2\rfloor-1}\le q$ (natural-number subtraction and division)."
 -/
@@ -483,7 +483,7 @@ def paper_claim_expq : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 1bc740d26192b2ee4a958f721f7a784b3390a0618624d30309986aa8b8250f03
+@sha256: a180c0dc3247fcac50df2c0646354116237fad023383290bbb0a9a75dcbe3eb8
 @section: (A2) for blind adversaries
 @quote: "A sequence $\varepsilon\colon\mathbb{N}\to\mathbb{Q}$ is \emph{negligible} if for every $c\in\mathbb{N}$ there is $N$ with $\varepsilon(n)\le (n+1)^{-c}$ for all $n\ge N$."
 @quote: "Here \lean{OneWay C} says that every member of the class $C$ inverts the generator with negligible probability, and \lean{MinDescHard C} says that every member computes the minimal description with negligible probability. The abstract bridge (no machine model yet) is"
@@ -498,7 +498,7 @@ def paper_claim_blindhard : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 1bc740d26192b2ee4a958f721f7a784b3390a0618624d30309986aa8b8250f03
+@sha256: a180c0dc3247fcac50df2c0646354116237fad023383290bbb0a9a75dcbe3eb8
 @section: (A2) for blind adversaries
 @quote: "Besides the audit of Section~\ref{sec:audit} (which shows (A2) is not trivially true), the file \file{Assumptions.lean} shows that (A2)-style hardness is satisfiable for a trivial class. The \emph{blind} adversaries are those whose output does not depend on the input point; \lean{SuperPoly} says the base-point orders grow faster than every polynomial."
 @quote: "The family \lean{cyclicFamily}, with $G_n=\mathbb{Z}/(n+1)^n$ and $P_n=1$, satisfies $\mathrm{SuperPoly}$."
