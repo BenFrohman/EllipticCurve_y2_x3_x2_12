@@ -69,6 +69,19 @@ The informal implication "(A2) ⇒ P ≠ NP" is only a sketch (paper, Section 5)
 formalized here. Nothing in this repository proves (A2), P ≠ NP, or the existence of one-way
 functions.
 
+## A2 follow-up modules (`EllipticCurve_y2_x3_x2_12/A2Follow/`)
+
+What these files prove, and what they do **not**:
+
+* `SanityChecks`: counting facts only (witness existence, pigeonhole bound on K^t-style compressible strings, uniform-input inversion bound `2^n/2^m`, counting form of inverter ⇒ distinguisher). Information-theoretic, not computational hardness.
+* `BitAdequacy`: `BitCodec` / `ImplementsOnBits`, linking `Fin (2^n)` maps to `List Bool` tape functions.
+* `TM2Bounds`: TM2 stack-growth bound, polynomial arithmetic of a composition, and two smoke tests (`id ∘ id`; a real machine for `w ↦ decide (id w = w)`). The composed machine itself is **not** constructed.
+* `TM2Hyp`: `PolyTimeComp` and `PolyTimeSelfEq` are **named `Prop` hypotheses, not proved** (Mathlib has `TM2ComputableInPolyTime.comp` only as `proof_wanted`). `distinguisher_is_polytime` and `full_prg_distinguisher_reduction` are therefore conditional on them.
+* `Blinding`: random self-reducibility on the cyclic subgroup `⟨P⟩` (bijectivity / unique blinding scalar), including the curve instantiation. Efficiency of the blinding wrapper is not formalized.
+* `GGMCounting`: linear-trace collision counting and arithmetic corollaries only; **not** the adaptive generic-group model.
+
+(A2) remains an open `Prop` hypothesis; nothing here proves A2 or A2 ⇒ P ≠ NP unconditionally. Axiom output for every declaration is produced by CI (`AxiomAudit.lean`).
+
 ## Truth Gate for (A2)
 
 `a2-truth-gate.lock.json`, `EllipticCurve_y2_x3_x2_12/A2Semantics.lean` and
