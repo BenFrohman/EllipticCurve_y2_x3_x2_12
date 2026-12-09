@@ -1,0 +1,62 @@
+/-
+Copyright (c) 2026 Benjamin Stanley Frohman.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Benjamin Stanley Frohman
+-/
+
+import EllipticCurve_y2_x3_x2_12
+
+open EllipticCurve_y2_x3_x2_12.LiuPass
+
+#print axioms EllipticCurve_y2_x3_x2_12.LiuPass.liuPass_style_equivalence
+#print axioms EllipticCurve_y2_x3_x2_12.LiuPass.oneWay_of_minDescHard
+#print axioms EllipticCurve_y2_x3_x2_12.LiuPass.liuPass_style_equivalence_mild
+#print axioms EllipticCurve_y2_x3_x2_12.LiuPass.hard_iff
+#print axioms EllipticCurve_y2_x3_x2_12.LiuPass.oneWay_iff_minDescHard
+#print axioms EllipticCurve_y2_x3_x2_12.LiuPass.weakOneWay_iff_minDescMildlyHard
+#print axioms EllipticCurve_y2_x3_x2_12.LiuPass.invSucc_eq_descSucc_reduce
+#print axioms EllipticCurve_y2_x3_x2_12.LiuPass.descSucc_le_invSucc
+#print axioms EllipticCurve_y2_x3_x2_12.LiuPass.minDesc_gen
+#print axioms EllipticCurve_y2_x3_x2_12.LiuPass.not_oneWay_allAdv
+#print axioms EllipticCurve_y2_x3_x2_12.LiuPass.not_minDescHard_allAdv
+#print axioms EllipticCurve_y2_x3_x2_12.LiuPass.not_oneWay_allAdv_curve
+#print axioms EllipticCurve_y2_x3_x2_12.LiuPass.E_Δ
+#print axioms EllipticCurve_y2_x3_x2_12.LiuPass.E_Δ_ne_zero
+#print axioms EllipticCurve_y2_x3_x2_12.LiuPass.addOrderOf_T₂
+#print axioms EllipticCurve_y2_x3_x2_12.LiuPass.addOrderOf_T₂_rat
+#print axioms EllipticCurve_y2_x3_x2_12.LiuPass.pointCoords_injective
+#print axioms EllipticCurve_y2_x3_x2_12.Rank.dual_phi_space_3_insoluble_mod64
+#print axioms EllipticCurve_y2_x3_x2_12.Rank.rank_eq_zero_of_two_descent
+#print axioms EllipticCurve_y2_x3_x2_12.point_count_F7
+#print axioms EllipticCurve_y2_x3_x2_12.point_count_F13
+#print axioms EllipticCurve_y2_x3_x2_12.two_zero_on_curve
+#print axioms EllipticCurve_y2_x3_x2_12.Torsion.discriminant_eq
+#print axioms EllipticCurve_y2_x3_x2_12.Torsion.singular_reduction_iff
+#print axioms EllipticCurve_y2_x3_x2_12.Torsion.T2_facts
+#print axioms EllipticCurve_y2_x3_x2_12.Torsion.cubic_rat_root_unique
+#print axioms EllipticCurve_y2_x3_x2_12.Torsion.negY_E
+#print axioms EllipticCurve_y2_x3_x2_12.Torsion.equation_E
+#print axioms EllipticCurve_y2_x3_x2_12.Torsion.two_torsion
+#print axioms EllipticCurve_y2_x3_x2_12.Torsion.rat_sq_ne_240
+#print axioms EllipticCurve_y2_x3_x2_12.Torsion.no_half_T2
+#print axioms EllipticCurve_y2_x3_x2_12.Torsion.no_order_four
+#print axioms EllipticCurve_y2_x3_x2_12.Torsion.torsion_of_injective_red
+#print axioms EllipticCurve_y2_x3_x2_12.Rank.translate_model
+#print axioms EllipticCurve_y2_x3_x2_12.Rank.phi_space_neg1_insoluble_mod64
+#print axioms EllipticCurve_y2_x3_x2_12.Rank.phi_space_neg2_insoluble_mod32
+#print axioms EllipticCurve_y2_x3_x2_12.Rank.phi_space_two_insoluble_mod3
+#print axioms EllipticCurve_y2_x3_x2_12.LiuPass.blind_closed_reduce
+#print axioms EllipticCurve_y2_x3_x2_12.LiuPass.bounded_closed_reduce
+#print axioms EllipticCurve_y2_x3_x2_12.LiuPass.descSucc_blind_le
+#print axioms EllipticCurve_y2_x3_x2_12.LiuPass.minDescHard_blindAdv
+#print axioms EllipticCurve_y2_x3_x2_12.LiuPass.cyclicFamily_ord
+#print axioms EllipticCurve_y2_x3_x2_12.LiuPass.superPoly_cyclicFamily
+#print axioms EllipticCurve_y2_x3_x2_12.LiuPass.liuPass_curve_hard_iff
+#print axioms EllipticCurve_y2_x3_x2_12.LiuPass.allAdv_curve_nonvacuous
+#print axioms EllipticCurve_y2_x3_x2_12.LiuPass.minDesc_gen_eq_sInf
+#print axioms EllipticCurve_y2_x3_x2_12.LiuPass.invSucc_eq_ncard
+#print axioms EllipticCurve_y2_x3_x2_12.LiuPass.descSucc_eq_ncard
+#print axioms TruthGate.four_nsmul_eq
+#print axioms TruthGate.intended_correspondence
+#print axioms TruthGate.formal_claim_holds
+#print axioms TruthGate.paper_claim_holds

@@ -1,14 +1,17 @@
+# Copyright (c) 2026 Benjamin Stanley Frohman. Released under Apache 2.0 license.
 name = "EllipticCurve_y2_x3_x2_12"
 version = "0.1.0"
-keywords = ["elliptic-curve", "point-count"]
+keywords = ["elliptic-curve", "point-count", "meta-complexity"]
 defaultTargets = ["EllipticCurve_y2_x3_x2_12"]
 
+# PIN: Lean 4.22.0 + Mathlib v4.22.0 (matches lean-toolchain and lake-manifest.json).
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
 rev = "v4.22.0"
 
+# Every module under EllipticCurve_y2_x3_x2_12/ and the root module EllipticCurve_y2_x3_x2_12.lean
+# are built (auto-discovered, no skip list).
 [[lean_lib]]
 name = "EllipticCurve_y2_x3_x2_12"
-# Sources live under EllipticCurve_y2_x3_x2_12/, not a root EllipticCurve_y2_x3_x2_12.lean
-globs = ["EllipticCurve_y2_x3_x2_12.+"]
+globs = ["EllipticCurve_y2_x3_x2_12", "EllipticCurve_y2_x3_x2_12.+"]

@@ -1,0 +1,36 @@
+# Copyright (c) 2026 Benjamin Stanley Frohman. Released under Apache 2.0 license.
+# Truth Gate (see TRUTH_GATE.md): static lock checks, lake build with a full-log scan, the Lean
+# kernel audit of the semantics lock, and a TRUTH GATE VERDICT block.
+name: truth-gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  truth-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: No-skip guard
+        run: python3 scripts/check_no_skips.py
+      - name: Install elan (toolchain from lean-toolchain)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Mathlib cache (Mathlib is never rebuilt here)
+        run: lake exe cache get
+      - name: verify-lock (TRUTH GATE VERDICT at the end)
+        run: bash scripts/verify-lock.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: truth-gate-report
+          path: truth-gate-report/

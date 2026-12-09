@@ -1,0 +1,37 @@
+# Copyright (c) 2026 Benjamin Stanley Frohman. Released under Apache 2.0 license.
+# Builds the paper PDF from paper/elliptic_curve_y2_x3_x2_12.tex and uploads it with its sha256.
+name: Paper PDF
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install TeX Live
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended
+      - name: pdflatex (twice, for references)
+        working-directory: paper
+        run: |
+          pdflatex -interaction=nonstopmode -halt-on-error elliptic_curve_y2_x3_x2_12.tex
+          pdflatex -interaction=nonstopmode -halt-on-error elliptic_curve_y2_x3_x2_12.tex
+      - name: sha256
+        run: |
+          mkdir -p paper-out
+          cp paper/elliptic_curve_y2_x3_x2_12.pdf paper/elliptic_curve_y2_x3_x2_12.tex paper-out/
+          (cd paper-out && sha256sum elliptic_curve_y2_x3_x2_12.tex elliptic_curve_y2_x3_x2_12.pdf | tee SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paper-pdf
+          path: paper-out/
