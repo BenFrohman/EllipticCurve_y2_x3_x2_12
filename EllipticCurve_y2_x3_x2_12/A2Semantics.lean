@@ -465,7 +465,7 @@ theorem core_iff (F : ℕ → Paper.Inst) :
     exists_congr fun N => forall_congr' fun n => imp_congr Iff.rfl ?_)
   have e := invSucc_inp F f n
   rw [one_div]
-  exact ⟨fun h => e.le.trans h, fun h => e.symm.le.trans h⟩
+  exact ⟨fun h => e.symm.le.trans h, fun h => e.le.trans h⟩
 
 theorem exists_family (Pr : (ℕ → CurveInstance) → Prop) :
     (∃ F : ℕ → Paper.Inst, Pr (toRepo F)) ↔ ∃ I : ℕ → CurveInstance, Pr I :=
