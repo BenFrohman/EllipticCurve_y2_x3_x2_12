@@ -1,0 +1,2 @@
+theorem liuPass_style_equivalence (I : ℕ → CurveInstance) (C : AdvClass (curveFamily I)) :
+    OneWay C ↔ MinDescHard C

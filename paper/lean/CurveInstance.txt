@@ -1,0 +1,9 @@
+structure CurveInstance where
+  /-- The prime. -/
+  p : ℕ
+  /-- Primality of `p`. -/
+  [hp : Fact p.Prime]
+  /-- Good reduction: `p ∤ 2·3·5`. -/
+  good : ¬ p ∣ 30
+  /-- The base point. -/
+  P : (E (ZMod p)).toAffine.Point

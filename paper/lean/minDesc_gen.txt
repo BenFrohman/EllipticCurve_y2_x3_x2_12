@@ -1,0 +1,1 @@
+lemma minDesc_gen {n k : ℕ} (hk : k < F.ord n) : F.minDesc n (F.gen n k) = k

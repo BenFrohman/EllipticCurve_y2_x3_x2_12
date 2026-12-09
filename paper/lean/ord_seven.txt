@@ -1,0 +1,1 @@
+theorem ord_seven (n : ℕ) : (curveFamily fun _ => instanceSeven).ord n = 2

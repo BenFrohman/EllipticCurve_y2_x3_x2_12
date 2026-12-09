@@ -1,0 +1,2 @@
+theorem oneWay_of_A2_faithful (h : A2_faithful) :
+    ∃ I : ℕ → CurveInstance, Samplable I ∧ OneWay (polyClass I)

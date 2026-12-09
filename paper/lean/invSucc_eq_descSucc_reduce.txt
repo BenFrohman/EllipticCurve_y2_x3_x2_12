@@ -1,0 +1,2 @@
+lemma invSucc_eq_descSucc_reduce (A : Adv F) (n : ℕ) :
+    invSucc F A n = descSucc F (reduce F A) n

@@ -1,0 +1,3 @@
+def descSucc (B : Adv F) (n : ℕ) : ℚ :=
+  (((Finset.range (F.ord n)).filter
+      (fun k => B n (F.gen n k) = F.minDesc n (F.gen n k))).card : ℚ) / (F.ord n : ℚ)

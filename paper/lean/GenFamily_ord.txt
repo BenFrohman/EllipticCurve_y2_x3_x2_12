@@ -1,0 +1,1 @@
+def GenFamily.ord (n : ℕ) : ℕ := addOrderOf (F.P n)

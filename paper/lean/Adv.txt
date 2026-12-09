@@ -1,0 +1,1 @@
+abbrev Adv : Type := ∀ n, F.G n → ℕ

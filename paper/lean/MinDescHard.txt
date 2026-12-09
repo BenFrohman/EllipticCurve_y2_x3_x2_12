@@ -1,0 +1,1 @@
+def MinDescHard (C : AdvClass F) : Prop := ∀ B, C.mem B → Negligible (descSucc F B)

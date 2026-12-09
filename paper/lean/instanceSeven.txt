@@ -1,0 +1,4 @@
+def instanceSeven : CurveInstance where
+  p := 7
+  good := by decide
+  P := T₂ (ZMod 7) (by decide)

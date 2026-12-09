@@ -1,0 +1,2 @@
+theorem not_A2_for_of_bounded (I : ℕ → CurveInstance) (M : ℕ)
+    (hM : ∀ n, (curveFamily I).ord n ≤ M) : ¬ A2_for I

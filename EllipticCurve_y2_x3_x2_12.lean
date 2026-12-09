@@ -15,3 +15,5 @@ import EllipticCurve_y2_x3_x2_12.LiuPass.Curve
 import EllipticCurve_y2_x3_x2_12.LiuPass.A2
 import EllipticCurve_y2_x3_x2_12.LiuPass.ZeroMachine
 import EllipticCurve_y2_x3_x2_12.LiuPass.A2Audit
+import EllipticCurve_y2_x3_x2_12.A2Semantics
+import EllipticCurve_y2_x3_x2_12.A2TruthGateAudit

@@ -1,6 +1,6 @@
 # EllipticCurve_y2_x3_x2_12
 
-[![Lean CI](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/lean.yml) [![Kernel certificate](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/kernel-certificate.yml/badge.svg?branch=main)](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/kernel-certificate.yml) [![Lake manifest](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/lake-manifest.yml/badge.svg?branch=main)](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/lake-manifest.yml) [![Layout and headers](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/layout.yml/badge.svg?branch=main)](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/layout.yml) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE) [![ORCID](https://img.shields.io/badge/ORCID-0009--0006--7068--3718-brightgreen.svg)](https://orcid.org/0009-0006-7068-3718)
+[![Lean CI](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/lean.yml) [![Kernel certificate](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/kernel-certificate.yml/badge.svg?branch=main)](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/kernel-certificate.yml) [![Lake manifest](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/lake-manifest.yml/badge.svg?branch=main)](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/lake-manifest.yml) [![Layout and headers](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/layout.yml/badge.svg?branch=main)](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/layout.yml) [![A2 Truth Gate](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/a2-truth-gate.yml/badge.svg?branch=main)](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/a2-truth-gate.yml) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE) [![ORCID](https://img.shields.io/badge/ORCID-0009--0006--7068--3718-brightgreen.svg)](https://orcid.org/0009-0006-7068-3718)
 
 Author: [Benjamin Stanley Frohman](https://orcid.org/0009-0006-7068-3718) (ORCID 0009-0006-7068-3718). Licensed under [Apache-2.0](LICENSE); see [NOTICE](NOTICE) and [CITATION.cff](CITATION.cff).
 
@@ -55,16 +55,31 @@ resolution of P vs NP. See `docs/liu-pass-notes.md` for scope and caveats.
 
 ## Assumption (A2): stated, audited, and reduced (not proved)
 
-`LiuPass/A2.lean` states assumption (A2) faithfully over polynomial-time Turing machines
-(`A2_faithful`). **(A2) is not proved here and remains open.** What is kernel-checked:
+`LiuPass/A2.lean` states assumption (A2) of this repository's framework over deterministic,
+uniform polynomial-time Turing machines in Mathlib's model (`FinTM2`, `TM2ComputableInPolyTime`).
+**(A2) is not proved here, and is open.** Precisely, (A2) for a family of base points says that
+the point generator `k ↦ k • Pₙ` on `E(𝔽_{pₙ})` is one-way against those adversaries. It is a
+statement about this specific family and adversary class, not the existence of one-way functions
+in general.
 
-- `A2_faithful_iff_core`: (A2) is equivalent to one statement, that no polynomial-time Turing
-  machine inverts the point generator except with negligible probability. That statement is as
-  strong as P ≠ NP, so proving it would settle P ≠ NP. It is **unsettled**.
-- `A2_for_iff_oneWay_poly`: for each family, (A2) is exactly one-wayness against polynomial-time
-  adversaries.
-- The faithfulness audit (`LiuPass/A2Audit.lean`): the adversary class is non-empty, the success
-  measure is a genuine probability, and (A2) is **false** for every family of bounded order
-  (`not_A2_for_of_bounded`, `not_A2_for_seven`), so it cannot hold by a loophole.
+What is kernel-checked (ten theorems, paper `paper/a2-formalization.tex`):
 
-This reduces (A2) to an open problem; it does not solve one.
+- `A2_for_iff_oneWay_poly`, `A2_for_iff_oneWay`: for each family, (A2) is exactly one-wayness
+  against polynomial-time adversaries.
+- `A2_faithful_iff_core`, `oneWay_of_A2_faithful`: (A2) for some polynomial-time samplable
+  family is equivalent to one explicit lower bound against every polynomial-time Turing machine.
+- The faithfulness audit (`zero_mem_polyClass`, `polyClass_nonempty`, `descSucc_zero`,
+  `A2_for_negligible_inv_ord`, `not_A2_for_of_bounded`, `not_A2_for_seven`): the adversary class
+  is non-empty, the success measure is a genuine probability, and (A2) is **false** for every
+  family of bounded order, so it cannot hold through a loophole.
+
+The informal implication "(A2) ⇒ P ≠ NP" is only a sketch (paper, Section 5); it is **not**
+formalized here. Nothing in this repository proves (A2), P ≠ NP, or the existence of one-way
+functions.
+
+## Truth Gate for (A2)
+
+`a2-truth-gate.lock.json`, `EllipticCurve_y2_x3_x2_12/A2Semantics.lean` and
+`scripts/a2-verify-lock.sh` lock one entry per theorem above against the paper text, with the
+paper's sha256 pinned. See `A2_TRUTH_GATE.md`. `A2_faithful` appears there only as a stated open
+hypothesis.

@@ -8,12 +8,12 @@ import Mathlib.Computability.TMComputable
 import EllipticCurve_y2_x3_x2_12.LiuPass.Curve
 
 /-!
-# Assumption (A2) stated faithfully over polynomial-time Turing machines
+# Assumption (A2) stated over polynomial-time Turing machines
 
-**Attempt branch — do not merge.** This file *states* (A2); it does not prove it.
-
-Paper, (A2): "Every `B ∈ 𝒞` has negligible description success `desc_B`."
-Here `𝒞` is instantiated with an honest efficiency class:
+This file *states* (A2); it does not prove it. (A2) is this repository's own framework
+assumption, introduced in `LiuPass/Framework.lean` as `MinDescHard C`: every adversary in the
+class `C` has negligible description success `descSucc`. Here `C` is instantiated with an
+explicit efficiency class:
 
 * an adversary is a deterministic, uniform Turing machine (Mathlib's `FinTM2`) running in
   time polynomial in its input length (`Turing.TM2ComputableInPolyTime`);
@@ -23,8 +23,9 @@ Here `𝒞` is instantiated with an honest efficiency class:
 * `polyClass` is the least class containing these adversaries that satisfies (A1)
   (closure under reduction of outputs modulo `ord Pₙ`).
 
-`A2_for I` is the paper's (A2) for the family `I`. `A2_faithful` asks for *some* family
-whose public parameters are computable in polynomial time from `1ⁿ` and for which (A2) holds.
+`A2_for I` is (A2) for the family `I`. `A2_faithful` asks for *some* family whose public
+parameters are computable in polynomial time from `1ⁿ` and for which (A2) holds. It is a stated
+hypothesis, not a theorem: it is not proved and is open.
 -/
 
 namespace EllipticCurve_y2_x3_x2_12
