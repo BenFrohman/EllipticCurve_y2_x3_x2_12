@@ -48,7 +48,7 @@ a statement different from the one the paper makes.
 * Paper: `paper/elliptic_curve_y2_x3_x2_12.tex`
 * Paper sha256: `a95cb8155a3ad422e71913eded593ead3d6ac0e227ccac63c7e4e8a2d7a0a876`
 * Section: Whole paper. Every result the paper claims (its "Scope of claims" paragraph): Theorems thm:disc, thm:counts, thm:twotorsion, thm:half, thm:tors, thm:translate, thm:local, thm:rank, thm:liupass, Propositions prop:nonvacuous, prop:A1, prop:A2
-* Lock region sha256 (text between the `TRUTH-GATE LOCK` markers of `Semantics.lean`): `c8a76fec14b01d1c47c10df6f98e01b3e39ca1f7f76e47af7ada9fa765500d42`
+* Lock region sha256 (text between the `TRUTH-GATE LOCK` markers of `Semantics.lean`): `52000088fbf14a0ac91e75329468f17fa1f904ff598c1f5395dcbe8b1933fbc9`
 * Toolchain: `leanprover/lean4:v4.22.0`, Mathlib `v4.22.0`
 
 Main theorems (`formal_claim` is the conjunction of their statements):

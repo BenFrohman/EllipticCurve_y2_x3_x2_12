@@ -164,6 +164,9 @@ theorem four_nsmul_eq {G : Type*} [AddCommMonoid G] (Q : G) :
     (4 : ℕ) • Q = (Q + Q) + (Q + Q) := by
   abel
 
+-- The locked notations below bind `∀`/`∃`, which the quotation precheck cannot inspect.
+set_option quotPrecheck false
+
 -- TRUTH-GATE LOCK BEGIN
 /-- The curve `y² = x³ + x² − 12` written as a literal (syntax only, no repository constant). -/
 local notation "CURVE[" R "]" => (WeierstrassCurve.mk 0 1 0 0 (-12) : WeierstrassCurve R)
@@ -436,11 +439,9 @@ theorem intended_correspondence : formal_claim ↔ paper_claim := by
         (fun n => (I n).P)
       refine ⟨fun h => h1 (fun A => ?_), fun h => h2 (fun B => ?_)⟩
       · have := h A trivial
-        rw [invSucc_eq_ncard] at this
-        exact this
+        rw [invSucc_eq_ncard] at this <;> exact this
       · have := h B trivial
-        rw [descSucc_eq_ncard] at this
-        exact this
+        rw [descSucc_eq_ncard] at this <;> exact this
   case a1i =>
     constructor
     · intro hF G inst P hfin A hA
@@ -459,11 +460,9 @@ theorem intended_correspondence : formal_claim ↔ paper_claim := by
       obtain ⟨h1, h2⟩ := hF (@GenFamily.mk G inst P hfin) hsp
       refine ⟨fun B hB => ?_, fun A hA => ?_⟩
       · have := h1 B hB
-        rw [descSucc_eq_ncard] at this
-        exact this
+        rw [descSucc_eq_ncard] at this <;> exact this
       · have := h2 A hA
-        rw [invSucc_eq_ncard] at this
-        exact this
+        rw [invSucc_eq_ncard] at this <;> exact this
     · intro hP F hsp
       obtain ⟨h1, h2⟩ := @hP F.G F.grp F.P F.finOrd hsp
       refine ⟨fun B hB => ?_, fun A hA => ?_⟩

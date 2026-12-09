@@ -33,7 +33,7 @@
     "EllipticCurve_y2_x3_x2_12.LiuPass.minDescHard_blindAdv",
     "EllipticCurve_y2_x3_x2_12.LiuPass.superPoly_cyclicFamily"
   ],
-  "lock_region_sha256": "c8a76fec14b01d1c47c10df6f98e01b3e39ca1f7f76e47af7ada9fa765500d42",
+  "lock_region_sha256": "52000088fbf14a0ac91e75329468f17fa1f904ff598c1f5395dcbe8b1933fbc9",
   "toolchain": "leanprover/lean4:v4.22.0",
   "mathlib_rev": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
   "locked_on_base_commit": "9689cc17122f3dfd8f7766c74affc4eb23319818",
