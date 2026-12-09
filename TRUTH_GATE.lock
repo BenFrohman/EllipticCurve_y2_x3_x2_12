@@ -3,7 +3,7 @@
   "semantics_module": "EllipticCurve_y2_x3_x2_12.Semantics",
   "audit_file": "EllipticCurve_y2_x3_x2_12/TruthGateAudit.lean",
   "paper_path": "paper/elliptic_curve_y2_x3_x2_12.tex",
-  "paper_sha256": "a95cb8155a3ad422e71913eded593ead3d6ac0e227ccac63c7e4e8a2d7a0a876",
+  "paper_sha256": "585de924290ce6386d6f3668f6d22b58c246d274a7e71de5a5c3dd90e21e33ed",
   "paper_section": "Whole paper. Every result the paper claims (its \"Scope of claims\" paragraph): Theorems thm:disc, thm:counts, thm:twotorsion, thm:half, thm:tors, thm:translate, thm:local, thm:rank, thm:liupass, Propositions prop:nonvacuous, prop:A1, prop:A2",
   "main_theorems": [
     "EllipticCurve_y2_x3_x2_12.Torsion.discriminant_eq",

@@ -14,7 +14,7 @@ import EllipticCurve_y2_x3_x2_12.LiuPass.Assumptions
 
 PAPER_PATH: paper/elliptic_curve_y2_x3_x2_12.tex
 PAPER_SECTION: Whole paper. Every result the paper claims (its "Scope of claims" paragraph): Theorems thm:disc, thm:counts, thm:twotorsion, thm:half, thm:tors, thm:translate, thm:local, thm:rank, thm:liupass, Propositions prop:nonvacuous, prop:A1, prop:A2
-PAPER_SHA256: a95cb8155a3ad422e71913eded593ead3d6ac0e227ccac63c7e4e8a2d7a0a876
+PAPER_SHA256: 585de924290ce6386d6f3668f6d22b58c246d274a7e71de5a5c3dd90e21e33ed
 
 Locked paper text, quoted verbatim (the scope paragraph, the definitions the bridge uses, and the
 statement of every claimed result):
