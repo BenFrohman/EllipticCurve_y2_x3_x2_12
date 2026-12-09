@@ -12,3 +12,6 @@ import EllipticCurve_y2_x3_x2_12.IsogenyDescent
 import EllipticCurve_y2_x3_x2_12.Rank
 import EllipticCurve_y2_x3_x2_12.LiuPass.Framework
 import EllipticCurve_y2_x3_x2_12.LiuPass.Curve
+import EllipticCurve_y2_x3_x2_12.LiuPass.A2
+import EllipticCurve_y2_x3_x2_12.LiuPass.ZeroMachine
+import EllipticCurve_y2_x3_x2_12.LiuPass.A2Audit
