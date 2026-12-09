@@ -7,10 +7,11 @@ defaultTargets = ["EllipticCurve_y2_x3_x2_12"]
 # PIN: Lean 4.22.0 + Mathlib v4.22.0 (matches lean-toolchain and lake-manifest.json).
 [[require]]
 name = "mathlib"
-git = "https://github.com/leanprover-community/mathlib4"
+scope = "leanprover-community"
 rev = "v4.22.0"
 
-# Every module under EllipticCurve_y2_x3_x2_12/ is built (auto-discovered, no skip list).
+# Every module under EllipticCurve_y2_x3_x2_12/ and the root module EllipticCurve_y2_x3_x2_12.lean
+# are built (auto-discovered, no skip list).
 [[lean_lib]]
 name = "EllipticCurve_y2_x3_x2_12"
 globs = ["EllipticCurve_y2_x3_x2_12", "EllipticCurve_y2_x3_x2_12.+"]

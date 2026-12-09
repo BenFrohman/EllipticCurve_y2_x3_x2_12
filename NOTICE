@@ -1,7 +1,12 @@
 EllipticCurve_y2_x3_x2_12
-Copyright 2026 Benjamin Stanley Frohman
+Copyright (c) 2026 Benjamin Stanley Frohman
+
+Author: Benjamin Stanley Frohman (ORCID: https://orcid.org/0009-0006-7068-3718)
 
 The Lean 4 code in this repository is licensed under the Apache License, Version 2.0
 (see LICENSE). The paper in paper/ is licensed under the Creative Commons Attribution 4.0
 International License (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/).
 Built on Lean 4 and Mathlib (Apache-2.0).
+
+Any use, reproduction, or redistribution, in whole or in part, must retain this NOTICE and
+credit Benjamin Stanley Frohman as the author.
