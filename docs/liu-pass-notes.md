@@ -7,7 +7,7 @@ under the Apache 2.0 license.
 Author: Benjamin Stanley Frohman (ORCID 0009-0006-7068-3718), Independent Researcher,
 Texas, United States.
 
-Status: **draft notes**. This is not the Liu–Pass theorem, and not a resolution of P vs NP.
+Status: the bridge, (A1) for concrete classes and the non-vacuity of (A2) are kernel-checked and in the paper (Section 6); (A2) for efficient classes is open. This is not the Liu–Pass theorem, and not a resolution of P vs NP.
 
 ## 1. The curve
 

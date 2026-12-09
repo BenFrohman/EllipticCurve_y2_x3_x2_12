@@ -1,38 +1,197 @@
+% Copyright (c) 2026 Benjamin Stanley Frohman. Licensed under CC BY 4.0
+% (https://creativecommons.org/licenses/by/4.0/). The Lean code it describes is Apache-2.0.
 \documentclass[11pt]{article}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[margin=1in]{geometry}
 \usepackage{hyperref}
-\title{Point Counts and Classical Torsion for the Curve $y^2 = x^3 + x^2 - 12$}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\title{Point Counts, Rational $2$-Power Torsion and a Liu--Pass-Style Bridge for the Curve $y^2 = x^3 + x^2 - 12$}
 \author{Benjamin Stanley Frohman\\
-ORCID: 0009-0004-8091-449X}
-\date{27 November 2026}
+Independent Researcher, Texas, United States\\
+ORCID: \href{https://orcid.org/0009-0006-7068-3718}{0009-0006-7068-3718}}
+\date{9 December 2026}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-The elliptic curve $E: y^2 = x^3 + x^2 - 12$ has discriminant $\Delta = -61440 = -2^{12}\cdot 3\cdot 5$. The point counts $\#E(\mathbb{F}_7) = 8$ and $\#E(\mathbb{F}_{13}) = 16$ are verified by direct enumeration. The rational $2$-torsion consists of the origin and the point $(2,0)$. The absence of a rational point of order $4$ is verified by a cubic factorization. The group-theoretic conclusion that the torsion subgroup is cyclic of order $2$ is parameterized over the injective reduction homomorphism at $p = 7$. Local insolubility of the non-trivial homogeneous spaces for the $2$-isogeny $\phi$ is recorded. The dual Selmer group and the Mordell--Weil rank remain parameterized.
+For the elliptic curve $E: y^2 = x^3 + x^2 - 12$ we prove, with every stated result checked by the Lean~4 kernel against Mathlib using only the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}: the discriminant $\Delta=-61440=-2^{12}\cdot3\cdot5$ and the primes where the model is singular; the point counts $\#E(\mathbb{F}_7) = 8$ and $\#E(\mathbb{F}_{13}) = 16$; that the rational points of order dividing $2$ are exactly $O$ and $T=(2,0)$; that no rational point $P$ has $2P=T$, so $E(\mathbb{Q})$ has no point of order $4$; that $E(\mathbb{Q})_{\mathrm{tors}}=\{O,T\}$ \emph{provided} the torsion subgroup injects into a group of order $8$ (as it does into $E(\mathbb{F}_7)$ by reduction, which is a hypothesis here); congruence obstructions for the non-trivial homogeneous spaces of the $2$-isogeny and for one dual space; and a conditional rank statement whose descent data are hypotheses. We also prove a Liu--Pass-style bridge for point generation on reductions of $E$: under a closure assumption (A1) on the adversary class, the generator $k\mapsto kP_n$ is one-way exactly when computing the minimal generation index is hard on average (A2). We prove (A1) for two concrete classes and show that (A2) fails for unbounded adversaries and holds for blind adversaries on families of super-polynomial order. (A2) for an efficient class such as probabilistic polynomial time is not proved: it would give a one-way function, and hence $\mathrm{P}\neq\mathrm{NP}$. No unconditional rank statement is claimed.
 \end{abstract}
 
 \section{The curve}
-Let $E: y^2 = x^3 + x^2 - 12$ over $\mathbb{Q}$. The discriminant is $\Delta = -61440 = -2^{12}\cdot 3\cdot 5$. The primes of bad reduction are $2$, $3$, and $5$.
+Let $E: y^2 = x^3 + x^2 - 12$ over $\mathbb{Q}$, with Weierstrass coefficients $[a_1,a_2,a_3,a_4,a_6]=[0,1,0,0,-12]$.
+
+\begin{theorem}\label{thm:disc}
+(a) $\Delta(E) = -61440$, and $61440 = 2^{12}\cdot 3\cdot 5$.
+(b) For every prime $p$, the reduction of this model modulo $p$ is singular, that is $\Delta(E)\equiv0\pmod p$, if and only if $p\in\{2,3,5\}$.
+\end{theorem}
+\begin{proof}
+With $b_2=a_1^2+4a_2=4$, $b_4=2a_4+a_1a_3=0$, $b_6=a_3^2+4a_6=-48$ and $b_8=a_1^2a_6+4a_2a_6-a_1a_3a_4+a_2a_3^2-a_4^2=-48$, the discriminant is $\Delta=-b_2^2b_8-8b_4^3-27b_6^2+9b_2b_4b_6=768-62208=-61440$, an identity that holds in every commutative ring. For (b), $\Delta\equiv0\pmod p$ means $p\mid 61440=2^{12}\cdot3\cdot5$, and a prime divides this product exactly when it is $2$, $3$ or $5$.
+\end{proof}
+\begin{remark}
+That $2$, $3$, $5$ are the primes of \emph{bad reduction} of $E$ also needs the model to be minimal at these primes. This is standard (Tate's algorithm) and is not part of the formal statement.
+\end{remark}
 
 \section{Point counts}
-Direct enumeration over the finite fields yields
-\[
-\#E(\mathbb{F}_7) = 8,\qquad \#E(\mathbb{F}_{13}) = 16.
-\]
-Both counts are verified by exhaustive search in Lean.
+For a prime $p\nmid 30$ we write $\#E(\mathbb{F}_p) = 1 + \#\{(x,y)\in\mathbb{F}_p\times\mathbb{F}_p : y^2 = x^3+x^2-12\}$: the affine solutions together with the point at infinity.
+
+\begin{theorem}\label{thm:counts}
+$\#E(\mathbb{F}_7) = 8$ and $\#E(\mathbb{F}_{13}) = 16$, where the number of affine solutions is counted by exhaustive enumeration of all $49$, respectively $169$, pairs $(x,y)$.
+\end{theorem}
+\begin{proof}
+Over $\mathbb{F}_7$ the affine solutions are $(0,\pm3)$, $(1,\pm2)$, $(2,0)$, $(6,\pm3)$, seven in all. Over $\mathbb{F}_{13}$ there are fifteen. The Lean proof is a kernel evaluation of the two finite counts.
+\end{proof}
 
 \section{Torsion}
-The point $T = (2,0)$ is nonsingular and satisfies $2T = 0$. The cubic $x^3 + x^2 - 12 = 0$ has the unique rational root $x = 2$. Consequently every rational point of order dividing $2$ is either the origin or $T$. The equation $2P = T$ has no rational solution, verified by a cubic factorization and the absence of rational squares equal to $-16$ or $240$. The conclusion that $E(\mathbb{Q})_{\mathrm{tors}} \simeq \mathbb{Z}/2\mathbb{Z}$ is parameterized over the injective reduction homomorphism $\mathrm{red}_7: E(\mathbb{Q})_{\mathrm{tors}} \to E(\mathbb{F}_7)$.
+Let $T=(2,0)$ and write $E(\mathbb{Q})$ for the group of rational points (with the chord-and-tangent law of Mathlib's affine Weierstrass points).
+
+\begin{theorem}\label{thm:twotorsion}
+(a) $T$ is a nonsingular point of $E(\mathbb{Q})$ and $2T = O$.
+(b) The only rational root of $x^3 + x^2 - 12$ is $x = 2$.
+(c) Every $P\in E(\mathbb{Q})$ with $2P = O$ is $O$ or $T$.
+\end{theorem}
+\begin{proof}
+(a) $2^3+2^2-12=0$, and the partial derivative $-(3x^2+2x)$ is $-16\neq0$ at $x=2$, so $T$ is nonsingular; since $y(T)=0=-y(T)$, $T$ is its own negative, so $2T=O$.
+(b) $x^3+x^2-12=(x-2)\bigl((x+\tfrac32)^2+\tfrac{15}4\bigr)$ and the second factor is positive.
+(c) If $P=(x,y)$ is affine and $P+P=O$ then $P=-P$, so $y=-y$, i.e.\ $y=0$. Then $x^3+x^2-12=0$, so $x=2$ by (b), and $P=T$.
+\end{proof}
+
+\begin{theorem}\label{thm:half}
+No $P\in E(\mathbb{Q})$ satisfies $2P = T$. Consequently every $Q\in E(\mathbb{Q})$ with $4Q = O$ satisfies $2Q = O$: $E(\mathbb{Q})$ has no point of order $4$.
+\end{theorem}
+\begin{proof}
+$2O=O\neq T$, and if $P=(x,y)$ with $y=0$ then $2P=O\neq T$. Otherwise $y\neq0$ and the tangent slope is $\ell=(3x^2+2x)/(2y)$, and $x(2P)=\ell^2-1-2x$. If $2P=T$ then $\ell^2=2x+3$; multiplying by $4y^2=4(x^3+x^2-12)$ and using $(2\ell y)^2=(3x^2+2x)^2$ gives
+$(3x^2+2x)^2-4(2x+3)(x^3+x^2-12)=(x^2-4x-12)^2=0$, so $x=6$ or $x=-2$. Then $y^2=240$ or $y^2=-16$. The second is impossible over $\mathbb{Q}$. The first is impossible because a rational square root of $240$ would be an integer $z$ with $z^2=240$ (an integral root of $X^2-240$), and $240\equiv6\pmod9$ is not a square modulo $9$. For the consequence, if $4Q=O$ then $2(2Q)=O$, so $2Q\in\{O,T\}$ by Theorem~\ref{thm:twotorsion}(c), and $2Q=T$ is excluded.
+\end{proof}
+
+\begin{theorem}\label{thm:tors}
+Let $H$ be a finite abelian group with $\#H = 8$ and let $\mathrm{red}\colon E(\mathbb{Q})_{\mathrm{tors}}\to H$ be an injective group homomorphism. Then every $P\in E(\mathbb{Q})_{\mathrm{tors}}$ is $O$ or $T$.
+\end{theorem}
+\begin{proof}
+For $P$ in the torsion subgroup, $8\,\mathrm{red}(P)=0$ in $H$ by Lagrange, so $8P=O$ by injectivity. Put $A=4P$: then $2A=O$, so $A\in\{O,T\}$ by Theorem~\ref{thm:twotorsion}(c), and $A=2(2P)=T$ is excluded by Theorem~\ref{thm:half}; hence $4P=O$. Repeating with $2P$, then with $P$, gives $2P=O$ and $P\in\{O,T\}$.
+\end{proof}
+\begin{remark}
+For $H=E(\mathbb{F}_7)$ (of order $8$ by Theorem~\ref{thm:counts}) the reduction map is injective on torsion by the classical theorem on reduction [Silverman, VII.3.1]. That theorem is \emph{not} formalized here; it is the hypothesis of Theorem~\ref{thm:tors}. Given it, $E(\mathbb{Q})_{\mathrm{tors}}=\{O,T\}\cong\mathbb{Z}/2\mathbb{Z}$ by Theorem~\ref{thm:twotorsion}(a).
+\end{remark}
 
 \section{Local obstructions and rank}
-The non-trivial homogeneous spaces for the $2$-isogeny $\phi$ corresponding to $b_1 \in \{-1,-2,2\}$ are locally insoluble. The dual Selmer group order and the Mordell--Weil rank remain parameterized over the $2$-isogeny descent exact sequence. No unconditional rank statement is claimed.
+\begin{theorem}\label{thm:translate}
+For all $x,y$ in any commutative ring, $y^2=x^3+x^2-12$ if and only if $y^2=X(X^2+7X+16)$ with $X=x-2$.
+\end{theorem}
+\begin{proof}
+$(x-2)\bigl((x-2)^2+7(x-2)+16\bigr)=x^3+x^2-12$ by expanding.
+\end{proof}
 
-\section{Status}
-The verified content is the discriminant, the point counts, the rational $2$-torsion classification, and the absence of rational order-$4$ points. The reduction homomorphism, the dual Selmer group, and the rank are not formalized.
+In the model $y^2=X(X^2+7X+16)$ the point $T$ becomes $(0,0)$. For the $2$-isogeny $\phi$ with kernel $\{O,T\}$ and $b_1\mid 16$, the homogeneous space is $C_{b_1}\colon N^2=b_1M^4+7M^2e^2+(16/b_1)e^4$ [Silverman, X.4.9], and the non-trivial classes are $b_1\in\{-1,-2,2\}$. The isogenous curve is $Y^2=X(X^2-14X-15)$, whose space for $d=3$ is $C'_3\colon N^2=3M^4-14M^2e^2-5e^4$.
+
+\begin{theorem}\label{thm:local}
+(a) $N^2=-M^4+7M^2e^2-16e^4$ has no solution in $\mathbb{Z}/64\mathbb{Z}$ with $M$ or $e$ odd.
+(b) $N^2=-2M^4+7M^2e^2-8e^4$ has no solution in $\mathbb{Z}/32\mathbb{Z}$ with $M$ or $e$ odd.
+(c) $N^2=2M^4+7M^2e^2+8e^4$ has no solution in $\mathbb{Z}/3\mathbb{Z}$ with $(M,e)\neq(0,0)$.
+(d) $N^2=3M^4-14M^2e^2-5e^4$ has no solution in $\mathbb{Z}/64\mathbb{Z}$ with $M$ or $e$ odd.
+\end{theorem}
+\begin{proof}
+In each case the right-hand side takes, on the admissible pairs $(M,e)$, only values in an explicit finite set of residues, and no square lies in that set. For (a) and (d) the residues modulo $64$ are
+\[
+\{6,11,14,15,22,27,28,30,31,32,38,43,46,47,48,54,59,60,62,63\}
+\]
+and
+\[
+\{3,11,19,27,35,43,48,51,59\},
+\]
+for (b) they are $\{5,8,13,14,20,21,24,26,29,30\}$ modulo $32$, and for (c) the value is $2$ modulo $3$. Both facts are finite checks evaluated by the kernel.
+\end{proof}
+\begin{remark}
+Scaling a $\mathbb{Q}_\ell$-point of a homogeneous space so that $M,e$ are $\ell$-adic integers, not both divisible by $\ell$, and reducing shows that Theorem~\ref{thm:local} implies that $C_{-1}$, $C_{-2}$ and $C'_3$ have no $\mathbb{Q}_2$-points and $C_2$ has no $\mathbb{Q}_3$-points. This standard deduction is not formalized.
+\end{remark}
+
+\begin{theorem}\label{thm:rank}
+Let $r,s,s',t,t'$ be natural numbers (to be read as the rank of $E(\mathbb{Q})$, the orders of the two Selmer groups and of the two Tate--Shafarevich groups of the descent) with $2^r\cdot4\cdot t\cdot t' = s\cdot s'$, $s = 1$, $s' = 4$, $t\geq1$ and $t'\geq1$. Then $r = 0$, $t = 1$ and $t' = 1$.
+\end{theorem}
+\begin{proof}
+Substituting, $2^r\cdot4\cdot t t'=4$, so $2^r\,t\,t'=1$; a product of natural numbers is $1$ only if each factor is $1$, and $2^r=1$ forces $r=0$.
+\end{proof}
+The descent identity and the two Selmer orders are hypotheses of Theorem~\ref{thm:rank}. They are not derived here, so no unconditional rank statement is claimed.
+
+\section{A Liu--Pass-style bridge for point generation}\label{sec:liupass}
+Liu and Pass [LP] prove that one-way functions exist if and only if time-bounded Kolmogorov complexity is mildly hard on average. That theorem is \emph{not} formalized here: Mathlib has no time-bounded machines, no probabilistic polynomial-time adversaries and no universal machine. This section proves a weaker, exact statement about point generation, over an explicit but abstract class of adversaries.
+
+\paragraph{Setting.} A \emph{generation family} is a sequence of abelian groups $G_n$ with points $P_n\in G_n$ of finite order $N_n=\operatorname{ord}(P_n)$. On the curve, $G_n=E(\mathbb{F}_{p_n})$ for primes $p_n\nmid 30$ (so the model is nonsingular modulo $p_n$ by Theorem~\ref{thm:disc}). The point generator is $\mathrm{gen}_n(k)=kP_n$ with $k$ uniform on $\{0,\dots,N_n-1\}$. The \emph{generation complexity} of a point $Q$ is $\mathrm{minDesc}_n(Q)$, the least $m$ with $mP_n=Q$: a minimal description of $Q$ relative to the fixed decoder $m\mapsto mP_n$, not relative to a universal machine. An adversary is any family of maps $A_n\colon G_n\to\mathbb{N}$. Its inversion success $\mathrm{inv}_A(n)$ is the number of $k<N_n$ with $A_n(kP_n)P_n=kP_n$, divided by $N_n$; its description success $\mathrm{desc}_A(n)$ is the number of $k<N_n$ with $A_n(kP_n)=\mathrm{minDesc}_n(kP_n)$, divided by $N_n$. A sequence $\varepsilon$ is \emph{negligible} if for every $c\in\mathbb{N}$ there is $N_0$ with $\varepsilon(n)\le(n+1)^{-c}$ for all $n\ge N_0$; it is \emph{mildly hard} if for some $c$ there is $N_0$ with $\varepsilon(n)\le1-(n+1)^{-c}$ for all $n\ge N_0$.
+
+\paragraph{The two named assumptions.} Let $\mathcal C$ be a class of adversaries.
+\begin{itemize}
+\item[(A1)] \emph{Closure under reduction.} If $A\in\mathcal C$, then the adversary $Q\mapsto A_n(Q)\bmod N_n$ is in $\mathcal C$.
+\item[(A2)] \emph{Average-case hardness of generation complexity.} Every $B\in\mathcal C$ has negligible description success $\mathrm{desc}_B$.
+\end{itemize}
+
+\begin{theorem}[Liu--Pass-style bridge]\label{thm:liupass}
+Let $p_n$ be primes with $p_n\nmid 30$, let $P_n\in E(\mathbb{F}_{p_n})$, and let $\mathcal C$ be any class of adversaries satisfying (A1). Then:
+(a) every $A\in\mathcal C$ has negligible $\mathrm{inv}_A$ (the generator is one-way against $\mathcal C$) if and only if (A2) holds;
+(b) every $A\in\mathcal C$ has mildly hard $\mathrm{inv}_A$ if and only if every $B\in\mathcal C$ has mildly hard $\mathrm{desc}_B$;
+(c) more generally, for every property $\mathcal H$ of sequences that is closed under passing to pointwise smaller sequences, every $A\in\mathcal C$ has $\mathcal H(\mathrm{inv}_A)$ if and only if every $B\in\mathcal C$ has $\mathcal H(\mathrm{desc}_B)$;
+(d) negligibility and mild hardness are both closed under passing to pointwise smaller sequences.
+In particular, under (A1) and (A2) the generator is one-way against $\mathcal C$.
+\end{theorem}
+\begin{proof}
+Fix $n$ and $k<N_n$. Since $P_n$ has order $N_n$, $aP_n=kP_n$ holds if and only if $a\bmod N_n=k$; and $\mathrm{minDesc}_n(kP_n)=k$, because $k$ itself is a description and any $m$ with $mP_n=kP_n$ has $k=m\bmod N_n\le m$. Two consequences follow. First, $A$ inverts the sample $kP_n$ exactly when the reduced adversary $A\bmod N$ outputs $\mathrm{minDesc}_n(kP_n)$, so $\mathrm{inv}_A=\mathrm{desc}_{A\bmod N}$. Second, outputting the minimal description inverts the sample, so $\mathrm{desc}_B\le\mathrm{inv}_B$ pointwise. For (c): if every $\mathrm{inv}_A$ has $\mathcal H$, then for $B\in\mathcal C$, $\mathrm{desc}_B\le\mathrm{inv}_B$ and downward closure give $\mathcal H(\mathrm{desc}_B)$. Conversely, if every $\mathrm{desc}_B$ has $\mathcal H$, then for $A\in\mathcal C$ the reduced adversary is in $\mathcal C$ by (A1), and $\mathrm{inv}_A=\mathrm{desc}_{A\bmod N}$ has $\mathcal H$. For (d), a bound $\varepsilon(n)\le\beta(n)$ holding eventually is inherited by every $\delta\le\varepsilon$. Parts (a) and (b) are (c) with $\mathcal H$ negligibility and mild hardness, which is allowed by (d).
+\end{proof}
+
+\begin{proposition}[(A2) fails without an efficiency restriction]\label{prop:nonvacuous}
+Let $p_n$ be primes with $p_n\nmid 30$ and $P_n\in E(\mathbb{F}_{p_n})$. If $\mathcal C$ is the class of all adversaries, then the generator is not one-way against $\mathcal C$ and (A2) fails.
+\end{proposition}
+\begin{proof}
+The exact discrete-logarithm adversary $Q\mapsto\mathrm{minDesc}_n(Q)$ inverts every sample, so its inversion success is the constant $1$, which is not negligible ($1\le(n+1)^{-1}$ fails for $n\ge1$). By Theorem~\ref{thm:liupass}(a), (A2) fails as well.
+\end{proof}
+
+\begin{proposition}[(A1) for concrete classes]\label{prop:A1}
+Let $(G_n,P_n)$ be any generation family.
+(i) If an adversary is blind, i.e.\ there is $g\colon\mathbb{N}\to\mathbb{N}$ with $A_n(Q)=g(n)$ for all $n$ and $Q$, then so is $Q\mapsto A_n(Q)\bmod N_n$.
+(ii) For every bound $b\colon\mathbb{N}\to\mathbb{N}$: if $A_n(Q)\le b(n)$ for all $n$ and $Q$, then $A_n(Q)\bmod N_n\le b(n)$ for all $n$ and $Q$.
+So the blind adversaries and, for each $b$, the $b$-bounded adversaries satisfy (A1).
+\end{proposition}
+\begin{proof}
+(i) The reduced adversary is blind with $g'(n)=g(n)\bmod N_n$. (ii) $a\bmod N\le a$ for all natural numbers $a$ and $N$.
+\end{proof}
+
+\begin{proposition}[(A2) is not vacuous]\label{prop:A2}
+(i) Let $(G_n,P_n)$ be a generation family whose orders grow super-polynomially: for every $c\in\mathbb{N}$ there is $N_0$ with $(n+1)^c\le N_n$ for all $n\ge N_0$. Then every blind adversary has negligible description success, and every blind adversary has negligible inversion success: the blind class satisfies (A2), and the generator is one-way against it.
+(ii) The family $G_n=\mathbb{Z}/(n+1)^n\mathbb{Z}$, $P_n=1$ grows super-polynomially: for every $c$ there is $N_0$ with $(n+1)^c\le\operatorname{ord}(1)$ in $\mathbb{Z}/(n+1)^n\mathbb{Z}$ for all $n\ge N_0$.
+\end{proposition}
+\begin{proof}
+(i) A blind adversary outputs $g(n)$ on every sample, and by $\mathrm{minDesc}_n(kP_n)=k$ it is correct on at most the one sample $k=g(n)$, so $\mathrm{desc}_B(n)\le 1/N_n\le(n+1)^{-c}$ for $n\ge N_0$. One-wayness then follows from Theorem~\ref{thm:liupass}(a) in its abstract form, the blind class satisfying (A1) by Proposition~\ref{prop:A1}. (ii) $\operatorname{ord}(1)=(n+1)^n\ge(n+1)^c$ once $n\ge c$.
+\end{proof}
+
+\paragraph{Status of (A2).} For an efficient class $\mathcal C$, such as probabilistic polynomial-time adversaries, (A2) is \emph{not proved} here and stays a named open hypothesis: it is a hypothesis of Theorem~\ref{thm:liupass}, never an axiom. Proving it for an explicit family would, by Theorem~\ref{thm:liupass}(a), show that the point generator is a one-way function; the existence of a one-way function implies $\mathrm{P}\neq\mathrm{NP}$, which is open. Propositions~\ref{prop:nonvacuous} and~\ref{prop:A2} show only that (A2) is a genuine restriction: false for all adversaries, true for the (weak) blind class.
+
+\paragraph{Scope.} Theorem~\ref{thm:liupass} is not the Liu--Pass theorem, does not show that one-way functions exist, and says nothing about P versus NP or about the hardness of the elliptic-curve discrete logarithm.
+
+\section{Lean certificate}\label{sec:cert}
+Every theorem and proposition above is a Lean~4 theorem in the repository \url{https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12}, checked by the Lean kernel and replayed by the external checker \texttt{leanchecker}, with toolchain \texttt{leanprover/lean4:v4.22.0} and Mathlib \texttt{v4.22.0}, and \texttt{\#print axioms} reporting only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} (no \texttt{sorry}, no \texttt{native\_decide}, no added axioms):
+{\raggedright
+\begin{itemize}
+\item Theorem~\ref{thm:disc}: \texttt{Torsion.discriminant\_eq}, \texttt{Torsion.singular\_reduction\_iff}.
+\item Theorem~\ref{thm:counts}: \texttt{point\_count\_F7}, \texttt{point\_count\_F13}.
+\item Theorem~\ref{thm:twotorsion}: \texttt{Torsion.T2\_facts}, \texttt{Torsion.cubic\_rat\_root\_unique}, \texttt{Torsion.two\_torsion}.
+\item Theorem~\ref{thm:half}: \texttt{Torsion.no\_half\_T2}, \texttt{Torsion.no\_order\_four}.
+\item Theorem~\ref{thm:tors}: \texttt{Torsion.torsion\_of\_injective\_red}.
+\item Theorem~\ref{thm:translate}: \texttt{Rank.translate\_model}.
+\item Theorem~\ref{thm:local}: \texttt{Rank.phi\_space\_neg1\_insoluble\_mod64}, \texttt{Rank.phi\_space\_neg2\_insoluble\_mod32}, \texttt{Rank.phi\_space\_two\_insoluble\_mod3}, \texttt{Rank.dual\_phi\_space\_3\_insoluble\_mod64}.
+\item Theorem~\ref{thm:rank}: \texttt{Rank.rank\_eq\_zero\_of\_two\_descent}.
+\item Theorem~\ref{thm:liupass}: \texttt{LiuPass.liuPass\_style\_equivalence}, \texttt{LiuPass.liuPass\_style\_equivalence\_mild}, \texttt{LiuPass.liuPass\_curve\_hard\_iff}, \texttt{LiuPass.negligible\_downwardClosed}, \texttt{LiuPass.mildlyHard\_downwardClosed}.
+\item Proposition~\ref{prop:nonvacuous}: \texttt{LiuPass.allAdv\_curve\_nonvacuous}.
+\item Proposition~\ref{prop:A1}: \texttt{LiuPass.blind\_closed\_reduce}, \texttt{LiuPass.bounded\_closed\_reduce}.
+\item Proposition~\ref{prop:A2}: \texttt{LiuPass.minDescHard\_blindAdv}, \texttt{LiuPass.superPoly\_cyclicFamily}.
+\end{itemize}
+All names are in the namespace \texttt{EllipticCurve\_y2\_x3\_x2\_12}. The file \texttt{EllipticCurve\_y2\_x3\_x2\_12/Semantics.lean} contains an independent Lean transcription \texttt{paper\_claim} of every statement above, written in Mathlib terms only, and a proof of \texttt{formal\_claim}~$\leftrightarrow$~\texttt{paper\_claim} that does not use the theorems; the Truth Gate workflow checks this lock on every commit. Rebuild: \texttt{lake exe cache get \&\& lake build}.
+The CI runs that certified this version are listed in the repository (README and the kernel-certificate artifact).\par
+}
+
+\paragraph{Scope of claims.} The results this paper claims are exactly Theorems~\ref{thm:disc}, \ref{thm:counts}, \ref{thm:twotorsion}, \ref{thm:half}, \ref{thm:tors}, \ref{thm:translate}, \ref{thm:local}, \ref{thm:rank} and~\ref{thm:liupass}, and Propositions~\ref{prop:nonvacuous}, \ref{prop:A1} and~\ref{prop:A2}. The remarks record standard facts that are not formalized and are not claimed as formal results.
 
 \begin{thebibliography}{9}
 \bibitem{Silverman} J.~H.~Silverman, \emph{The Arithmetic of Elliptic Curves}, 2nd ed., Springer, 2009.
+\bibitem{LP} Y.~Liu and R.~Pass, On one-way functions and Kolmogorov complexity, \emph{FOCS 2020}, 1243--1254.
 \end{thebibliography}
 \end{document}

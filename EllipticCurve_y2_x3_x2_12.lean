@@ -12,3 +12,7 @@ import EllipticCurve_y2_x3_x2_12.IsogenyDescent
 import EllipticCurve_y2_x3_x2_12.Rank
 import EllipticCurve_y2_x3_x2_12.LiuPass.Framework
 import EllipticCurve_y2_x3_x2_12.LiuPass.Curve
+import EllipticCurve_y2_x3_x2_12.LiuPass.Assumptions
+import EllipticCurve_y2_x3_x2_12.Torsion
+import EllipticCurve_y2_x3_x2_12.Semantics
+import EllipticCurve_y2_x3_x2_12.TruthGateAudit

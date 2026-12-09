@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this formalization, please cite it as below."
-title: ". (Lean 4 formalization)"
+title: "Point Counts, Rational 2-Power Torsion and a Liu–Pass-Style Bridge for the Curve y^2 = x^3 + x^2 - 12 (Lean 4 formalization)"
 type: software
 authors:
   - family-names: Frohman
@@ -9,5 +9,12 @@ authors:
     orcid: "https://orcid.org/0009-0006-7068-3718"
     affiliation: "Independent Researcher, Texas, United States"
 license: Apache-2.0
-repository-code: "https://github.com/BenFrohman/."
-url: "https://github.com/BenFrohman/."
+repository-code: "https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12"
+url: "https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12"
+date-released: "2026-12-09"
+keywords:
+  - Lean 4
+  - Mathlib
+  - elliptic curves
+  - torsion
+  - one-way functions
