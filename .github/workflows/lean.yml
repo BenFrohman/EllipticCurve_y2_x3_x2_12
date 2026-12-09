@@ -41,10 +41,12 @@ jobs:
           echo "OK: no 'declaration uses sorry' and no error in build.log or axioms log"
       - name: Standard axioms only
         run: |
-          OK="depends on axioms: \[(propext|Classical\.choice|Quot\.sound)(, (propext|Classical\.choice|Quot\.sound))*\]$|does not depend on any axioms$"
-          n=$(grep -c "^#print axioms" AxiomAudit.lean)
-          m=$(grep -E "^'" axioms.txt | grep -cE "$OK" || true)
-          t=$(grep -cE "^'" axioms.txt || true)
+          export OK="depends on axioms: \[(propext|Classical\.choice|Quot\.sound)(, (propext|Classical\.choice|Quot\.sound))*\]$|does not depend on any axioms$"
+          # counts with awk, which exits 0 when there are zero matches
+          n=$(awk '/^#print axioms/ {c++} END {print c+0}' AxiomAudit.lean)
+          export Q="'"
+          m=$(awk 'substr($0, 1, 1) == ENVIRON["Q"] && $0 ~ ENVIRON["OK"] {c++} END {print c+0}' axioms.txt)
+          t=$(awk 'substr($0, 1, 1) == ENVIRON["Q"] {c++} END {print c+0}' axioms.txt)
           echo "audited $n declarations, $t results, $m standard-only"
           if [ "$n" -ne "$m" ] || [ "$n" -ne "$t" ]; then echo "FAIL: non-standard axiom output"; exit 1; fi
       - name: Upload logs
