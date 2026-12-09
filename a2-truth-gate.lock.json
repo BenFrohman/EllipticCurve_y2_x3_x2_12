@@ -14,11 +14,11 @@
   ],
   "paper": {
     "path": "paper/a2-formalization.tex",
-    "sha256": "8ce553c8dfe8735b94d451da25d1eae66b96b53b54b3a49a6e93dfe1c39fe81e",
+    "sha256": "1bc740d26192b2ee4a958f721f7a784b3390a0618624d30309986aa8b8250f03",
     "section": "Sections 3-6 (equivalence and reduction, audit theorems, follow-up modules; see each entry's @section)"
   },
   "openHypothesis": "A2_faithful is an open hypothesis: it appears only as Paper.open_hypothesis and is not proved",
-  "transcriptionRegionSha256": "00525277605565fb64247f28ed9be3f3c92c9a2e82739b79e7c60a36f0f93d2b",
+  "transcriptionRegionSha256": "ddb24ed8eea0bb0e02b4dfb688b5c77798f46b6e0e3d842e3b915c8c3b47ed69",
   "entries": [
     {
       "id": "iffpoly",
