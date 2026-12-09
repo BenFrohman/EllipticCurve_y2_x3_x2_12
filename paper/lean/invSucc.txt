@@ -1,0 +1,3 @@
+def invSucc (A : Adv F) (n : ℕ) : ℚ :=
+  (((Finset.range (F.ord n)).filter
+      (fun k => F.gen n (A n (F.gen n k)) = F.gen n k)).card : ℚ) / (F.ord n : ℚ)

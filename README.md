@@ -1,6 +1,6 @@
 # EllipticCurve_y2_x3_x2_12
 
-[![Lean CI](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/lean.yml) [![Kernel certificate](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/kernel-certificate.yml/badge.svg?branch=main)](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/kernel-certificate.yml) [![truth-gate](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/truth-gate.yml/badge.svg?branch=main)](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/truth-gate.yml) [![Paper PDF](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/paper.yml/badge.svg?branch=main)](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/paper.yml) [![Layout and headers](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/layout.yml/badge.svg?branch=main)](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/layout.yml) [![Lake manifest](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/lake-manifest.yml/badge.svg?branch=main)](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/lake-manifest.yml)
+[![Lean CI](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/lean.yml) [![Kernel certificate](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/kernel-certificate.yml/badge.svg?branch=main)](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/kernel-certificate.yml) [![truth-gate](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/truth-gate.yml/badge.svg?branch=main)](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/truth-gate.yml) [![Paper PDF](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/paper.yml/badge.svg?branch=main)](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/paper.yml) [![Layout and headers](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/layout.yml/badge.svg?branch=main)](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/layout.yml) [![Lake manifest](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/lake-manifest.yml/badge.svg?branch=main)](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/lake-manifest.yml) [![A2 Truth Gate](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/a2-truth-gate.yml/badge.svg?branch=main)](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/a2-truth-gate.yml)
 [![Code: Apache-2.0](https://img.shields.io/badge/code-Apache%202.0-blue.svg)](LICENSE) [![Paper: CC BY 4.0](https://img.shields.io/badge/paper-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/) [![Lean 4.22.0](https://img.shields.io/badge/Lean-v4.22.0-purple.svg)](lean-toolchain) [![ORCID](https://img.shields.io/badge/ORCID-0009--0006--7068--3718-brightgreen.svg)](https://orcid.org/0009-0006-7068-3718)
 
 © 2026 Benjamin Stanley Frohman. Author: [Benjamin Stanley Frohman](https://orcid.org/0009-0006-7068-3718)
@@ -35,12 +35,59 @@ equivalent to the statements of the Lean theorems, and CI fails if the paper and
 
 ## What is NOT proved
 
-* **(A2) for an efficient adversary class** (e.g. probabilistic polynomial time) is an open, named
-  hypothesis of the bridge, never an axiom. Proving it would give a one-way function and hence
-  P ≠ NP. The bridge is not the Liu–Pass theorem.
+* **(A2) for an efficient adversary class** is an open, named hypothesis of the bridge, never an
+  axiom. For the specific family of this repository it says exactly that `k ↦ k • Pₙ` on
+  `E(𝔽_{pₙ})` is one-way against deterministic uniform polynomial-time adversaries (see the
+  section on (A2) below). That (A2) would imply P ≠ NP is only a sketch (paper
+  `paper/a2-formalization.tex`, Section 5) and is not formalized. The bridge is not the Liu–Pass
+  theorem.
 * The injectivity of reduction on torsion (a hypothesis of Thm 5), the minimality of the model, the
   passage from the congruences of Thm 7 to local insolubility, the descent identity and the Selmer
   orders (hypotheses of Thm 8), and the rank of E(ℚ). No unconditional rank statement is claimed.
+
+## Assumption (A2): stated, audited, and reduced (not proved)
+
+`LiuPass/A2.lean` states assumption (A2) of this repository's framework over deterministic,
+uniform polynomial-time Turing machines in Mathlib's model (`FinTM2`, `TM2ComputableInPolyTime`).
+**(A2) is not proved here, and is open.** Precisely, (A2) for a family of base points says that
+the point generator `k ↦ k • Pₙ` on `E(𝔽_{pₙ})` is one-way against those adversaries. It is a
+statement about this specific family and adversary class, not the existence of one-way functions
+in general.
+
+What is kernel-checked (ten theorems, paper `paper/a2-formalization.tex`):
+
+- `A2_for_iff_oneWay_poly`, `A2_for_iff_oneWay`: for each family, (A2) is exactly one-wayness
+  against polynomial-time adversaries.
+- `A2_faithful_iff_core`, `oneWay_of_A2_faithful`: (A2) for some polynomial-time samplable
+  family is equivalent to one explicit lower bound against every polynomial-time Turing machine.
+- The faithfulness audit (`zero_mem_polyClass`, `polyClass_nonempty`, `descSucc_zero`,
+  `A2_for_negligible_inv_ord`, `not_A2_for_of_bounded`, `not_A2_for_seven`): the adversary class
+  is non-empty, the success measure is a genuine probability, and (A2) is **false** for every
+  family of bounded order, so it cannot hold through a loophole.
+
+The informal implication "(A2) ⇒ P ≠ NP" is only a sketch (paper, Section 5); it is **not**
+formalized here. Nothing in this repository proves (A2), P ≠ NP, or the existence of one-way
+functions.
+
+## A2 follow-up modules (`EllipticCurve_y2_x3_x2_12/A2Follow/`)
+
+What these files prove, and what they do **not**:
+
+* `SanityChecks`: counting facts only (witness existence, pigeonhole bound on K^t-style compressible strings, uniform-input inversion bound `2^n/2^m`, counting form of inverter ⇒ distinguisher). Information-theoretic, not computational hardness.
+* `BitAdequacy`: `BitCodec` / `ImplementsOnBits`, linking `Fin (2^n)` maps to `List Bool` tape functions.
+* `TM2Bounds`: TM2 stack-growth bound, polynomial arithmetic of a composition, and two smoke tests (`id ∘ id`; a real machine for `w ↦ decide (id w = w)`). The composed machine itself is **not** constructed.
+* `TM2Hyp`: `PolyTimeComp` and `PolyTimeSelfEq` are **named `Prop` hypotheses, not proved** (Mathlib has `TM2ComputableInPolyTime.comp` only as `proof_wanted`). `distinguisher_is_polytime` and `full_prg_distinguisher_reduction` are therefore conditional on them.
+* `Blinding`: random self-reducibility on the cyclic subgroup `⟨P⟩` (bijectivity / unique blinding scalar), including the curve instantiation. Efficiency of the blinding wrapper is not formalized.
+* `GGMCounting`: linear-trace collision counting and arithmetic corollaries only; **not** the adaptive generic-group model.
+
+(A2) remains an open `Prop` hypothesis; nothing here proves A2 or A2 ⇒ P ≠ NP unconditionally. Axiom output for every declaration is produced by CI (`AxiomAudit.lean`).
+
+## Truth Gate for (A2)
+
+`a2-truth-gate.lock.json`, `EllipticCurve_y2_x3_x2_12/A2Semantics.lean` and
+`scripts/a2-verify-lock.sh` lock one entry per theorem above against the paper text, with the
+paper's sha256 pinned. See `A2_TRUTH_GATE.md`. `A2_faithful` appears there only as a stated open
+hypothesis.
 
 ## Reproducibility
 
@@ -55,6 +102,7 @@ lake exe cache get          # prebuilt Mathlib for the pinned revision
 lake build                  # builds every module, including the Truth Gate audit
 lake env lean AxiomAudit.lean   # #print axioms for every theorem
 bash scripts/verify-lock.sh     # Truth Gate verdict (truth-gate-report/)
+bash scripts/a2-verify-lock.sh  # Truth Gate for the (A2) paper
 ```
 
 Do not run `lake update`: it would move the pinned manifest. CI (`.github/workflows/`): Lean CI

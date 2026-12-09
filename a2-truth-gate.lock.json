@@ -1,0 +1,177 @@
+{
+  "schema": 2,
+  "repo": "BenFrohman/EllipticCurve_y2_x3_x2_12",
+  "toolchain": "leanprover/lean4:v4.22.0",
+  "semantics": "EllipticCurve_y2_x3_x2_12/A2Semantics.lean",
+  "approval": {
+    "status": "STANDING RULE (author, 2026-11-24): approved if the statements match and the matching statement typechecks through the Lean kernel as passing",
+    "note": "The kernel certifies only that the repository theorems are equivalent (by an explicit bridge) to the independently transcribed statements of paper/a2-formalization.tex. It does not prove A2_faithful, and nothing here proves P != NP."
+  },
+  "standard_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "paper": {
+    "path": "paper/a2-formalization.tex",
+    "sha256": "ce22a91f6d722ab557110ecb61adbdfdeffb0e2458d023bc34e194094e8caa61",
+    "section": "Sections 3-4 (Equivalence and reduction; The audit theorems)"
+  },
+  "openHypothesis": "A2_faithful is an open hypothesis: it appears only as Paper.open_hypothesis and is not proved",
+  "transcriptionRegionSha256": "8a1c50889c5add3a326f29ae1976ddd8da04c713afbfd83db46040a60b10c861",
+  "entries": [
+    {
+      "id": "iffpoly",
+      "leanTheorem": "EllipticCurve_y2_x3_x2_12.LiuPass.A2_for_iff_oneWay_poly",
+      "publicTheorem": "EllipticCurve_y2_x3_x2_12.A2Semantics.A2_for_iff_oneWay_poly_locked",
+      "quotes": [
+        "For every $I$: $\\mathsf{A2}_I$ if and only if every polynomial-time adversary $A$ (not closed under \\lean{reduce}) has negligible inversion success $\\invS(A)$.",
+        "For a family $I\\colon\\mathbb{N}\\to\\mathsf{CurveInstance}$: \\emph{every $B\\in\\mathrm{polyClass}(I)$ has negligible description success}, $\\mathsf{A2}_I:=\\mathsf{MinDescHard}(\\mathrm{polyClass}(I))$, i.e.\\ $\\forall B\\in\\mathrm{polyClass}(I)$, $\\forall c$, $\\exists N$, $\\forall n\\ge N$, $\\descS(B)(n)\\le (n+1)^{-c}$.",
+        "$A$ is a \\emph{polynomial-time adversary} for $I$, written \\lean{PolyTimeAdv}$\\,I\\,A$, if there is a single $f\\colon\\mathsf{List\\,Bool}\\to\\mathsf{List\\,Bool}$ computed by one polynomial-time \\mlean{FinTM2}, uniformly in $n$, such that $A_n(Q)=\\mathrm{decodeNat}\\bigl(f(\\mathrm{advInput}\\;I\\;n\\;Q)\\bigr)$ for all $n,Q$. The output bit string is read as a natural number by Mathlib's \\mlean{decodeNat}, which satisfies $\\mathrm{decodeNat}(\\mathrm{encodeNat}(m))=m$ (\\mlean{decode_encodeNat}), so every natural number is representable.",
+        "\\lean{polyClass}$\\,I$ is the least class that contains the polynomial-time adversaries and is closed under reducing outputs modulo $\\ord_n$ (assumption (A1)): $B$ is a member iff $B=A$ or $B=\\red A$ for some polynomial-time $A$.",
+        "A sequence $\\varepsilon\\colon\\mathbb{N}\\to\\mathbb{Q}$ is \\emph{negligible} if for every $c\\in\\mathbb{N}$ there is $N$ with $\\varepsilon(n)\\le (n+1)^{-c}$ for all $n\\ge N$.",
+        "\\invS(A)(n)=\\frac{\\bigl|\\{k<\\ord_n:\\ A_n(kP_n)\\cdot P_n=kP_n\\}\\bigr|}{\\ord_n},\\\\[2pt]"
+      ],
+      "paperClaimSha256": "65c00bd7af52d5b42c0bd16b9a236a023e71212599ce6bbd37427ed94d4783bb",
+      "formalClaimSha256": "27c0a1e3077f9165767e4eec9a157211a758993aa6dc4bd8c6f718b943f27988",
+      "correspondenceSha256": "3fa78b69579a677c51bb730a50691146cc7807fb5d794e967065793ef8f9ce4c",
+      "publicTheoremSha256": "7f3add6f64565656d496a13c23e56bce7a9017b3238ed326219bf3243c5fa131"
+    },
+    {
+      "id": "iffow",
+      "leanTheorem": "EllipticCurve_y2_x3_x2_12.LiuPass.A2_for_iff_oneWay",
+      "publicTheorem": "EllipticCurve_y2_x3_x2_12.A2Semantics.A2_for_iff_oneWay_locked",
+      "quotes": [
+        "For every $I$: $\\mathsf{A2}_I\\iff\\mathsf{OW}_I$, i.e.\\ (A2) is exactly one-wayness of $k\\mapsto kP_n$ against the class $\\mathrm{polyClass}(I)$.",
+        "For a family $I\\colon\\mathbb{N}\\to\\mathsf{CurveInstance}$: \\emph{every $B\\in\\mathrm{polyClass}(I)$ has negligible description success}, $\\mathsf{A2}_I:=\\mathsf{MinDescHard}(\\mathrm{polyClass}(I))$, i.e.\\ $\\forall B\\in\\mathrm{polyClass}(I)$, $\\forall c$, $\\exists N$, $\\forall n\\ge N$, $\\descS(B)(n)\\le (n+1)^{-c}$.",
+        "Every member of $\\mathrm{polyClass}(I)$ inverts $k\\mapsto kP_n$ with negligible probability.",
+        "\\lean{polyClass}$\\,I$ is the least class that contains the polynomial-time adversaries and is closed under reducing outputs modulo $\\ord_n$ (assumption (A1)): $B$ is a member iff $B=A$ or $B=\\red A$ for some polynomial-time $A$.",
+        "A sequence $\\varepsilon\\colon\\mathbb{N}\\to\\mathbb{Q}$ is \\emph{negligible} if for every $c\\in\\mathbb{N}$ there is $N$ with $\\varepsilon(n)\\le (n+1)^{-c}$ for all $n\\ge N$.",
+        "\\invS(A)(n)=\\frac{\\bigl|\\{k<\\ord_n:\\ A_n(kP_n)\\cdot P_n=kP_n\\}\\bigr|}{\\ord_n},\\\\[2pt]"
+      ],
+      "paperClaimSha256": "a496d77d9698e086e6b9a6bde998f6023e17bcc18a792c533e152a8821e309d1",
+      "formalClaimSha256": "0416efe7920b388bfcab6207379079e6eb3c719cbc69c9458c4a70588cb87c41",
+      "correspondenceSha256": "6ab3407585a73878dd73fe60d9661aa09bcbde006832461edb27e47a50ff371b",
+      "publicTheoremSha256": "2fbbb91dea6aea540e40ae4ae39c8155bde13c6753d3aeaee4928dc3e6e073bf"
+    },
+    {
+      "id": "iffcore",
+      "leanTheorem": "EllipticCurve_y2_x3_x2_12.LiuPass.A2_faithful_iff_core",
+      "publicTheorem": "EllipticCurve_y2_x3_x2_12.A2Semantics.A2_faithful_iff_core_locked",
+      "quotes": [
+        "$\\mathsf{A2}_{\\mathrm{faithful}}\\iff\\mathsf{Core}$: some polynomial-time samplable family satisfies (A2) if and only if some polynomial-time samplable family has the property that \\emph{every} polynomial-time Turing machine inverts it with negligible probability.",
+        "For a family $I\\colon\\mathbb{N}\\to\\mathsf{CurveInstance}$: \\emph{every $B\\in\\mathrm{polyClass}(I)$ has negligible description success}, $\\mathsf{A2}_I:=\\mathsf{MinDescHard}(\\mathrm{polyClass}(I))$, i.e.\\ $\\forall B\\in\\mathrm{polyClass}(I)$, $\\forall c$, $\\exists N$, $\\forall n\\ge N$, $\\descS(B)(n)\\le (n+1)^{-c}$.",
+        "The public parameters are generated by a polynomial-time Turing machine from $1^n$: there is a single $g$ computed by a polynomial-time \\mlean{FinTM2} with $g(1^n)=\\langle p_n\\rangle\\langle P_n\\rangle$ for every $n$.",
+        "The explicit right-hand side of Theorem~\\ref{thm:iffcore}: there is a polynomial-time samplable family $I$ such that every polynomial-time Turing machine $f$ inverts the generator with negligible probability, i.e.\\ $\\forall c\\,\\exists N\\,\\forall n\\ge N$, $\\invS\\bigl(m,Q\\mapsto\\mathrm{decodeNat}(f(\\mathrm{advInput}\\,I\\,m\\,Q))\\bigr)(n)\\le(n+1)^{-c}$.",
+        "$A$ is a \\emph{polynomial-time adversary} for $I$, written \\lean{PolyTimeAdv}$\\,I\\,A$, if there is a single $f\\colon\\mathsf{List\\,Bool}\\to\\mathsf{List\\,Bool}$ computed by one polynomial-time \\mlean{FinTM2}, uniformly in $n$, such that $A_n(Q)=\\mathrm{decodeNat}\\bigl(f(\\mathrm{advInput}\\;I\\;n\\;Q)\\bigr)$ for all $n,Q$. The output bit string is read as a natural number by Mathlib's \\mlean{decodeNat}, which satisfies $\\mathrm{decodeNat}(\\mathrm{encodeNat}(m))=m$ (\\mlean{decode_encodeNat}), so every natural number is representable.",
+        "A sequence $\\varepsilon\\colon\\mathbb{N}\\to\\mathbb{Q}$ is \\emph{negligible} if for every $c\\in\\mathbb{N}$ there is $N$ with $\\varepsilon(n)\\le (n+1)^{-c}$ for all $n\\ge N$."
+      ],
+      "paperClaimSha256": "1905b382f1a8804b96205f5e1bfbf7af788c1653683cc9aa8e5f5966cc9f2643",
+      "formalClaimSha256": "705c33aacd69c57d390830e0ecc8ab9244781622c42b71f2e13b2fee6dbc3a61",
+      "correspondenceSha256": "6b771cc6a2641a8c0a29991abf6d47f9300eb66035197a7e3c30c06f8c912329",
+      "publicTheoremSha256": "2b30db358ce84320b08019f0e3f469d37564a0471671c4d37ace551dbc0f2889"
+    },
+    {
+      "id": "owfaith",
+      "leanTheorem": "EllipticCurve_y2_x3_x2_12.LiuPass.oneWay_of_A2_faithful",
+      "publicTheorem": "EllipticCurve_y2_x3_x2_12.A2Semantics.oneWay_of_A2_faithful_locked",
+      "quotes": [
+        "If $\\mathsf{A2}_{\\mathrm{faithful}}$, then there is a polynomial-time samplable family $I$ such that $k\\mapsto kP_n$ is one-way against $\\mathrm{polyClass}(I)$.",
+        "For a family $I\\colon\\mathbb{N}\\to\\mathsf{CurveInstance}$: \\emph{every $B\\in\\mathrm{polyClass}(I)$ has negligible description success}, $\\mathsf{A2}_I:=\\mathsf{MinDescHard}(\\mathrm{polyClass}(I))$, i.e.\\ $\\forall B\\in\\mathrm{polyClass}(I)$, $\\forall c$, $\\exists N$, $\\forall n\\ge N$, $\\descS(B)(n)\\le (n+1)^{-c}$.",
+        "The public parameters are generated by a polynomial-time Turing machine from $1^n$: there is a single $g$ computed by a polynomial-time \\mlean{FinTM2} with $g(1^n)=\\langle p_n\\rangle\\langle P_n\\rangle$ for every $n$.",
+        "Every member of $\\mathrm{polyClass}(I)$ inverts $k\\mapsto kP_n$ with negligible probability.",
+        "\\lean{polyClass}$\\,I$ is the least class that contains the polynomial-time adversaries and is closed under reducing outputs modulo $\\ord_n$ (assumption (A1)): $B$ is a member iff $B=A$ or $B=\\red A$ for some polynomial-time $A$."
+      ],
+      "paperClaimSha256": "95bcf49ff0477c1ab0a7b6f8bdb6b401e62be689294e52fed19e65a051ce5ea8",
+      "formalClaimSha256": "38f47b9802442784d88cc0f22b5fae55d167f19f2435c9dc9865b66c03612da4",
+      "correspondenceSha256": "8a0999fd898bc07cb1821c1e8cdeb2755b1e53e60a5f5dffed6320320ffb71c3",
+      "publicTheoremSha256": "d2e0515bf89d43ec1ce52d31b68b6b84360693fe348d27be8819ab828cdd5cf2"
+    },
+    {
+      "id": "zeromem",
+      "leanTheorem": "EllipticCurve_y2_x3_x2_12.LiuPass.zero_mem_polyClass",
+      "publicTheorem": "EllipticCurve_y2_x3_x2_12.A2Semantics.zero_mem_polyClass_locked",
+      "quotes": [
+        "For every $I$, the constant adversary $(n,Q)\\mapsto0$ belongs to $\\mathrm{polyClass}(I)$.",
+        "\\lean{polyClass}$\\,I$ is the least class that contains the polynomial-time adversaries and is closed under reducing outputs modulo $\\ord_n$ (assumption (A1)): $B$ is a member iff $B=A$ or $B=\\red A$ for some polynomial-time $A$.",
+        "$A$ is a \\emph{polynomial-time adversary} for $I$, written \\lean{PolyTimeAdv}$\\,I\\,A$, if there is a single $f\\colon\\mathsf{List\\,Bool}\\to\\mathsf{List\\,Bool}$ computed by one polynomial-time \\mlean{FinTM2}, uniformly in $n$, such that $A_n(Q)=\\mathrm{decodeNat}\\bigl(f(\\mathrm{advInput}\\;I\\;n\\;Q)\\bigr)$ for all $n,Q$. The output bit string is read as a natural number by Mathlib's \\mlean{decodeNat}, which satisfies $\\mathrm{decodeNat}(\\mathrm{encodeNat}(m))=m$ (\\mlean{decode_encodeNat}), so every natural number is representable."
+      ],
+      "paperClaimSha256": "d1bd0a7831de09a854b3949c0bdab9c0ddbb49147ab48d7e076bd027cf2e098a",
+      "formalClaimSha256": "711f0bf64849aceeb71a1ef945da0038e8a9efccd7a57cca53bf984fcc772942",
+      "correspondenceSha256": "602a2d4cb9089ae044c4958e8f176d02d35481c71fac8367137bc1b9f548b9b0",
+      "publicTheoremSha256": "ee3518b21745c5cfc47aaa68cbdb809ce7f3b53e80d1d0cf3ed3ded06ef64d5d"
+    },
+    {
+      "id": "nonempty",
+      "leanTheorem": "EllipticCurve_y2_x3_x2_12.LiuPass.polyClass_nonempty",
+      "publicTheorem": "EllipticCurve_y2_x3_x2_12.A2Semantics.polyClass_nonempty_locked",
+      "quotes": [
+        "For every $I$, $\\mathrm{polyClass}(I)$ is non-empty.",
+        "\\lean{polyClass}$\\,I$ is the least class that contains the polynomial-time adversaries and is closed under reducing outputs modulo $\\ord_n$ (assumption (A1)): $B$ is a member iff $B=A$ or $B=\\red A$ for some polynomial-time $A$.",
+        "$A$ is a \\emph{polynomial-time adversary} for $I$, written \\lean{PolyTimeAdv}$\\,I\\,A$, if there is a single $f\\colon\\mathsf{List\\,Bool}\\to\\mathsf{List\\,Bool}$ computed by one polynomial-time \\mlean{FinTM2}, uniformly in $n$, such that $A_n(Q)=\\mathrm{decodeNat}\\bigl(f(\\mathrm{advInput}\\;I\\;n\\;Q)\\bigr)$ for all $n,Q$. The output bit string is read as a natural number by Mathlib's \\mlean{decodeNat}, which satisfies $\\mathrm{decodeNat}(\\mathrm{encodeNat}(m))=m$ (\\mlean{decode_encodeNat}), so every natural number is representable."
+      ],
+      "paperClaimSha256": "63b0264dcfb9c51f6101ad4ddd571578be4d4f0e7ba49c4cd8c63dea9c1dcc67",
+      "formalClaimSha256": "676eee62d285075e46a98ff48c666b47bfd012dd7151c42a711d65b74f7f3d28",
+      "correspondenceSha256": "ba166a72dbe711d62dc45f048d5cb256c9df9cfed76aedf71d0568c2c69db8aa",
+      "publicTheoremSha256": "b9d29e6e4e7aa4e8a4d7c9f072e3d1474140b0229fc9c160dac006e92765aaf7"
+    },
+    {
+      "id": "descz",
+      "leanTheorem": "EllipticCurve_y2_x3_x2_12.LiuPass.descSucc_zero",
+      "publicTheorem": "EllipticCurve_y2_x3_x2_12.A2Semantics.descSucc_zero_locked",
+      "quotes": [
+        "For every generation family $F$ and every $n$, the constant adversary succeeds at computing the minimal description with probability exactly $1/\\ord_n$: $\\descS(0)(n)=1/\\ord_n$.",
+        "$\\ord_n:=\\operatorname{addOrderOf}(P_n)$, $\\gen_n(k):=k\\cdot P_n$ and $\\minDesc_n(Q):=\\min\\{k\\in\\mathbb{N}:kP_n=Q\\}$ (and $0$ if there is no such $k$).",
+        "\\descS(B)(n)=\\frac{\\bigl|\\{k<\\ord_n:\\ B_n(kP_n)=\\minDesc_n(kP_n)\\}\\bigr|}{\\ord_n}."
+      ],
+      "paperClaimSha256": "701472b000b9a51fd3dfd62c537ca4ac18243d402053f6c3bc6df8e842596a79",
+      "formalClaimSha256": "a9769e13b00df9e1373439541f4fe2796d325dffcc749e87e8772983501f10e0",
+      "correspondenceSha256": "6c56f8782657566d900e9c009e620fedd20c648fe57f273d36a0a82470f3ce85",
+      "publicTheoremSha256": "ff0ff583fdfd871d559f706163d064049dbba377bde3b36e8541c5f7ddf8f9e2"
+    },
+    {
+      "id": "negl",
+      "leanTheorem": "EllipticCurve_y2_x3_x2_12.LiuPass.A2_for_negligible_inv_ord",
+      "publicTheorem": "EllipticCurve_y2_x3_x2_12.A2Semantics.A2_for_negligible_inv_ord_locked",
+      "quotes": [
+        "If $\\mathsf{A2}_I$, then $n\\mapsto1/\\ord_n$ is negligible.",
+        "For a family $I\\colon\\mathbb{N}\\to\\mathsf{CurveInstance}$: \\emph{every $B\\in\\mathrm{polyClass}(I)$ has negligible description success}, $\\mathsf{A2}_I:=\\mathsf{MinDescHard}(\\mathrm{polyClass}(I))$, i.e.\\ $\\forall B\\in\\mathrm{polyClass}(I)$, $\\forall c$, $\\exists N$, $\\forall n\\ge N$, $\\descS(B)(n)\\le (n+1)^{-c}$.",
+        "A sequence $\\varepsilon\\colon\\mathbb{N}\\to\\mathbb{Q}$ is \\emph{negligible} if for every $c\\in\\mathbb{N}$ there is $N$ with $\\varepsilon(n)\\le (n+1)^{-c}$ for all $n\\ge N$.",
+        "$\\ord_n:=\\operatorname{addOrderOf}(P_n)$, $\\gen_n(k):=k\\cdot P_n$ and $\\minDesc_n(Q):=\\min\\{k\\in\\mathbb{N}:kP_n=Q\\}$ (and $0$ if there is no such $k$)."
+      ],
+      "paperClaimSha256": "2593ccd9eb5ed434f504f02bc70833a2d08d4da39f67fe6947428a5b7a56c3a2",
+      "formalClaimSha256": "f7197d10456efa0cdfbece8de1cd18809bce313bc459c7bc68c76a6d4505735a",
+      "correspondenceSha256": "b248343653b4d7c31940c627e3180550875aed95b2750cc4a46836b4a294404a",
+      "publicTheoremSha256": "5ebf439733fc2de93c61802d55a78a43b38bcdd69f8e8a91049a5bfdb40f010b"
+    },
+    {
+      "id": "bounded",
+      "leanTheorem": "EllipticCurve_y2_x3_x2_12.LiuPass.not_A2_for_of_bounded",
+      "publicTheorem": "EllipticCurve_y2_x3_x2_12.A2Semantics.not_A2_for_of_bounded_locked",
+      "quotes": [
+        "If $\\mathsf{Bdd}(I,M)$ for some $M$, then $\\neg\\,\\mathsf{A2}_I$: (A2) fails for every family of bounded order.",
+        "For a family $I\\colon\\mathbb{N}\\to\\mathsf{CurveInstance}$: \\emph{every $B\\in\\mathrm{polyClass}(I)$ has negligible description success}, $\\mathsf{A2}_I:=\\mathsf{MinDescHard}(\\mathrm{polyClass}(I))$, i.e.\\ $\\forall B\\in\\mathrm{polyClass}(I)$, $\\forall c$, $\\exists N$, $\\forall n\\ge N$, $\\descS(B)(n)\\le (n+1)^{-c}$.",
+        "For a family $I$ and $M\\in\\mathbb{N}$: $\\ord_n\\le M$ for all $n$.",
+        "$\\ord_n:=\\operatorname{addOrderOf}(P_n)$, $\\gen_n(k):=k\\cdot P_n$ and $\\minDesc_n(Q):=\\min\\{k\\in\\mathbb{N}:kP_n=Q\\}$ (and $0$ if there is no such $k$)."
+      ],
+      "paperClaimSha256": "6b568507fde7f6eb64cb81b0ab89e550954f762bde367d19522c87d6beeea9d5",
+      "formalClaimSha256": "899b7efe9b18a11229c7deb5eda10403421bd27dd8f73cd11b05d713db23472b",
+      "correspondenceSha256": "d261f931396d962c9e884d03afc717cbfe5d0de5677f7dccc51923cfaf043737",
+      "publicTheoremSha256": "99549fd0756b4463357aabad982b45d36c1ba77b877680f62c0fd468e5505a4d"
+    },
+    {
+      "id": "seven",
+      "leanTheorem": "EllipticCurve_y2_x3_x2_12.LiuPass.not_A2_for_seven",
+      "publicTheorem": "EllipticCurve_y2_x3_x2_12.A2Semantics.not_A2_for_seven_locked",
+      "quotes": [
+        "For the constant family $I_n=(p,P)=(7,(2,0))$, $\\neg\\,\\mathsf{A2}_I$.",
+        "For a family $I\\colon\\mathbb{N}\\to\\mathsf{CurveInstance}$: \\emph{every $B\\in\\mathrm{polyClass}(I)$ has negligible description success}, $\\mathsf{A2}_I:=\\mathsf{MinDescHard}(\\mathrm{polyClass}(I))$, i.e.\\ $\\forall B\\in\\mathrm{polyClass}(I)$, $\\forall c$, $\\exists N$, $\\forall n\\ge N$, $\\descS(B)(n)\\le (n+1)^{-c}$.",
+        "$\\ord_n:=\\operatorname{addOrderOf}(P_n)$, $\\gen_n(k):=k\\cdot P_n$ and $\\minDesc_n(Q):=\\min\\{k\\in\\mathbb{N}:kP_n=Q\\}$ (and $0$ if there is no such $k$)."
+      ],
+      "paperClaimSha256": "1d062c580157eb4832610355a546ee9fad76bae38bc2200045b2ebf1f832182a",
+      "formalClaimSha256": "6694db69943fdc6afd2c174db445910010813703e4940901bfcffe5f5aafd954",
+      "correspondenceSha256": "7f0d45ea138e99db325088218cc7d10e68a7e71e63c2ce7d2444b67dc93fb103",
+      "publicTheoremSha256": "4599d39b5cdb4302b4ea96ec160d0cb545ce99227a8b7b306f418234453332ba"
+    }
+  ]
+}

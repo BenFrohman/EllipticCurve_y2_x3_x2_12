@@ -1,0 +1,9 @@
+structure GenFamily where
+  /-- The ambient group at security parameter `n`. -/
+  G : ℕ → Type
+  /-- Group structure on `G n`. -/
+  [grp : ∀ n, AddCommGroup (G n)]
+  /-- The base point at security parameter `n`. -/
+  P : ∀ n, G n
+  /-- The base point has finite additive order. -/
+  finOrd : ∀ n, IsOfFinAddOrder (P n)

@@ -1,0 +1,33 @@
+# Copyright (c) 2026 Benjamin Stanley Frohman. Released under Apache 2.0 license.
+name: a2-truth-gate
+
+# Truth Gate for (A2): red on a failed lake build, a missing or aliased semantics lock, an rfl
+# correspondence, sorry/admit/native_decide, nonstandard axioms, a statement/paper hash mismatch,
+# a theorem the paper states as Lean-checked without a lock entry, or any proof of A2_faithful.
+# See A2_TRUTH_GATE.md.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  truth-gate:
+    name: A2 Truth Gate (semantics lock)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          set -euo pipefail
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          bash elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Get Mathlib cache
+        run: lake exe cache get
+      - name: Verify lock
+        run: bash scripts/a2-verify-lock.sh

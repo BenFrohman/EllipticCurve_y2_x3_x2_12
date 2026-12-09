@@ -36,7 +36,9 @@ a statement different from the one the paper makes.
    proves, and the lock covers **every** theorem and proposition of the paper (whole-paper
    coverage is checked mechanically).
 7. Open problems stay hypotheses. Assumption (A2) of the Liu–Pass-style bridge, for any efficient
-   adversary class, is open (it would give a one-way function, hence P ≠ NP); it is a hypothesis
+   adversary class, is open: it says that this specific family `k ↦ k • Pₙ` is one-way against the
+   stated adversary class (it is not claimed to be equivalent to the existence of one-way functions in
+   general, and that it would imply P ≠ NP is only a sketch, not formalized); it is a hypothesis
    of the bridge, never an axiom. Nothing here claims an open problem solved.
 8. The lock region of `Semantics.lean`, the quotes and `TRUTH_GATE.lock` change only with the
    author's explicit sign-off.

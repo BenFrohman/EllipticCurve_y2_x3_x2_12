@@ -1,0 +1,3 @@
+def advInput (I : ℕ → CurveInstance) (n : ℕ) (Q : (curveFamily I).G n) : List Bool :=
+  List.replicate n true ++ false ::
+    (sdNat (I n).p ++ encPoint (p := (I n).p) (I n).P ++ encPoint (p := (I n).p) Q)

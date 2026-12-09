@@ -1,0 +1,5 @@
+def curveFamily (I : ℕ → CurveInstance) : GenFamily where
+  G n := (E (ZMod (I n).p)).toAffine.Point
+  grp _ := inferInstance
+  P n := (I n).P
+  finOrd n := (I n).finOrd

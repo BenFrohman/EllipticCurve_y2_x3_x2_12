@@ -1,0 +1,6 @@
+def finEncodingListBool : FinEncoding (List Bool) where
+  Γ := Bool
+  encode := id
+  decode := some
+  decode_encode _ := rfl
+  ΓFin := inferInstanceAs (Fintype Bool)

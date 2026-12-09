@@ -17,7 +17,7 @@ Hypotheses (not formalized):
 - Injectivity of reduction on torsion (red₇)
 - Minimality of the model; local insolubility from the congruences
 - Kummer kernel identification, Mordell–Weil structure, descent identity, Selmer orders, rank
-- (A2) for any efficient adversary class (open; it would give a one-way function, hence P ≠ NP)
+- (A2) for any efficient adversary class (open; one-wayness of this specific family against that class; (A2) ⇒ P ≠ NP is only a sketch, not formalized)
 
 No unconditional rank term is claimed.
 

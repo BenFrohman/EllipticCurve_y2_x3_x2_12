@@ -1,0 +1,4 @@
+def Samplable (I : ℕ → CurveInstance) : Prop :=
+  ∃ g : List Bool → List Bool,
+    Nonempty (TM2ComputableInPolyTime finEncodingListBool finEncodingListBool g) ∧
+    ∀ n, g (List.replicate n true) = sdNat (I n).p ++ encPoint (p := (I n).p) (I n).P

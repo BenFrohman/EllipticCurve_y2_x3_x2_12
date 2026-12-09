@@ -1,0 +1,1 @@
+lemma descSucc_le_invSucc (B : Adv F) (n : ℕ) : descSucc F B n ≤ invSucc F B n

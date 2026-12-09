@@ -1,0 +1,2 @@
+theorem A2_for_iff_oneWay_poly (I : ℕ → CurveInstance) :
+    A2_for I ↔ ∀ A, PolyTimeAdv I A → Negligible (invSucc (curveFamily I) A)

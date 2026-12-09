@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this formalization, please cite it as below."
-title: "Point Counts, Rational 2-Power Torsion and a Liu–Pass-Style Bridge for the Curve y^2 = x^3 + x^2 - 12 (Lean 4 formalization)"
+title: "Point Counts, Rational 2-Power Torsion and a Liu–Pass-Style Bridge for the Curve y^2 = x^3 + x^2 - 12, with an Audited Statement of Assumption (A2) (Lean 4 formalization)"
 type: software
 authors:
   - family-names: Frohman

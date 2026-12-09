@@ -1,0 +1,5 @@
+structure AdvClass where
+  /-- Membership predicate ("efficient adversaries"). -/
+  mem : Adv F → Prop
+  /-- Closure under reducing the output modulo `ord n`. -/
+  closed_reduce : ∀ A, mem A → mem (reduce F A)
