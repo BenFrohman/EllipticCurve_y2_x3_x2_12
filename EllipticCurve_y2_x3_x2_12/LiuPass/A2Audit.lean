@@ -70,6 +70,9 @@ theorem not_A2_for_of_bounded (I : ℕ → CurveInstance) (M : ℕ)
   have hN0 : (0 : ℚ) ≤ N := Nat.cast_nonneg N
   linarith
 
+/-- `7` is prime (local instance, so nothing elsewhere picks it up). -/
+local instance fact_prime_seven_audit : Fact (Nat.Prime 7) := ⟨by norm_num⟩
+
 theorem ord_seven (n : ℕ) : (curveFamily fun _ => instanceSeven).ord n = 2 :=
   addOrderOf_T₂ (F := ZMod 7) (by decide)
 

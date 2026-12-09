@@ -506,6 +506,9 @@ open scoped Classical
 
 noncomputable section
 
+/-- `7` is prime (local instance, used only by the `seven` entry). -/
+local instance fact_prime_seven_sem : Fact (Nat.Prime 7) := ⟨by norm_num⟩
+
 /-- Repository statement of `A2_for_iff_oneWay_poly`. -/
 def formal_claim_iffpoly : Prop :=
   ∀ I : ℕ → CurveInstance,
