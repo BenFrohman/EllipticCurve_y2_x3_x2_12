@@ -71,7 +71,7 @@ theorem not_A2_for_of_bounded (I : ℕ → CurveInstance) (M : ℕ)
   linarith
 
 theorem ord_seven (n : ℕ) : (curveFamily fun _ => instanceSeven).ord n = 2 :=
-  addOrderOf_T₂ (F := ZMod 7) _
+  addOrderOf_T₂ (F := ZMod 7) (by decide)
 
 /-- The constant family `p = 7`, `P = (2, 0)` does not satisfy (A2). -/
 theorem not_A2_for_seven : ¬ A2_for (fun _ => instanceSeven) :=
