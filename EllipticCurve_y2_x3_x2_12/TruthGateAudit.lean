@@ -15,7 +15,9 @@ Fails the build unless, in the Lean environment:
   with the required types;
 * each of them depends only on `propext`, `Classical.choice`, `Quot.sound`;
 * the body of `paper_claim` mentions no constant of this repository (it is written in Mathlib
-  terms only), in particular not `formal_claim`;
+  terms only), in particular not `formal_claim`; auxiliary proof terms `<decl>._proof_N` that
+  Lean abstracts and shares between declarations are not results, so the check descends into
+  them and applies the same rule to everything they use;
 * `formal_claim` and `paper_claim` have different bodies and are not definitionally equal;
 * the proof of `intended_correspondence` reaches neither a main theorem nor a `*_holds` lemma;
 * `formal_claim_holds` uses every main theorem, and `paper_claim_holds` uses
@@ -78,10 +80,31 @@ run_cmd do
   -- independence: paper_claim is written without any constant of this repository
   let fv := ((← getConstInfo fcN).value? (allowOpaque := true)).getD fc
   let pv := ((← getConstInfo pcN).value? (allowOpaque := true)).getD pc
-  for c in pv.getUsedConstants do
+  -- Lean abstracts proof subterms into auxiliary theorems `<decl>._proof_N` and shares them
+  -- between declarations; such a theorem is not a repository result, so the check descends into
+  -- its type and proof and applies the same rule to every constant found there.
+  let isAuxProof : Name → Bool := fun c => match c with
+    | .str _ s => s.startsWith "_proof_"
+    | _ => false
+  let mut seen : NameSet := {}
+  let mut todo : Array Name := pv.getUsedConstants
+  while !todo.isEmpty do
+    let c := todo.back!
+    todo := todo.pop
+    if seen.contains c then continue
+    seen := seen.insert c
     if pre.isPrefixOf c || (`TruthGate).isPrefixOf c then
-      logInfo m!"TRUTH GATE FAIL: paper_claim uses the repository constant {c}"
-      ok := false
+      match (← getEnv).find? c with
+      | some (.thmInfo t) =>
+        if isAuxProof c then
+          logInfo m!"TRUTH GATE NOTE: paper_claim uses the auxiliary proof {c} : {t.type}; checking inside it"
+          todo := todo ++ t.type.getUsedConstants ++ t.value.getUsedConstants
+        else
+          logInfo m!"TRUTH GATE FAIL: paper_claim uses the repository constant {c}"
+          ok := false
+      | _ =>
+        logInfo m!"TRUTH GATE FAIL: paper_claim uses the repository constant {c}"
+        ok := false
   if fv == pv then
     logInfo "TRUTH GATE FAIL: formal_claim and paper_claim have syntactically equal bodies"
     ok := false

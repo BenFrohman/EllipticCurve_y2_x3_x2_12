@@ -197,7 +197,7 @@ So the blind adversaries and, for each $b$, the $b$-bounded adversaries satisfy 
 * `lake build`, failing on any `sorry` warning or `error:` anywhere in the full log;
 * `EllipticCurve_y2_x3_x2_12/TruthGateAudit.lean` (also built as part of the library, so a failing
   audit fails every build): declarations and types present; `collectAxioms` standard-only for the
-  lock and every main theorem; `paper_claim` free of repository constants; the two claims not
+  lock and every main theorem; `paper_claim` free of repository constants (descending into the auxiliary `_proof_N` terms Lean shares between declarations); the two claims not
   syntactically equal and not definitionally equal; the correspondence reaching no main theorem;
   `formal_claim_holds` using every main theorem; `paper_claim_holds` transported across the
   correspondence;
