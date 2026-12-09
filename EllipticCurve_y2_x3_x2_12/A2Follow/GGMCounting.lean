@@ -107,6 +107,15 @@ theorem exp_query_bound (n p q : ℕ) (hp : 0 < p) (hpn : 2 ^ n ≤ p)
   have h2 : q * (q - 1) ≤ q ^ 2 := by
     calc q * (q - 1) ≤ q * q := Nat.mul_le_mul_left q (Nat.sub_le q 1)
       _ = q ^ 2 := (sq q).symm
+  have hq1 : 1 ≤ q := by
+    by_contra hq0
+    have hq : q = 0 := by omega
+    subst hq
+    omega
+  by_cases hn : n < 2
+  · have h0 : n / 2 - 1 = 0 := by omega
+    rw [h0]
+    simpa using hq1
   by_contra hlt
   push_neg at hlt
   have h3 : q ^ 2 < (2 ^ (n / 2 - 1)) ^ 2 := Nat.pow_lt_pow_left hlt (by norm_num)

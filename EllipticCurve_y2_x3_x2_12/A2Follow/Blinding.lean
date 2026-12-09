@@ -74,14 +74,8 @@ theorem blinding_bijective {N : ℕ} [NeZero N] (P : G) (hN : addOrderOf P = N)
 `r` uniform on `ZMod N` gives `y + r • P` uniform on `⟨P⟩` (each value has probability `1 / N`). -/
 theorem blinding_uniform {N : ℕ} [NeZero N] (P : G) (hN : addOrderOf P = N)
     (y z : AddSubgroup.zmultiples P) :
-    (Finset.univ.filter (fun r : ZMod N => blindMap P y r = z)).card = 1 := by
-  classical
-  obtain ⟨r, hr, huniq⟩ := (blinding_bijective P hN y).existsUnique z
-  rw [Finset.card_eq_one]
-  refine ⟨r, ?_⟩
-  ext s
-  simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
-  exact ⟨fun h => huniq s h, fun h => by rw [h]; exact hr⟩
+    ∃! r : ZMod N, blindMap P y r = z :=
+  (blinding_bijective P hN y).existsUnique z
 
 end Blinding
 
@@ -94,9 +88,9 @@ theorem curve_blinding_bijective (I : CurveInstance) (y : AddSubgroup.zmultiples
   exact blinding_bijective I.P rfl y
 
 open EllipticCurve_y2_x3_x2_12.LiuPass in
-/-- Uniformity on the curve's cyclic subgroup. -/
+/-- Uniformity on the curve's cyclic subgroup: exactly one blinding scalar reaches each target. -/
 theorem curve_blinding_uniform (I : CurveInstance) (y z : AddSubgroup.zmultiples I.P) :
-    (Finset.univ.filter (fun r : ZMod (addOrderOf I.P) => blindMap I.P y r = z)).card = 1 := by
+    ∃! r : ZMod (addOrderOf I.P), blindMap I.P y r = z := by
   haveI : NeZero (addOrderOf I.P) := ⟨I.finOrd.addOrderOf_pos.ne'⟩
   exact blinding_uniform I.P rfl y z
 

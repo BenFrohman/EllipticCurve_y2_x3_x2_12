@@ -79,6 +79,8 @@ lemma stepAux_length_le {K : Type*} [DecidableEq K] {Γ : K → Type*} {Λ σ : 
   | goto f => simp [TM2.stepAux, stmtMaxPushes]
   | halt => simp [TM2.stepAux, stmtMaxPushes]
 
+attribute [local instance] FinTM2.ΛFin
+
 /-- The maximum number of pushes of one macro-step of `tm`. -/
 def finTM2MaxPushes (tm : FinTM2) : ℕ :=
   Finset.univ.sup (fun q : tm.Λ => stmtMaxPushes (tm.m q))
@@ -135,7 +137,7 @@ theorem finTM2_iterate_bind_length_le (tm : FinTM2) (t : ℕ) (cfg cfg' : TM2.Cf
 
 /-- Output-length bound from an `EvalsToInTime` witness. -/
 theorem finTM2_evalsToInTime_length_le (tm : FinTM2) (t : ℕ) (cfg cfg' : TM2.Cfg tm.Γ tm.Λ tm.σ)
-    (heval : EvalsToInTime tm.step (some cfg) (some cfg') t) (k : tm.K) :
+    (heval : EvalsToInTime tm.step cfg (some cfg') t) (k : tm.K) :
     (cfg'.stk k).length ≤ (cfg.stk k).length + finTM2MaxPushes tm * t := by
   obtain ⟨⟨m, hrun⟩, hm_le⟩ := heval
   have h_bound := finTM2_iterate_bind_length_le tm m cfg cfg' hrun k
