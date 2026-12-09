@@ -9,6 +9,12 @@ import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.Tactic.NormNum.Prime
 import EllipticCurve_y2_x3_x2_12.LiuPass.A2Audit
+import EllipticCurve_y2_x3_x2_12.LiuPass.Assumptions
+import EllipticCurve_y2_x3_x2_12.A2Follow.SanityChecks
+import EllipticCurve_y2_x3_x2_12.A2Follow.BitAdequacy
+import EllipticCurve_y2_x3_x2_12.A2Follow.TM2Hyp
+import EllipticCurve_y2_x3_x2_12.A2Follow.Blinding
+import EllipticCurve_y2_x3_x2_12.A2Follow.GGMCounting
 
 /-!
 # Truth Gate lock for the (A2) paper (see `A2_TRUTH_GATE.md`)
@@ -129,13 +135,56 @@ def CoreP (F : ℕ → Inst) : Prop :=
 satisfies (A2). No theorem of this development proves it. -/
 def open_hypothesis : Prop := ∃ F, Samp F ∧ A2I F
 
+/-! ### Definitions for the follow-up statements (Mathlib vocabulary only) -/
+
+/-- A fixed-length codec between `Fin (2 ^ n)` and `n`-bit lists. -/
+structure Codec (n : ℕ) where
+  enc : Fin (2 ^ n) → List Bool
+  dec : List Bool → Option (Fin (2 ^ n))
+  len : ∀ x, (enc x).length = n
+  dec_enc : ∀ x, dec (enc x) = some x
+  inj : Function.Injective enc
+
+/-- The tape function `g` computes the bit map `h` on codewords. -/
+def Impl {n m : ℕ} (cn : Codec n) (cm : Codec m) (g : List Bool → List Bool)
+    (h : Fin (2 ^ n) → Fin (2 ^ m)) : Prop :=
+  ∀ x, g (cn.enc x) = cm.enc (h x)
+
+/-- Hypothesis (not proved): sequential composition of polynomial-time machines. -/
+def PolyComp : Prop :=
+  ∀ {α β γ : Type} (ea : FinEncoding α) (eb : FinEncoding β) (ec : FinEncoding γ)
+    (f : α → β) (g : β → γ),
+    Nonempty (TM2ComputableInPolyTime ea eb f) →
+    Nonempty (TM2ComputableInPolyTime eb ec g) →
+    Nonempty (TM2ComputableInPolyTime ea ec (g ∘ f))
+
+/-- Hypothesis (not proved): the duplicate-and-compare gadget. -/
+def PolySelfEq : Prop :=
+  ∀ h : List Bool → List Bool,
+    Nonempty (TM2ComputableInPolyTime boolEnc boolEnc h) →
+    Nonempty (TM2ComputableInPolyTime boolEnc finEncodingBoolBool (fun w => decide (h w = w)))
+
+/-- Inversion success for a generation family `(G, P)`. -/
+def invG (G : ℕ → Type) [∀ n, AddCommGroup (G n)] (P : ∀ n, G n) (A : ∀ n, G n → ℕ) (n : ℕ) : ℚ :=
+  (({k : ℕ | k < addOrderOf (P n) ∧ (A n (k • P n)) • P n = k • P n}.ncard : ℕ) : ℚ) /
+    (addOrderOf (P n) : ℚ)
+
+/-- Description success for a generation family `(G, P)`. -/
+def descG (G : ℕ → Type) [∀ n, AddCommGroup (G n)] (P : ∀ n, G n) (B : ∀ n, G n → ℕ) (n : ℕ) : ℚ :=
+  (({k : ℕ | k < addOrderOf (P n) ∧ B n (k • P n) = sInf {m : ℕ | m • P n = k • P n}}.ncard
+      : ℕ) : ℚ) / (addOrderOf (P n) : ℚ)
+
+/-- The base-point orders grow faster than every polynomial. -/
+def SuperP (G : ℕ → Type) [∀ n, AddCommGroup (G n)] (P : ∀ n, G n) : Prop :=
+  ∀ c : ℕ, ∃ N : ℕ, ∀ n ≥ N, ((n : ℚ) + 1) ^ c ≤ (addOrderOf (P n) : ℚ)
+
 end
 
 end Paper
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: ce22a91f6d722ab557110ecb61adbdfdeffb0e2458d023bc34e194094e8caa61
+@sha256: 8ce553c8dfe8735b94d451da25d1eae66b96b53b54b3a49a6e93dfe1c39fe81e
 @section: Equivalence and reduction
 @quote: "For every $I$: $\mathsf{A2}_I$ if and only if every polynomial-time adversary $A$ (not closed under \lean{reduce}) has negligible inversion success $\invS(A)$."
 @quote: "For a family $I\colon\mathbb{N}\to\mathsf{CurveInstance}$: \emph{every $B\in\mathrm{polyClass}(I)$ has negligible description success}, $\mathsf{A2}_I:=\mathsf{MinDescHard}(\mathrm{polyClass}(I))$, i.e.\ $\forall B\in\mathrm{polyClass}(I)$, $\forall c$, $\exists N$, $\forall n\ge N$, $\descS(B)(n)\le (n+1)^{-c}$."
@@ -150,7 +199,7 @@ def paper_claim_iffpoly : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: ce22a91f6d722ab557110ecb61adbdfdeffb0e2458d023bc34e194094e8caa61
+@sha256: 8ce553c8dfe8735b94d451da25d1eae66b96b53b54b3a49a6e93dfe1c39fe81e
 @section: Equivalence and reduction
 @quote: "For every $I$: $\mathsf{A2}_I\iff\mathsf{OW}_I$, i.e.\ (A2) is exactly one-wayness of $k\mapsto kP_n$ against the class $\mathrm{polyClass}(I)$."
 @quote: "For a family $I\colon\mathbb{N}\to\mathsf{CurveInstance}$: \emph{every $B\in\mathrm{polyClass}(I)$ has negligible description success}, $\mathsf{A2}_I:=\mathsf{MinDescHard}(\mathrm{polyClass}(I))$, i.e.\ $\forall B\in\mathrm{polyClass}(I)$, $\forall c$, $\exists N$, $\forall n\ge N$, $\descS(B)(n)\le (n+1)^{-c}$."
@@ -164,7 +213,7 @@ def paper_claim_iffow : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: ce22a91f6d722ab557110ecb61adbdfdeffb0e2458d023bc34e194094e8caa61
+@sha256: 8ce553c8dfe8735b94d451da25d1eae66b96b53b54b3a49a6e93dfe1c39fe81e
 @section: Equivalence and reduction
 @quote: "$\mathsf{A2}_{\mathrm{faithful}}\iff\mathsf{Core}$: some polynomial-time samplable family satisfies (A2) if and only if some polynomial-time samplable family has the property that \emph{every} polynomial-time Turing machine inverts it with negligible probability."
 @quote: "For a family $I\colon\mathbb{N}\to\mathsf{CurveInstance}$: \emph{every $B\in\mathrm{polyClass}(I)$ has negligible description success}, $\mathsf{A2}_I:=\mathsf{MinDescHard}(\mathrm{polyClass}(I))$, i.e.\ $\forall B\in\mathrm{polyClass}(I)$, $\forall c$, $\exists N$, $\forall n\ge N$, $\descS(B)(n)\le (n+1)^{-c}$."
@@ -179,7 +228,7 @@ def paper_claim_iffcore : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: ce22a91f6d722ab557110ecb61adbdfdeffb0e2458d023bc34e194094e8caa61
+@sha256: 8ce553c8dfe8735b94d451da25d1eae66b96b53b54b3a49a6e93dfe1c39fe81e
 @section: Equivalence and reduction
 @quote: "If $\mathsf{A2}_{\mathrm{faithful}}$, then there is a polynomial-time samplable family $I$ such that $k\mapsto kP_n$ is one-way against $\mathrm{polyClass}(I)$."
 @quote: "For a family $I\colon\mathbb{N}\to\mathsf{CurveInstance}$: \emph{every $B\in\mathrm{polyClass}(I)$ has negligible description success}, $\mathsf{A2}_I:=\mathsf{MinDescHard}(\mathrm{polyClass}(I))$, i.e.\ $\forall B\in\mathrm{polyClass}(I)$, $\forall c$, $\exists N$, $\forall n\ge N$, $\descS(B)(n)\le (n+1)^{-c}$."
@@ -193,7 +242,7 @@ def paper_claim_owfaith : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: ce22a91f6d722ab557110ecb61adbdfdeffb0e2458d023bc34e194094e8caa61
+@sha256: 8ce553c8dfe8735b94d451da25d1eae66b96b53b54b3a49a6e93dfe1c39fe81e
 @section: The audit theorems
 @quote: "For every $I$, the constant adversary $(n,Q)\mapsto0$ belongs to $\mathrm{polyClass}(I)$."
 @quote: "\lean{polyClass}$\,I$ is the least class that contains the polynomial-time adversaries and is closed under reducing outputs modulo $\ord_n$ (assumption (A1)): $B$ is a member iff $B=A$ or $B=\red A$ for some polynomial-time $A$."
@@ -204,7 +253,7 @@ def paper_claim_zeromem : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: ce22a91f6d722ab557110ecb61adbdfdeffb0e2458d023bc34e194094e8caa61
+@sha256: 8ce553c8dfe8735b94d451da25d1eae66b96b53b54b3a49a6e93dfe1c39fe81e
 @section: The audit theorems
 @quote: "For every $I$, $\mathrm{polyClass}(I)$ is non-empty."
 @quote: "\lean{polyClass}$\,I$ is the least class that contains the polynomial-time adversaries and is closed under reducing outputs modulo $\ord_n$ (assumption (A1)): $B$ is a member iff $B=A$ or $B=\red A$ for some polynomial-time $A$."
@@ -215,7 +264,7 @@ def paper_claim_nonempty : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: ce22a91f6d722ab557110ecb61adbdfdeffb0e2458d023bc34e194094e8caa61
+@sha256: 8ce553c8dfe8735b94d451da25d1eae66b96b53b54b3a49a6e93dfe1c39fe81e
 @section: The audit theorems
 @quote: "For every generation family $F$ and every $n$, the constant adversary succeeds at computing the minimal description with probability exactly $1/\ord_n$: $\descS(0)(n)=1/\ord_n$."
 @quote: "$\ord_n:=\operatorname{addOrderOf}(P_n)$, $\gen_n(k):=k\cdot P_n$ and $\minDesc_n(Q):=\min\{k\in\mathbb{N}:kP_n=Q\}$ (and $0$ if there is no such $k$)."
@@ -229,7 +278,7 @@ def paper_claim_descz : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: ce22a91f6d722ab557110ecb61adbdfdeffb0e2458d023bc34e194094e8caa61
+@sha256: 8ce553c8dfe8735b94d451da25d1eae66b96b53b54b3a49a6e93dfe1c39fe81e
 @section: The audit theorems
 @quote: "If $\mathsf{A2}_I$, then $n\mapsto1/\ord_n$ is negligible."
 @quote: "For a family $I\colon\mathbb{N}\to\mathsf{CurveInstance}$: \emph{every $B\in\mathrm{polyClass}(I)$ has negligible description success}, $\mathsf{A2}_I:=\mathsf{MinDescHard}(\mathrm{polyClass}(I))$, i.e.\ $\forall B\in\mathrm{polyClass}(I)$, $\forall c$, $\exists N$, $\forall n\ge N$, $\descS(B)(n)\le (n+1)^{-c}$."
@@ -241,7 +290,7 @@ def paper_claim_negl : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: ce22a91f6d722ab557110ecb61adbdfdeffb0e2458d023bc34e194094e8caa61
+@sha256: 8ce553c8dfe8735b94d451da25d1eae66b96b53b54b3a49a6e93dfe1c39fe81e
 @section: The audit theorems
 @quote: "If $\mathsf{Bdd}(I,M)$ for some $M$, then $\neg\,\mathsf{A2}_I$: (A2) fails for every family of bounded order."
 @quote: "For a family $I\colon\mathbb{N}\to\mathsf{CurveInstance}$: \emph{every $B\in\mathrm{polyClass}(I)$ has negligible description success}, $\mathsf{A2}_I:=\mathsf{MinDescHard}(\mathrm{polyClass}(I))$, i.e.\ $\forall B\in\mathrm{polyClass}(I)$, $\forall c$, $\exists N$, $\forall n\ge N$, $\descS(B)(n)\le (n+1)^{-c}$."
@@ -253,7 +302,7 @@ def paper_claim_bounded : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: ce22a91f6d722ab557110ecb61adbdfdeffb0e2458d023bc34e194094e8caa61
+@sha256: 8ce553c8dfe8735b94d451da25d1eae66b96b53b54b3a49a6e93dfe1c39fe81e
 @section: The audit theorems
 @quote: "For the constant family $I_n=(p,P)=(7,(2,0))$, $\neg\,\mathsf{A2}_I$."
 @quote: "For a family $I\colon\mathbb{N}\to\mathsf{CurveInstance}$: \emph{every $B\in\mathrm{polyClass}(I)$ has negligible description success}, $\mathsf{A2}_I:=\mathsf{MinDescHard}(\mathrm{polyClass}(I))$, i.e.\ $\forall B\in\mathrm{polyClass}(I)$, $\forall c$, $\exists N$, $\forall n\ge N$, $\descS(B)(n)\le (n+1)^{-c}$."
@@ -262,6 +311,200 @@ def paper_claim_bounded : Prop :=
 def paper_claim_seven : Prop :=
   ∃ h : (Paper.Ecv (ZMod 7)).toAffine.Nonsingular 2 0,
     ¬ Paper.A2I (fun _ => (⟨7, by norm_num, by decide, WeierstrassCurve.Affine.Point.some h⟩ : Paper.Inst))
+
+/--
+@paper: paper/a2-formalization.tex
+@sha256: 8ce553c8dfe8735b94d451da25d1eae66b96b53b54b3a49a6e93dfe1c39fe81e
+@section: Counting facts
+@quote: "Write $\mathsf{Bits}\,n=\mathrm{Fin}(2^n)$."
+@quote: "For every $M\colon\mathsf{Bits}\,s\to\mathsf{Bits}\,m$ the image of $M$ has at most $2^s$ elements."
+-/
+def paper_claim_pigeon : Prop :=
+  ∀ (m s : ℕ) (M : Fin (2 ^ s) → Fin (2 ^ m)), (Set.range M).ncard ≤ 2 ^ s
+
+/--
+@paper: paper/a2-formalization.tex
+@sha256: 8ce553c8dfe8735b94d451da25d1eae66b96b53b54b3a49a6e93dfe1c39fe81e
+@section: Counting facts
+@quote: "Write $\mathsf{Bits}\,n=\mathrm{Fin}(2^n)$."
+@quote: "For all $G\colon\mathsf{Bits}\,n\to\mathsf{Bits}\,m$ and all $f\colon\mathsf{Bits}\,m\to\mathsf{Bits}\,n$,"
+@quote: "\frac{|\{y: G(f(y))=y\}|}{2^m}\;\le\;\frac{2^n}{2^m}."
+@quote: "That is: against a \emph{uniform} $y$, every function (computable or not) inverts $G$ with probability at most $2^n/2^m$."
+-/
+def paper_claim_unifbound : Prop :=
+  ∀ (n m : ℕ) (G : Fin (2 ^ n) → Fin (2 ^ m)) (f : Fin (2 ^ m) → Fin (2 ^ n)),
+    (Fintype.card {y : Fin (2 ^ m) // G (f y) = y} : ℚ) / (2 : ℚ) ^ m ≤ (2 : ℚ) ^ n / (2 : ℚ) ^ m
+
+/--
+@paper: paper/a2-formalization.tex
+@sha256: 8ce553c8dfe8735b94d451da25d1eae66b96b53b54b3a49a6e93dfe1c39fe81e
+@section: Counting facts
+@quote: "Write $\mathsf{Bits}\,n=\mathrm{Fin}(2^n)$."
+@quote: "Let $G\colon\mathsf{Bits}\,n\to\mathsf{Bits}\,m$, $f\colon\mathsf{Bits}\,m\to\mathsf{Bits}\,n$, and let $D(y):=[\,G(f(y))=y\,]$. If $\varepsilon\le\Pr_x[G(f(G(x)))=G(x)]$ with $x$ uniform on $\mathsf{Bits}\,n$, then"
+@quote: "\varepsilon-\frac{2^n}{2^m}\;\le\;\Pr_{x}[D(G(x))]-\Pr_{y}[D(y)],"
+@quote: "with $y$ uniform on $\mathsf{Bits}\,m$ (the \emph{counting} form of ``inverter $\Rightarrow$ distinguisher'')."
+-/
+def paper_claim_advantage : Prop :=
+  ∀ (n m : ℕ) (G : Fin (2 ^ n) → Fin (2 ^ m)) (f : Fin (2 ^ m) → Fin (2 ^ n)) (ε : ℚ),
+    ε ≤ (Fintype.card {x : Fin (2 ^ n) // G (f (G x)) = G x} : ℚ) / (2 : ℚ) ^ n →
+    ε - (2 : ℚ) ^ n / (2 : ℚ) ^ m ≤
+      (Fintype.card {x : Fin (2 ^ n) // G (f (G x)) = G x} : ℚ) / (2 : ℚ) ^ n -
+        (Fintype.card {y : Fin (2 ^ m) // G (f y) = y} : ℚ) / (2 : ℚ) ^ m
+
+/--
+@paper: paper/a2-formalization.tex
+@sha256: 8ce553c8dfe8735b94d451da25d1eae66b96b53b54b3a49a6e93dfe1c39fe81e
+@section: Tape-level adequacy and the conditional reduction
+@quote: "Write $\mathsf{Bits}\,n=\mathrm{Fin}(2^n)$."
+@quote: "To speak about Turing machines one needs a link between maps on $\mathsf{Bits}\,n$ and functions on bit lists. A fixed-length codec and the notion ``\emph{the machine implements the bit map on codewords}'' are"
+@quote: "If $G_{\mathrm{tm}}$ and $f_{\mathrm{tm}}$ implement $G$ and $f$ on codewords (\lean{ImplementsOnBits}), then for every $y\in\mathsf{Bits}\,m$ the tape-level test $w\mapsto[\,G_{\mathrm{tm}}(f_{\mathrm{tm}}(w))=w\,]$ accepts the codeword of $y$ if and only if $G(f(y))=y$."
+-/
+def paper_claim_adequacy : Prop :=
+  ∀ (n m : ℕ) (cn : Paper.Codec n) (cm : Paper.Codec m) (Gt ft : List Bool → List Bool)
+    (G : Fin (2 ^ n) → Fin (2 ^ m)) (f : Fin (2 ^ m) → Fin (2 ^ n)),
+    Paper.Impl cn cm Gt G → Paper.Impl cm cn ft f →
+    ∀ y : Fin (2 ^ m),
+      (fun w : List Bool => decide (Gt (ft w) = w)) (cm.enc y) = true ↔ G (f y) = y
+
+open Computability Turing in
+/--
+@paper: paper/a2-formalization.tex
+@sha256: 8ce553c8dfe8735b94d451da25d1eae66b96b53b54b3a49a6e93dfe1c39fe81e
+@section: Tape-level adequacy and the conditional reduction
+@quote: "Sequential composition of polynomial-time machines: if $f\colon\alpha\to\beta$ and $g\colon\beta\to\gamma$ are computed by polynomial-time \mlean{FinTM2} machines (for the given finite encodings), so is $g\circ f$."
+@quote: "The duplicate-and-compare gadget: if $h$ is computed by a polynomial-time machine, so is $w\mapsto[\,h(w)=w\,]$."
+@quote: "Assume Hypotheses~\ref{hyp:comp} and~\ref{hyp:selfeq}. If $G,f\colon\mathrm{List}\,\mathrm{Bool}\to\mathrm{List}\,\mathrm{Bool}$ are computed by polynomial-time machines, then $y\mapsto[\,G(f(y))=y\,]$ is computed by a polynomial-time \mlean{FinTM2}."
+-/
+def paper_claim_distpoly : Prop :=
+  Paper.PolyComp → Paper.PolySelfEq →
+  ∀ G f : List Bool → List Bool,
+    Nonempty (TM2ComputableInPolyTime Paper.boolEnc Paper.boolEnc G) →
+    Nonempty (TM2ComputableInPolyTime Paper.boolEnc Paper.boolEnc f) →
+    Nonempty (TM2ComputableInPolyTime Paper.boolEnc finEncodingBoolBool
+      (fun y => decide (G (f y) = y)))
+
+open Computability Turing in
+/--
+@paper: paper/a2-formalization.tex
+@sha256: 8ce553c8dfe8735b94d451da25d1eae66b96b53b54b3a49a6e93dfe1c39fe81e
+@section: Tape-level adequacy and the conditional reduction
+@quote: "Write $\mathsf{Bits}\,n=\mathrm{Fin}(2^n)$."
+@quote: "To speak about Turing machines one needs a link between maps on $\mathsf{Bits}\,n$ and functions on bit lists. A fixed-length codec and the notion ``\emph{the machine implements the bit map on codewords}'' are"
+@quote: "Sequential composition of polynomial-time machines: if $f\colon\alpha\to\beta$ and $g\colon\beta\to\gamma$ are computed by polynomial-time \mlean{FinTM2} machines (for the given finite encodings), so is $g\circ f$."
+@quote: "The duplicate-and-compare gadget: if $h$ is computed by a polynomial-time machine, so is $w\mapsto[\,h(w)=w\,]$."
+@quote: "Assume Hypotheses~\ref{hyp:comp} and~\ref{hyp:selfeq}. Let $G\colon\mathsf{Bits}\,n\to\mathsf{Bits}\,m$ and $f\colon\mathsf{Bits}\,m\to\mathsf{Bits}\,n$ be implemented on codewords by polynomial-time machines $G_{\mathrm{tm}}$, $f_{\mathrm{tm}}$, and suppose $f$ inverts $G$ on the image of a uniform input with probability at least $\varepsilon$. Then there is a polynomial-time \mlean{FinTM2} test $D$ with"
+@quote: "(i) $D(\mathrm{enc}(y))=\mathsf{true}\iff G(f(y))=y$, and"
+@quote: "(ii) $\varepsilon-2^n/2^m\le\Pr_x[G(f(G(x)))=G(x)]-\Pr_y[G(f(y))=y]$, i.e.\ $D$ distinguishes $G(x)$ from a uniform string with advantage at least $\varepsilon-2^{n-m}$."
+-/
+def paper_claim_fullred : Prop :=
+  Paper.PolyComp → Paper.PolySelfEq →
+  ∀ (n m : ℕ) (cn : Paper.Codec n) (cm : Paper.Codec m) (Gt ft : List Bool → List Bool)
+    (G : Fin (2 ^ n) → Fin (2 ^ m)) (f : Fin (2 ^ m) → Fin (2 ^ n)),
+    Paper.Impl cn cm Gt G → Paper.Impl cm cn ft f →
+    Nonempty (TM2ComputableInPolyTime Paper.boolEnc Paper.boolEnc Gt) →
+    Nonempty (TM2ComputableInPolyTime Paper.boolEnc Paper.boolEnc ft) →
+    ∀ ε : ℚ,
+      ε ≤ (Fintype.card {x : Fin (2 ^ n) // G (f (G x)) = G x} : ℚ) / (2 : ℚ) ^ n →
+      ∃ D : List Bool → Bool,
+        Nonempty (TM2ComputableInPolyTime Paper.boolEnc finEncodingBoolBool D) ∧
+        (∀ y : Fin (2 ^ m), D (cm.enc y) = true ↔ G (f y) = y) ∧
+        ε - (2 : ℚ) ^ n / (2 : ℚ) ^ m ≤
+          (Fintype.card {x : Fin (2 ^ n) // G (f (G x)) = G x} : ℚ) / (2 : ℚ) ^ n -
+            (Fintype.card {y : Fin (2 ^ m) // G (f y) = y} : ℚ) / (2 : ℚ) ^ m
+
+/--
+@paper: paper/a2-formalization.tex
+@sha256: 8ce553c8dfe8735b94d451da25d1eae66b96b53b54b3a49a6e93dfe1c39fe81e
+@section: Blinding
+@quote: "For $y\in\langle P\rangle$ the map $r\mapsto y+rP$ from $\mathbb{Z}/N$ ($N=\operatorname{ord}P$) to $\langle P\rangle$ is a bijection, so a uniform blinding scalar $r$ yields a uniform element of $\langle P\rangle$ whose discrete logarithm is shifted by $r$."
+@quote: "For every instance $I$ and every $y\in\langle I.P\rangle\le\EC(\mathbb{F}_{p})$, the blinding map $r\mapsto y+rP$ is a bijection from $\mathbb{Z}/\operatorname{ord}P$ onto $\langle P\rangle$."
+-/
+def paper_claim_blindbij : Prop :=
+  ∀ I : Paper.Inst,
+    haveI : Fact I.p.Prime := ⟨I.prime⟩
+    ∀ y ∈ AddSubgroup.zmultiples I.pt,
+      (∀ r : ZMod I.ord, y + r.val • I.pt ∈ AddSubgroup.zmultiples I.pt) ∧
+      Function.Injective (fun r : ZMod I.ord => y + r.val • I.pt) ∧
+      ∀ z ∈ AddSubgroup.zmultiples I.pt, ∃ r : ZMod I.ord, y + r.val • I.pt = z
+
+/--
+@paper: paper/a2-formalization.tex
+@sha256: 8ce553c8dfe8735b94d451da25d1eae66b96b53b54b3a49a6e93dfe1c39fe81e
+@section: Blinding
+@quote: "For $y\in\langle P\rangle$ the map $r\mapsto y+rP$ from $\mathbb{Z}/N$ ($N=\operatorname{ord}P$) to $\langle P\rangle$ is a bijection, so a uniform blinding scalar $r$ yields a uniform element of $\langle P\rangle$ whose discrete logarithm is shifted by $r$."
+@quote: "For every instance $I$ and all $y,z\in\langle I.P\rangle$ there is exactly one $r\in\mathbb{Z}/\operatorname{ord}P$ with $y+rP=z$."
+-/
+def paper_claim_blinduni : Prop :=
+  ∀ I : Paper.Inst,
+    haveI : Fact I.p.Prime := ⟨I.prime⟩
+    ∀ y ∈ AddSubgroup.zmultiples I.pt, ∀ z ∈ AddSubgroup.zmultiples I.pt,
+      ∃! r : ZMod I.ord, y + r.val • I.pt = z
+
+/--
+@paper: paper/a2-formalization.tex
+@sha256: 8ce553c8dfe8735b94d451da25d1eae66b96b53b54b3a49a6e93dfe1c39fe81e
+@section: Generic-group collision counting only
+@quote: "Let $p$ be prime and $u\neq v$ in $\mathbb{F}_p\times\mathbb{F}_p$. Then $|\{s\in\mathbb{F}_p: u_1s+u_2=v_1s+v_2\}|\le1$."
+-/
+def paper_claim_collpair : Prop :=
+  ∀ (p : ℕ) [Fact p.Prime] (u v : ZMod p × ZMod p), u ≠ v →
+    {s : ZMod p | u.1 * s + u.2 = v.1 * s + v.2}.ncard ≤ 1
+
+/--
+@paper: paper/a2-formalization.tex
+@sha256: 8ce553c8dfe8735b94d451da25d1eae66b96b53b54b3a49a6e93dfe1c39fe81e
+@section: Generic-group collision counting only
+@quote: "For every list $L$ of $q$ linear forms, the set of secrets on which two distinct forms of $L$ collide has at most $q(q-1)$ elements."
+-/
+def paper_claim_badsec : Prop :=
+  ∀ (p : ℕ) [Fact p.Prime] (q : ℕ) (L : Fin q → ZMod p × ZMod p),
+    {s : ZMod p | ∃ i j, i ≠ j ∧ L i ≠ L j ∧
+      (L i).1 * s + (L i).2 = (L j).1 * s + (L j).2}.ncard ≤ q * (q - 1)
+
+/--
+@paper: paper/a2-formalization.tex
+@sha256: 8ce553c8dfe8735b94d451da25d1eae66b96b53b54b3a49a6e93dfe1c39fe81e
+@section: Generic-group collision counting only
+@quote: "If $0<p$ and $\tfrac12\le q(q-1)/p$ (as a real number), then $\sqrt{p/2}\le q$."
+-/
+def paper_claim_sqrtq : Prop :=
+  ∀ p q : ℕ, 0 < p → (1 : ℝ) / 2 ≤ (q : ℝ) * ((q : ℝ) - 1) / (p : ℝ) →
+    Real.sqrt ((p : ℝ) / 2) ≤ (q : ℝ)
+
+/--
+@paper: paper/a2-formalization.tex
+@sha256: 8ce553c8dfe8735b94d451da25d1eae66b96b53b54b3a49a6e93dfe1c39fe81e
+@section: Generic-group collision counting only
+@quote: "If $0<p$, $2^n\le p$ and $\tfrac12\le q(q-1)/p$, then $2^{\lfloor n/2\rfloor-1}\le q$ (natural-number subtraction and division)."
+-/
+def paper_claim_expq : Prop :=
+  ∀ n p q : ℕ, 0 < p → 2 ^ n ≤ p → (1 : ℝ) / 2 ≤ (q : ℝ) * ((q : ℝ) - 1) / (p : ℝ) →
+    2 ^ (n / 2 - 1) ≤ q
+
+/--
+@paper: paper/a2-formalization.tex
+@sha256: 8ce553c8dfe8735b94d451da25d1eae66b96b53b54b3a49a6e93dfe1c39fe81e
+@section: (A2) for blind adversaries
+@quote: "A sequence $\varepsilon\colon\mathbb{N}\to\mathbb{Q}$ is \emph{negligible} if for every $c\in\mathbb{N}$ there is $N$ with $\varepsilon(n)\le (n+1)^{-c}$ for all $n\ge N$."
+@quote: "Here \lean{OneWay C} says that every member of the class $C$ inverts the generator with negligible probability, and \lean{MinDescHard C} says that every member computes the minimal description with negligible probability. The abstract bridge (no machine model yet) is"
+@quote: "Besides the audit of Section~\ref{sec:audit} (which shows (A2) is not trivially true), the file \file{Assumptions.lean} shows that (A2)-style hardness is satisfiable for a trivial class. The \emph{blind} adversaries are those whose output does not depend on the input point; \lean{SuperPoly} says the base-point orders grow faster than every polynomial."
+@quote: "If $F$ is a generation family with $\mathrm{SuperPoly}(F)$, then $\mathsf{MinDescHard}(\mathrm{blindAdv}\,F)$ and $\mathsf{OneWay}(\mathrm{blindAdv}\,F)$."
+-/
+def paper_claim_blindhard : Prop :=
+  ∀ (G : ℕ → Type) [∀ n, AddCommGroup (G n)] (P : ∀ n, G n),
+    (∀ n, IsOfFinAddOrder (P n)) → Paper.SuperP G P →
+    (∀ B : ∀ n, G n → ℕ, (∃ g : ℕ → ℕ, ∀ n Q, B n Q = g n) → Paper.Negl (Paper.descG G P B)) ∧
+    (∀ A : ∀ n, G n → ℕ, (∃ g : ℕ → ℕ, ∀ n Q, A n Q = g n) → Paper.Negl (Paper.invG G P A))
+
+/--
+@paper: paper/a2-formalization.tex
+@sha256: 8ce553c8dfe8735b94d451da25d1eae66b96b53b54b3a49a6e93dfe1c39fe81e
+@section: (A2) for blind adversaries
+@quote: "Besides the audit of Section~\ref{sec:audit} (which shows (A2) is not trivially true), the file \file{Assumptions.lean} shows that (A2)-style hardness is satisfiable for a trivial class. The \emph{blind} adversaries are those whose output does not depend on the input point; \lean{SuperPoly} says the base-point orders grow faster than every polynomial."
+@quote: "The family \lean{cyclicFamily}, with $G_n=\mathbb{Z}/(n+1)^n$ and $P_n=1$, satisfies $\mathrm{SuperPoly}$."
+-/
+def paper_claim_cyclic : Prop :=
+  Paper.SuperP (fun n => ZMod ((n + 1) ^ n)) (fun n => (1 : ZMod ((n + 1) ^ n)))
 
 -- END PAPER TRANSCRIPTION
 
@@ -695,6 +938,415 @@ correspondence. -/
 theorem not_A2_for_seven_locked : paper_claim_seven :=
   (intended_correspondence_seven).mp EllipticCurve_y2_x3_x2_12.LiuPass.not_A2_for_seven
 
+
+/-! ### Follow-up modules (`A2Follow`) and the blind class: formal claims, correspondences, locked theorems -/
+
+section Follow
+
+open EllipticCurve_y2_x3_x2_12.A2Follow
+
+/-- Bridge: the paper's codec is the repository's `BitCodec`. -/
+def toBitCodec {n : ℕ} (c : Paper.Codec n) : BitCodec n :=
+  { encode := c.enc, decode := c.dec, encode_length := c.len, decode_encode := c.dec_enc,
+    encode_injective := c.inj }
+
+/-- Bridge: the repository's `BitCodec` is the paper's codec. -/
+def ofBitCodec {n : ℕ} (c : BitCodec n) : Paper.Codec n :=
+  { enc := c.encode, dec := c.decode, len := c.encode_length, dec_enc := c.decode_encode,
+    inj := c.encode_injective }
+
+theorem impl_iff {n m : ℕ} (cn : Paper.Codec n) (cm : Paper.Codec m) (g : List Bool → List Bool)
+    (h : Fin (2 ^ n) → Fin (2 ^ m)) :
+    Paper.Impl cn cm g h ↔ ImplementsOnBits (toBitCodec cn) (toBitCodec cm) g h := by
+  constructor
+  · intro H x; exact H x
+  · intro H x; exact H x
+
+theorem impl_iff' {n m : ℕ} (cn : BitCodec n) (cm : BitCodec m) (g : List Bool → List Bool)
+    (h : Fin (2 ^ n) → Fin (2 ^ m)) :
+    ImplementsOnBits cn cm g h ↔ Paper.Impl (ofBitCodec cn) (ofBitCodec cm) g h := by
+  constructor
+  · intro H x; exact H x
+  · intro H x; exact H x
+
+theorem polyComp_iff : Paper.PolyComp ↔ PolyTimeComp := by
+  constructor
+  · intro H α β γ ea eb ec f g hf hg; exact H ea eb ec f g hf hg
+  · intro H α β γ ea eb ec f g hf hg; exact H ea eb ec f g hf hg
+
+theorem polySelfEq_iff : Paper.PolySelfEq ↔ PolyTimeSelfEq := by
+  constructor
+  · intro H h hh; exact H h hh
+  · intro H h hh; exact H h hh
+
+theorem card_subtype_eq {α : Type} [Fintype α] [DecidableEq α] (P : α → Prop) [DecidablePred P] :
+    (Fintype.card {a : α // P a} : ℚ) = ((Finset.univ.filter P).card : ℚ) := by
+  rw [Fintype.card_subtype]
+
+theorem card_fin_pow (n : ℕ) : ((Fintype.card (Fin (2 ^ n)) : ℕ) : ℚ) = (2 : ℚ) ^ n := by
+  simp
+
+/-- Repository statement of `card_KtCompressible_le`. -/
+def formal_claim_pigeon : Prop :=
+  ∀ {m s : ℕ} (M : KtWitness m s), (KtCompressible M).card ≤ 2 ^ s
+
+theorem intended_correspondence_pigeon : formal_claim_pigeon ↔ paper_claim_pigeon := by
+  unfold formal_claim_pigeon paper_claim_pigeon
+  constructor
+  · intro h m s M
+    have e : Set.range M = ↑(KtCompressible (⟨M⟩ : KtWitness m s)) := by
+      ext x; simp [KtCompressible]
+    rw [e, Set.ncard_coe_finset]
+    exact h ⟨M⟩
+  · intro h m s M
+    have e : Set.range M.decomp = ↑(KtCompressible M) := by
+      ext x; simp [KtCompressible]
+    have := h m s M.decomp
+    rw [e, Set.ncard_coe_finset] at this
+    exact this
+
+/-- The paper's statement of `card_KtCompressible_le`, obtained from the repository theorem only through
+the correspondence. -/
+theorem card_KtCompressible_le_locked : paper_claim_pigeon :=
+  (intended_correspondence_pigeon).mp @EllipticCurve_y2_x3_x2_12.A2Follow.card_KtCompressible_le
+
+/-- Repository statement of `uniform_inversion_bound`. -/
+def formal_claim_unifbound : Prop :=
+  ∀ {n m : ℕ} (G : Bits n → Bits m) (f : Bits m → Bits n),
+    ((Finset.univ.filter (fun y => G (f y) = y)).card : ℚ) / (2 ^ m : ℚ) ≤
+      (2 ^ n : ℚ) / (2 ^ m : ℚ)
+
+theorem intended_correspondence_unifbound : formal_claim_unifbound ↔ paper_claim_unifbound := by
+  unfold formal_claim_unifbound paper_claim_unifbound
+  constructor
+  · intro h n m G f
+    rw [card_subtype_eq]
+    exact h G f
+  · intro h n m G f
+    have := h n m G f
+    rw [card_subtype_eq] at this
+    exact this
+
+theorem uniform_inversion_bound_locked : paper_claim_unifbound :=
+  (intended_correspondence_unifbound).mp @EllipticCurve_y2_x3_x2_12.A2Follow.uniform_inversion_bound
+
+/-- Repository statement of `inverter_gives_distinguisher_advantage`. -/
+def formal_claim_advantage : Prop :=
+  ∀ {n m : ℕ} (G : Bits n → Bits m) (f : Bits m → Bits n) (ε : ℚ),
+    ε ≤ ((Finset.univ.filter (fun x : Bits n => G (f (G x)) = G x)).card : ℚ) / (2 ^ n : ℚ) →
+    ε - (2 ^ n : ℚ) / (2 ^ m : ℚ) ≤
+      (((Finset.univ.filter (fun x : Bits n => G (f (G x)) = G x)).card : ℚ) / (2 ^ n : ℚ)) -
+      (((Finset.univ.filter (fun y : Bits m => G (f y) = y)).card : ℚ) / (2 ^ m : ℚ))
+
+theorem intended_correspondence_advantage :
+    formal_claim_advantage ↔ paper_claim_advantage := by
+  unfold formal_claim_advantage paper_claim_advantage
+  constructor
+  · intro h n m G f ε hε
+    rw [card_subtype_eq, card_subtype_eq]
+    rw [card_subtype_eq] at hε
+    exact h G f ε hε
+  · intro h n m G f ε hε
+    have := h n m G f ε (by rw [card_subtype_eq]; exact hε)
+    rw [card_subtype_eq, card_subtype_eq] at this
+    exact this
+
+theorem inverter_gives_distinguisher_advantage_locked : paper_claim_advantage :=
+  (intended_correspondence_advantage).mp @EllipticCurve_y2_x3_x2_12.A2Follow.inverter_gives_distinguisher_advantage
+
+/-- Repository statement of `distinguisher_matches_bits`. -/
+def formal_claim_adequacy : Prop :=
+  ∀ {n m : ℕ} (Cₙ : BitCodec n) (Cₘ : BitCodec m) {G_tm f_tm : List Bool → List Bool}
+    {G_bits : Bits n → Bits m} {f_bits : Bits m → Bits n},
+    ImplementsOnBits Cₙ Cₘ G_tm G_bits → ImplementsOnBits Cₘ Cₙ f_tm f_bits →
+    ∀ y : Bits m, decide (G_tm (f_tm (Cₘ.encode y)) = Cₘ.encode y) = true ↔ G_bits (f_bits y) = y
+
+theorem intended_correspondence_adequacy : formal_claim_adequacy ↔ paper_claim_adequacy := by
+  unfold formal_claim_adequacy paper_claim_adequacy
+  constructor
+  · intro h n m cn cm Gt ft G f hG hf y
+    exact h (toBitCodec cn) (toBitCodec cm) ((impl_iff cn cm Gt G).1 hG)
+      ((impl_iff cm cn ft f).1 hf) y
+  · intro h n m Cn Cm Gt ft G f hG hf y
+    exact h n m (ofBitCodec Cn) (ofBitCodec Cm) Gt ft G f ((impl_iff' Cn Cm Gt G).1 hG)
+      ((impl_iff' Cm Cn ft f).1 hf) y
+
+theorem distinguisher_matches_bits_locked : paper_claim_adequacy :=
+  (intended_correspondence_adequacy).mp @EllipticCurve_y2_x3_x2_12.A2Follow.distinguisher_matches_bits
+
+/-- Repository statement of `distinguisher_is_polytime`. -/
+def formal_claim_distpoly : Prop :=
+  PolyTimeComp → PolyTimeSelfEq → ∀ G f : List Bool → List Bool,
+    Nonempty (TM2ComputableInPolyTime LiuPass.finEncodingListBool LiuPass.finEncodingListBool G) →
+    Nonempty (TM2ComputableInPolyTime LiuPass.finEncodingListBool LiuPass.finEncodingListBool f) →
+    Nonempty (TM2ComputableInPolyTime LiuPass.finEncodingListBool finEncodingBoolBool
+      (fun y => decide (G (f y) = y)))
+
+theorem intended_correspondence_distpoly : formal_claim_distpoly ↔ paper_claim_distpoly := by
+  unfold formal_claim_distpoly paper_claim_distpoly
+  constructor
+  · intro h hc hs G f hG hf
+    exact h (polyComp_iff.1 hc) (polySelfEq_iff.1 hs) G f hG hf
+  · intro h hc hs G f hG hf
+    exact h (polyComp_iff.2 hc) (polySelfEq_iff.2 hs) G f hG hf
+
+theorem distinguisher_is_polytime_locked : paper_claim_distpoly :=
+  (intended_correspondence_distpoly).mp @EllipticCurve_y2_x3_x2_12.A2Follow.distinguisher_is_polytime
+
+/-- Repository statement of `full_prg_distinguisher_reduction`. -/
+def formal_claim_fullred : Prop :=
+  PolyTimeComp → PolyTimeSelfEq →
+  ∀ {n m : ℕ} (Cₙ : BitCodec n) (Cₘ : BitCodec m) {G_tm f_tm : List Bool → List Bool}
+    {G_bits : Bits n → Bits m} {f_bits : Bits m → Bits n},
+    ImplementsOnBits Cₙ Cₘ G_tm G_bits → ImplementsOnBits Cₘ Cₙ f_tm f_bits →
+    Nonempty (TM2ComputableInPolyTime LiuPass.finEncodingListBool LiuPass.finEncodingListBool G_tm) →
+    Nonempty (TM2ComputableInPolyTime LiuPass.finEncodingListBool LiuPass.finEncodingListBool f_tm) →
+    ∀ ε : ℚ,
+      ε ≤ ((Finset.univ.filter (fun x : Bits n => G_bits (f_bits (G_bits x)) = G_bits x)).card : ℚ) /
+        (2 ^ n : ℚ) →
+      ∃ D : List Bool → Bool,
+        Nonempty (TM2ComputableInPolyTime LiuPass.finEncodingListBool finEncodingBoolBool D) ∧
+        (∀ y : Bits m, D (Cₘ.encode y) = true ↔ G_bits (f_bits y) = y) ∧
+        ε - (2 ^ n : ℚ) / (2 ^ m : ℚ) ≤
+          (((Finset.univ.filter (fun x : Bits n => G_bits (f_bits (G_bits x)) = G_bits x)).card : ℚ) /
+            (2 ^ n : ℚ)) -
+          (((Finset.univ.filter (fun y : Bits m => G_bits (f_bits y) = y)).card : ℚ) /
+            (2 ^ m : ℚ))
+
+theorem intended_correspondence_fullred : formal_claim_fullred ↔ paper_claim_fullred := by
+  unfold formal_claim_fullred paper_claim_fullred
+  constructor
+  · intro h hc hs n m cn cm Gt ft G f hG hf hGp hfp ε hε
+    rw [card_subtype_eq] at hε
+    obtain ⟨D, hD, hD1, hD2⟩ := h (polyComp_iff.1 hc) (polySelfEq_iff.1 hs) (toBitCodec cn)
+      (toBitCodec cm) ((impl_iff cn cm Gt G).1 hG) ((impl_iff cm cn ft f).1 hf) hGp hfp ε hε
+    refine ⟨D, hD, hD1, ?_⟩
+    rw [card_subtype_eq, card_subtype_eq]
+    exact hD2
+  · intro h hc hs n m Cn Cm Gt ft G f hG hf hGp hfp ε hε
+    obtain ⟨D, hD, hD1, hD2⟩ := h (polyComp_iff.2 hc) (polySelfEq_iff.2 hs) n m (ofBitCodec Cn)
+      (ofBitCodec Cm) Gt ft G f ((impl_iff' Cn Cm Gt G).1 hG) ((impl_iff' Cm Cn ft f).1 hf) hGp hfp
+      ε (by rw [card_subtype_eq]; exact hε)
+    refine ⟨D, hD, hD1, ?_⟩
+    rw [card_subtype_eq, card_subtype_eq] at hD2
+    exact hD2
+
+theorem full_prg_distinguisher_reduction_locked : paper_claim_fullred :=
+  (intended_correspondence_fullred).mp @EllipticCurve_y2_x3_x2_12.A2Follow.full_prg_distinguisher_reduction
+
+/-- Bridge: a paper instance as a repository curve instance. -/
+def toCI (I : Paper.Inst) : CurveInstance :=
+  { p := I.p, hp := ⟨I.prime⟩, good := I.good, P := I.pt }
+
+/-- Bridge: a repository curve instance as a paper instance. -/
+def ofCI (I : CurveInstance) : Paper.Inst :=
+  { p := I.p, prime := I.hp.out, good := I.good, pt := I.P }
+
+/-- Repository statement of `curve_blinding_bijective`. -/
+def formal_claim_blindbij : Prop :=
+  ∀ (I : CurveInstance) (y : AddSubgroup.zmultiples I.P),
+    Function.Bijective (blindMap (N := addOrderOf I.P) I.P y)
+
+theorem intended_correspondence_blindbij : formal_claim_blindbij ↔ paper_claim_blindbij := by
+  unfold formal_claim_blindbij paper_claim_blindbij
+  constructor
+  · intro h I
+    haveI : Fact I.p.Prime := ⟨I.prime⟩
+    intro y hy
+    have hb := h (toCI I) ⟨y, hy⟩
+    refine ⟨fun r => (blindMap (N := addOrderOf I.pt) I.pt ⟨y, hy⟩ r).2, ?_, ?_⟩
+    · intro r₁ r₂ hr
+      apply hb.1
+      exact Subtype.ext hr
+    · intro z hz
+      obtain ⟨r, hr⟩ := hb.2 ⟨z, hz⟩
+      exact ⟨r, congrArg Subtype.val hr⟩
+  · intro h I y
+    obtain ⟨hmem, hinj, hsurj⟩ := h (ofCI I) y.1 y.2
+    constructor
+    · intro r₁ r₂ hr
+      exact hinj (congrArg Subtype.val hr)
+    · rintro ⟨z, hz⟩
+      obtain ⟨r, hr⟩ := hsurj z hz
+      exact ⟨r, Subtype.ext hr⟩
+
+theorem curve_blinding_bijective_locked : paper_claim_blindbij :=
+  (intended_correspondence_blindbij).mp EllipticCurve_y2_x3_x2_12.A2Follow.curve_blinding_bijective
+
+/-- Repository statement of `curve_blinding_uniform`. -/
+def formal_claim_blinduni : Prop :=
+  ∀ (I : CurveInstance) (y z : AddSubgroup.zmultiples I.P),
+    ∃! r : ZMod (addOrderOf I.P), blindMap I.P y r = z
+
+theorem intended_correspondence_blinduni : formal_claim_blinduni ↔ paper_claim_blinduni := by
+  unfold formal_claim_blinduni paper_claim_blinduni
+  constructor
+  · intro h I y hy z hz
+    haveI : Fact I.p.Prime := ⟨I.prime⟩
+    obtain ⟨r, hr, hu⟩ := h (toCI I) ⟨y, hy⟩ ⟨z, hz⟩
+    refine ⟨r, congrArg Subtype.val hr, fun s hs => hu s (Subtype.ext hs)⟩
+  · intro h I y z
+    obtain ⟨r, hr, hu⟩ := h (ofCI I) y.1 y.2 z.1 z.2
+    exact ⟨r, Subtype.ext hr, fun s hs => hu s (congrArg Subtype.val hs)⟩
+
+theorem curve_blinding_uniform_locked : paper_claim_blinduni :=
+  (intended_correspondence_blinduni).mp EllipticCurve_y2_x3_x2_12.A2Follow.curve_blinding_uniform
+
+/-- Repository statement of `card_collisions_pair_le_one`. -/
+def formal_claim_collpair : Prop :=
+  ∀ (p : ℕ) [Fact p.Prime] (u v : ZMod p × ZMod p), u ≠ v →
+    (Finset.univ.filter (fun s : ZMod p => u.1 * s + u.2 = v.1 * s + v.2)).card ≤ 1
+
+theorem intended_correspondence_collpair : formal_claim_collpair ↔ paper_claim_collpair := by
+  unfold formal_claim_collpair paper_claim_collpair
+  constructor
+  · intro h p _ u v huv
+    have e : {s : ZMod p | u.1 * s + u.2 = v.1 * s + v.2} =
+        ↑(Finset.univ.filter (fun s : ZMod p => u.1 * s + u.2 = v.1 * s + v.2)) := by
+      ext s; simp
+    rw [e, Set.ncard_coe_finset]
+    exact h p u v huv
+  · intro h p _ u v huv
+    have e : {s : ZMod p | u.1 * s + u.2 = v.1 * s + v.2} =
+        ↑(Finset.univ.filter (fun s : ZMod p => u.1 * s + u.2 = v.1 * s + v.2)) := by
+      ext s; simp
+    have := h p u v huv
+    rw [e, Set.ncard_coe_finset] at this
+    exact this
+
+theorem card_collisions_pair_le_one_locked : paper_claim_collpair :=
+  (intended_correspondence_collpair).mp @EllipticCurve_y2_x3_x2_12.A2Follow.GGM.card_collisions_pair_le_one
+
+/-- Repository statement of `card_BadSecrets_le`. -/
+def formal_claim_badsec : Prop :=
+  ∀ (p : ℕ) [Fact p.Prime] (q : ℕ) (L : Fin q → ZMod p × ZMod p),
+    (GGM.BadSecrets L).card ≤ q * (q - 1)
+
+theorem badSecrets_set_eq (p : ℕ) [Fact p.Prime] (q : ℕ) (L : Fin q → ZMod p × ZMod p) :
+    {s : ZMod p | ∃ i j, i ≠ j ∧ L i ≠ L j ∧
+      (L i).1 * s + (L i).2 = (L j).1 * s + (L j).2} = ↑(GGM.BadSecrets L) := by
+  ext s
+  simp only [GGM.BadSecrets, Set.mem_setOf_eq, Finset.coe_biUnion, Finset.coe_filter,
+    Finset.mem_univ, true_and, Set.mem_iUnion, Finset.mem_coe, Finset.mem_filter, Prod.exists]
+  constructor
+  · rintro ⟨i, j, hij, hL, hs⟩
+    exact ⟨i, j, ⟨hij, hL⟩, hs⟩
+  · rintro ⟨i, j, ⟨hij, hL⟩, hs⟩
+    exact ⟨i, j, hij, hL, hs⟩
+
+theorem intended_correspondence_badsec : formal_claim_badsec ↔ paper_claim_badsec := by
+  unfold formal_claim_badsec paper_claim_badsec
+  constructor
+  · intro h p _ q L
+    rw [badSecrets_set_eq, Set.ncard_coe_finset]
+    exact h p q L
+  · intro h p _ q L
+    have := h p q L
+    rw [badSecrets_set_eq, Set.ncard_coe_finset] at this
+    exact this
+
+theorem card_BadSecrets_le_locked : paper_claim_badsec :=
+  (intended_correspondence_badsec).mp @EllipticCurve_y2_x3_x2_12.A2Follow.GGM.card_BadSecrets_le
+
+theorem cast_mul_pred (q : ℕ) : ((q * (q - 1) : ℕ) : ℝ) = (q : ℝ) * ((q : ℝ) - 1) := by
+  cases q with
+  | zero => simp
+  | succ k => simp
+
+/-- Repository statement of `sqrt_query_bound`. -/
+def formal_claim_sqrtq : Prop :=
+  ∀ (p q : ℕ), 0 < p → (1 : ℝ) / 2 ≤ ((q * (q - 1) : ℕ) : ℝ) / p →
+    Real.sqrt ((p : ℝ) / 2) ≤ q
+
+theorem intended_correspondence_sqrtq : formal_claim_sqrtq ↔ paper_claim_sqrtq := by
+  unfold formal_claim_sqrtq paper_claim_sqrtq
+  constructor
+  · intro h p q hp hq
+    rw [← cast_mul_pred] at hq
+    exact h p q hp hq
+  · intro h p q hp hq
+    rw [cast_mul_pred] at hq
+    exact h p q hp hq
+
+theorem sqrt_query_bound_locked : paper_claim_sqrtq :=
+  (intended_correspondence_sqrtq).mp EllipticCurve_y2_x3_x2_12.A2Follow.sqrt_query_bound
+
+/-- Repository statement of `exp_query_bound`. -/
+def formal_claim_expq : Prop :=
+  ∀ (n p q : ℕ), 0 < p → 2 ^ n ≤ p → (1 : ℝ) / 2 ≤ ((q * (q - 1) : ℕ) : ℝ) / p →
+    2 ^ (n / 2 - 1) ≤ q
+
+theorem intended_correspondence_expq : formal_claim_expq ↔ paper_claim_expq := by
+  unfold formal_claim_expq paper_claim_expq
+  constructor
+  · intro h n p q hp hpn hq
+    rw [← cast_mul_pred] at hq
+    exact h n p q hp hpn hq
+  · intro h n p q hp hpn hq
+    rw [cast_mul_pred] at hq
+    exact h n p q hp hpn hq
+
+theorem exp_query_bound_locked : paper_claim_expq :=
+  (intended_correspondence_expq).mp EllipticCurve_y2_x3_x2_12.A2Follow.exp_query_bound
+
+end Follow
+
+/-- Repository statement of `minDescHard_blindAdv`. -/
+def formal_claim_blindhard : Prop :=
+  ∀ F : GenFamily, SuperPoly F → MinDescHard (blindAdv F) ∧ OneWay (blindAdv F)
+
+theorem intended_correspondence_blindhard : formal_claim_blindhard ↔ paper_claim_blindhard := by
+  unfold formal_claim_blindhard paper_claim_blindhard
+  constructor
+  · intro h G inst P hP hS
+    let F : GenFamily := { G := G, grp := inst, P := P, finOrd := hP }
+    obtain ⟨h1, h2⟩ := h F hS
+    refine ⟨fun B hB => ?_, fun A hA => ?_⟩
+    · have e : Paper.descG G P B = descSucc F B :=
+        funext fun n => (congrFun (descSucc_eq_ncard' (F := F) B) n).symm
+      rw [e]
+      exact (negl_iff _).2 (h1 B hB)
+    · have e : Paper.invG G P A = invSucc F A :=
+        funext fun n => (congrFun (invSucc_eq_ncard' (F := F) A) n).symm
+      rw [e]
+      exact (negl_iff _).2 (h2 A hA)
+  · intro h F hF
+    obtain ⟨h1, h2⟩ := h F.G F.P F.finOrd hF
+    refine ⟨fun B hB => ?_, fun A hA => ?_⟩
+    · have e : Paper.descG F.G F.P B = descSucc F B :=
+        funext fun n => (congrFun (descSucc_eq_ncard' (F := F) B) n).symm
+      have := h1 B hB
+      rw [e] at this
+      exact (negl_iff _).1 this
+    · have e : Paper.invG F.G F.P A = invSucc F A :=
+        funext fun n => (congrFun (invSucc_eq_ncard' (F := F) A) n).symm
+      have := h2 A hA
+      rw [e] at this
+      exact (negl_iff _).1 this
+
+theorem minDescHard_blindAdv_locked : paper_claim_blindhard :=
+  (intended_correspondence_blindhard).mp @EllipticCurve_y2_x3_x2_12.LiuPass.minDescHard_blindAdv
+
+/-- Repository statement of `superPoly_cyclicFamily`. -/
+def formal_claim_cyclic : Prop :=
+  SuperPoly cyclicFamily
+
+theorem intended_correspondence_cyclic : formal_claim_cyclic ↔ paper_claim_cyclic := by
+  unfold formal_claim_cyclic paper_claim_cyclic
+  constructor
+  · intro h c
+    obtain ⟨N, hN⟩ := h c
+    exact ⟨N, fun n hn => by
+      have := hN n hn
+      rwa [cyclicFamily_ord, ← ZMod.addOrderOf_one ((n + 1) ^ n)] at this⟩
+  · intro h c
+    obtain ⟨N, hN⟩ := h c
+    exact ⟨N, fun n hn => by
+      have := hN n hn
+      rwa [cyclicFamily_ord, ← ZMod.addOrderOf_one ((n + 1) ^ n)]⟩
+
+theorem superPoly_cyclicFamily_locked : paper_claim_cyclic :=
+  (intended_correspondence_cyclic).mp EllipticCurve_y2_x3_x2_12.LiuPass.superPoly_cyclicFamily
 
 end
 

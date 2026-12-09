@@ -1,0 +1,2 @@
+def blindAdv (F : GenFamily) : AdvClass F where
+  mem A := ∃ g : ℕ → ℕ, ∀ n Q, A n Q = g n

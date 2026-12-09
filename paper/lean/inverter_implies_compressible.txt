@@ -1,0 +1,3 @@
+theorem inverter_implies_compressible {n m : ℕ} (G : Bits n → Bits m) (f : Bits m → Bits n)
+    (Good : Finset (Bits m)) (h_inv : ∀ y ∈ Good, G (f y) = y) :
+    Good ⊆ KtCompressible ⟨G⟩

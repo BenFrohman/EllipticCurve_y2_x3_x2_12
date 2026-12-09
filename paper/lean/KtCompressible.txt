@@ -1,0 +1,2 @@
+def KtCompressible {m s : ℕ} (M : KtWitness m s) : Finset (Bits m) :=
+  Finset.univ.image M.decomp

@@ -1,0 +1,2 @@
+theorem sqrt_query_bound (p q : ℕ) (hp : 0 < p)
+    (h : (1 : ℝ) / 2 ≤ ((q * (q - 1) : ℕ) : ℝ) / p) : Real.sqrt ((p : ℝ) / 2) ≤ q

@@ -1,0 +1,6 @@
+def PolyTimeComp : Prop :=
+  ∀ {α β γ : Type} (ea : FinEncoding α) (eb : FinEncoding β) (ec : FinEncoding γ)
+    (f : α → β) (g : β → γ),
+    Nonempty (TM2ComputableInPolyTime ea eb f) →
+    Nonempty (TM2ComputableInPolyTime eb ec g) →
+    Nonempty (TM2ComputableInPolyTime ea ec (g ∘ f))

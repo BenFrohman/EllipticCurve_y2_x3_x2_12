@@ -1,0 +1,2 @@
+structure KtWitness (m s : ℕ) where
+  decomp : Bits s → Bits m

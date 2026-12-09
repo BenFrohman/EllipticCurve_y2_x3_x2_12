@@ -1,0 +1,2 @@
+def SuperPoly (F : GenFamily) : Prop :=
+  ∀ c : ℕ, ∃ N : ℕ, ∀ n ≥ N, ((n : ℚ) + 1) ^ c ≤ (F.ord n : ℚ)

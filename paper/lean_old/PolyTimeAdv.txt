@@ -1,0 +1,4 @@
+def PolyTimeAdv (I : ℕ → CurveInstance) (A : Adv (curveFamily I)) : Prop :=
+  ∃ f : List Bool → List Bool,
+    Nonempty (TM2ComputableInPolyTime finEncodingListBool finEncodingListBool f) ∧
+    ∀ n Q, A n Q = decodeNat (f (advInput I n Q))

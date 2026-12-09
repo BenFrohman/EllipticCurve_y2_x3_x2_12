@@ -1,0 +1,2 @@
+theorem A2_for_negligible_inv_ord (I : ℕ → CurveInstance) (h : A2_for I) :
+    Negligible (fun n => 1 / ((curveFamily I).ord n : ℚ))

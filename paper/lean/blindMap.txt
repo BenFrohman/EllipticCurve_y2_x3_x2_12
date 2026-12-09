@@ -1,0 +1,4 @@
+def blindMap {N : ℕ} (P : G) (y : AddSubgroup.zmultiples P) (r : ZMod N) :
+    AddSubgroup.zmultiples P :=
+  ⟨(y : G) + r.val • P,
+    AddSubgroup.add_mem _ y.2 (AddSubgroup.nsmul_mem _ (AddSubgroup.mem_zmultiples P) _)⟩

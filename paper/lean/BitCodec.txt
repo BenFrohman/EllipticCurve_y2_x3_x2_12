@@ -1,0 +1,6 @@
+structure BitCodec (n : ℕ) where
+  encode : Bits n → List Bool
+  decode : List Bool → Option (Bits n)
+  encode_length : ∀ x : Bits n, (encode x).length = n
+  decode_encode : ∀ x : Bits n, decode (encode x) = some x
+  encode_injective : Function.Injective encode

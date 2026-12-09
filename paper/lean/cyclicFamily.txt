@@ -1,0 +1,7 @@
+def cyclicFamily : GenFamily where
+  G n := ZMod ((n + 1) ^ n)
+  grp _ := inferInstance
+  P _ := 1
+  finOrd n := by
+    haveI : NeZero ((n + 1) ^ n) := ⟨pow_ne_zero _ (Nat.succ_ne_zero n)⟩
+    exact isOfFinAddOrder_of_finite _

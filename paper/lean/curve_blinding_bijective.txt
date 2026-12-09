@@ -1,0 +1,2 @@
+theorem curve_blinding_bijective (I : CurveInstance) (y : AddSubgroup.zmultiples I.P) :
+    Function.Bijective (blindMap (N := addOrderOf I.P) I.P y)

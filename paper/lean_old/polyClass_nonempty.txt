@@ -1,0 +1,1 @@
+theorem polyClass_nonempty (I : ℕ → CurveInstance) : ∃ B, (polyClass I).mem B

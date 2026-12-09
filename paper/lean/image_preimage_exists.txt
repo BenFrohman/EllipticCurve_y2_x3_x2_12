@@ -1,0 +1,2 @@
+theorem image_preimage_exists {n m : ℕ} (G : Bits n → Bits m) (x : Bits n) :
+    ∃ w : Bits n, G w = G x

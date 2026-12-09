@@ -1,0 +1,2 @@
+theorem exp_query_bound (n p q : ℕ) (hp : 0 < p) (hpn : 2 ^ n ≤ p)
+    (h : (1 : ℝ) / 2 ≤ ((q * (q - 1) : ℕ) : ℝ) / p) : 2 ^ (n / 2 - 1) ≤ q

@@ -1,0 +1,1 @@
+def A2_faithful : Prop := ∃ I : ℕ → CurveInstance, Samplable I ∧ A2_for I

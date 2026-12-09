@@ -1,0 +1,1 @@
+theorem E_Δ_ne_zero (p : ℕ) [Fact p.Prime] (hgood : ¬ p ∣ 30) : (E (ZMod p)).Δ ≠ 0

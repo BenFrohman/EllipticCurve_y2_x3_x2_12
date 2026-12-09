@@ -1,0 +1,7 @@
+theorem poly_comp_eval_bound (tm : FinTM2) (P_F P_G : Polynomial ℕ)
+    (n t_F m t_copy t_G : ℕ)
+    (htF : t_F ≤ P_F.eval n)
+    (hm : m ≤ n + finTM2MaxPushes tm * t_F)
+    (htCopy : t_copy ≤ 2 * m + 2)
+    (htG : t_G ≤ P_G.eval m) :
+    t_F + t_copy + t_G ≤ (composedTimePoly tm P_F P_G).eval n

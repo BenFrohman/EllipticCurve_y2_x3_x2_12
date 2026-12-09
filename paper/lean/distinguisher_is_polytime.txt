@@ -1,0 +1,8 @@
+theorem distinguisher_is_polytime (hcomp : PolyTimeComp) (hself : PolyTimeSelfEq)
+    (G f : List Bool → List Bool)
+    (hG : Nonempty (TM2ComputableInPolyTime LiuPass.finEncodingListBool
+      LiuPass.finEncodingListBool G))
+    (hf : Nonempty (TM2ComputableInPolyTime LiuPass.finEncodingListBool
+      LiuPass.finEncodingListBool f)) :
+    Nonempty (TM2ComputableInPolyTime LiuPass.finEncodingListBool finEncodingBoolBool
+      (fun y => decide (G (f y) = y)))

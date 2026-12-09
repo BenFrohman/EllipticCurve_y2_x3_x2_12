@@ -1,0 +1,5 @@
+theorem distinguisher_matches_bits {n m : ℕ} (Cₙ : BitCodec n) (Cₘ : BitCodec m)
+    {G_tm f_tm : List Bool → List Bool} {G_bits : Bits n → Bits m} {f_bits : Bits m → Bits n}
+    (hG : ImplementsOnBits Cₙ Cₘ G_tm G_bits) (hf : ImplementsOnBits Cₘ Cₙ f_tm f_bits)
+    (y : Bits m) :
+    decide (G_tm (f_tm (Cₘ.encode y)) = Cₘ.encode y) = true ↔ G_bits (f_bits y) = y

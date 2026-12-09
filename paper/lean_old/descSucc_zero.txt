@@ -1,0 +1,2 @@
+theorem descSucc_zero (F : GenFamily) (n : ℕ) :
+    descSucc F (fun _ _ => 0) n = 1 / (F.ord n : ℚ)

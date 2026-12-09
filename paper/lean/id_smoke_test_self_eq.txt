@@ -1,0 +1,3 @@
+theorem id_smoke_test_self_eq :
+    Nonempty (TM2ComputableInPolyTime LiuPass.finEncodingListBool finEncodingBoolBool
+      (fun w : List Bool => decide (id w = w)))

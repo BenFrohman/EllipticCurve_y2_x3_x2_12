@@ -1,0 +1,20 @@
+theorem full_prg_distinguisher_reduction (hcomp : PolyTimeComp) (hself : PolyTimeSelfEq)
+    {n m : ℕ} (Cₙ : BitCodec n) (Cₘ : BitCodec m)
+    {G_tm f_tm : List Bool → List Bool} {G_bits : Bits n → Bits m} {f_bits : Bits m → Bits n}
+    (hGi : ImplementsOnBits Cₙ Cₘ G_tm G_bits) (hfi : ImplementsOnBits Cₘ Cₙ f_tm f_bits)
+    (hG_poly : Nonempty (TM2ComputableInPolyTime LiuPass.finEncodingListBool
+      LiuPass.finEncodingListBool G_tm))
+    (hf_poly : Nonempty (TM2ComputableInPolyTime LiuPass.finEncodingListBool
+      LiuPass.finEncodingListBool f_tm))
+    (ε : ℚ)
+    (h_img_succ : ε ≤
+      ((Finset.univ.filter (fun x : Bits n => G_bits (f_bits (G_bits x)) = G_bits x)).card : ℚ) /
+        (2 ^ n : ℚ)) :
+    ∃ D : List Bool → Bool,
+      Nonempty (TM2ComputableInPolyTime LiuPass.finEncodingListBool finEncodingBoolBool D) ∧
+      (∀ y : Bits m, D (Cₘ.encode y) = true ↔ G_bits (f_bits y) = y) ∧
+      ε - (2 ^ n : ℚ) / (2 ^ m : ℚ) ≤
+        (((Finset.univ.filter (fun x : Bits n => G_bits (f_bits (G_bits x)) = G_bits x)).card : ℚ) /
+          (2 ^ n : ℚ)) -
+        (((Finset.univ.filter (fun y : Bits m => G_bits (f_bits y) = y)).card : ℚ) /
+          (2 ^ m : ℚ))

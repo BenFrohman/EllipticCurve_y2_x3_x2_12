@@ -1,0 +1,1 @@
+lemma GenFamily.ord_pos (n : ℕ) : 0 < F.ord n

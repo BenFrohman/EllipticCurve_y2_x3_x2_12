@@ -1,0 +1,3 @@
+theorem zeroTM_run (l : List Bool) :
+    (flip bind zeroTM.step)^[l.length + 1] (some (initList zeroTM l)) =
+      some (haltList zeroTM [])

@@ -1,0 +1,1 @@
+lemma CurveInstance.finOrd (I : CurveInstance) : IsOfFinAddOrder I.P

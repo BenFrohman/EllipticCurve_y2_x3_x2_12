@@ -1,0 +1,1 @@
+def GenFamily.gen (n k : ℕ) : F.G n := k • F.P n

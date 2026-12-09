@@ -1,0 +1,2 @@
+theorem card_KtCompressible_le {m s : ℕ} (M : KtWitness m s) :
+    (KtCompressible M).card ≤ 2 ^ s

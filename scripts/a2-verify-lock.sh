@@ -57,7 +57,7 @@ for e in lock["entries"]:
     if re.search(r"\bIff\.rfl\b|^\s*rfl\s*$|by\s+rfl\b|by\s+exact\s+rfl\b|\bIff\.of_eq\b|⟨id, id⟩|Iff\.intro id id", body, re.M):
         die("rfl-correspondence-" + i)
     if "constructor" not in body: die("correspondence-not-two-directional-" + i)
-    if not re.search(r"\(intended_correspondence_%s\)\.mp\s+%s\.LiuPass\.%s\b" % (i, NS, re.escape(n)), tl):
+    if not re.search(r"\(intended_correspondence_%s\)\.mp\s+@?%s(?![\w.'])" % (i, re.escape(e["leanTheorem"])), tl):
         die("public-theorem-not-via-mp-" + i)
     if re.search(r"formal_claim", pc): die("alias-paper-claim-mentions-formal-" + i)
     if re.search(r"\bpaper_claim_%s\b" % i, fc): die("formal-claim-mentions-paper-claim-" + i)
@@ -78,7 +78,8 @@ for e in lock["entries"]:
 # completeness: every theorem the paper states with \lean{...} in a theorem/corollary environment has an entry
 listed = re.findall(r"\\begin\{(?:theorem|corollary)\}\[\\lean\{([^}]*)\}\]", tex)
 if not listed: die("paper-theorem-list-not-found")
-srcs = "\n".join(open(f, encoding="utf-8").read() for f in glob.glob(NS + "/LiuPass/*.lean"))
+lean_files = sorted(glob.glob(NS + "/**/*.lean", recursive=True)) + [NS + ".lean"]
+srcs = "\n".join(open(f, encoding="utf-8").read() for f in lean_files)
 thms = set(re.findall(r"^theorem (\S+)", srcs, re.M))
 claimed = [x for x in listed if x in thms]
 if len(claimed) != len(listed): die("paper-lists-theorem-missing-from-repo: " + ", ".join(sorted(set(listed) - set(claimed))))
@@ -89,7 +90,7 @@ extra = sorted(locked - set(claimed))
 if extra: die("lock-entry-not-stated-in-paper: " + ", ".join(extra))
 # (A2) itself is an open hypothesis: no theorem anywhere may conclude `A2_faithful` or `A2_for I` for a family
 allsrc = ""
-for f in glob.glob(NS + "/**/*.lean", recursive=True) + [NS + ".lean"]:
+for f in lean_files:
     allsrc += open(f, encoding="utf-8").read() + "\n"
 if re.search(r"^\s*(theorem|lemma|example)\b[^\n]*:\s*A2_faithful\s*:=", allsrc, re.M) or \
    re.search(r"^\s*(theorem|lemma)\s+\S+\s*:\s*A2_faithful\s*(:=|where|$)", allsrc, re.M):
@@ -102,10 +103,35 @@ print("static checks: PASS (%d entries; %d theorems stated in the paper, all loc
 print("approval status: " + lock["approval"]["status"])
 PY
 
-stage "scan: sorry / admit / native_decide / axiom / unsafe / opaque / implemented_by"
-if grep -nE '\bsorry\b|\badmit\b|native_decide|^\s*(private |protected )?axiom\b|\bunsafe\b|\bopaque\b|implemented_by' \
-     EllipticCurve_y2_x3_x2_12/A2Semantics.lean EllipticCurve_y2_x3_x2_12/A2TruthGateAudit.lean \
-     EllipticCurve_y2_x3_x2_12/LiuPass/*.lean; then reject forbidden-token; fi
+stage "scan: sorry / admit / native_decide / axiom / unsafe / opaque / implemented_by (every tracked .lean file, no exemptions)"
+python3 - <<'PY' || reject forbidden-token
+import re, subprocess, sys
+def strip(s):
+    out = []; i = 0; d = 0
+    while i < len(s):
+        if s.startswith('/-', i): d += 1; i += 2; continue
+        if d and s.startswith('-/', i): d -= 1; i += 2; continue
+        if d: out.append('\n' if s[i] == '\n' else ' '); i += 1; continue
+        if s.startswith('--', i):
+            j = s.find('\n', i); i = len(s) if j < 0 else j; continue
+        if s[i] == '"':
+            j = i + 1
+            while j < len(s) and s[j] != '"': j += 2 if s[j] == '\\' else 1
+            out.append('""'); i = j + 1; continue
+        out.append(s[i]); i += 1
+    return ''.join(out)
+files = subprocess.check_output(['git', 'ls-files', '*.lean']).decode().split()
+if not files: print("no tracked .lean files found"); sys.exit(1)
+bad = []
+for f in files:
+    for n, l in enumerate(strip(open(f, encoding='utf-8').read()).split('\n'), 1):
+        if re.search(r'\b(sorry|admit|native_decide|unsafe|opaque|implemented_by)\b', l) or \
+           re.match(r'\s*(@\[[^\]]*\]\s*)?(private\s+|protected\s+|noncomputable\s+)*axiom\s', l):
+            bad.append("%s:%d: %s" % (f, n, l.strip()))
+print("scanned %d tracked .lean files" % len(files))
+print("\n".join(bad))
+sys.exit(1 if bad else 0)
+PY
 echo "ok: none found"
 
 stage "lake build"
