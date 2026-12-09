@@ -12,4 +12,4 @@
   occur verbatim in the tex and that each theorem has a standard-axioms-only footprint. The kernel-certificate
   workflow runs it with the real `axioms.txt`; the Paper PDF workflow runs it with `--no-axioms`.
 * `python3 paper/extract_lean.py .` re-extracts the displays in `lean/`.
-* Paper: CC BY 4.0. Lean code: Apache-2.0. The `\paperdoi` macro is empty until Zenodo reserves a record.
+* Paper: CC BY 4.0. Lean code: Apache-2.0. The `\paperdoi` macro carries the Zenodo DOI reserved for this paper, 10.5281/zenodo.25012253 (concept DOI 10.5281/zenodo.25012252).
