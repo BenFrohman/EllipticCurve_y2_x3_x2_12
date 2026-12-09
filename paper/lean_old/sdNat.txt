@@ -1,0 +1,1 @@
+def sdNat (m : ℕ) : List Bool := (encodeNat m).flatMap (fun b => [b, b]) ++ [true, false]

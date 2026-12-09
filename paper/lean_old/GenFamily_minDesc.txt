@@ -1,0 +1,2 @@
+def GenFamily.minDesc (n : ℕ) (Q : F.G n) : ℕ :=
+  if h : ∃ k, F.gen n k = Q then Nat.find h else 0

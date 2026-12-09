@@ -1,0 +1,2 @@
+def polyClass (I : ℕ → CurveInstance) : AdvClass (curveFamily I) where
+  mem B := ∃ A, PolyTimeAdv I A ∧ (B = A ∨ B = reduce _ A)

@@ -1,0 +1,1 @@
+abbrev Bits (n : ℕ) : Type := Fin (2 ^ n)

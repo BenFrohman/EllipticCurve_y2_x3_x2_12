@@ -1,0 +1,2 @@
+theorem not_oneWay_allAdv_curve (I : ℕ → CurveInstance) :
+    ¬ OneWay (allAdv (curveFamily I))

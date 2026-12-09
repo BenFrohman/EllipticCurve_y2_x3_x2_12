@@ -1,0 +1,2 @@
+def Negligible (ε : ℕ → ℚ) : Prop :=
+  ∀ c : ℕ, ∃ N : ℕ, ∀ n ≥ N, ε n ≤ 1 / ((n : ℚ) + 1) ^ c

@@ -1,0 +1,2 @@
+lemma pointCoords_injective {F : Type*} [Field F] {W : WeierstrassCurve.Affine F} :
+    Function.Injective (pointCoords (W := W))

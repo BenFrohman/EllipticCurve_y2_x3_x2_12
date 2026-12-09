@@ -1,0 +1,2 @@
+theorem minDescHard_blindAdv (h : SuperPoly F) :
+    MinDescHard (blindAdv F) ∧ OneWay (blindAdv F)

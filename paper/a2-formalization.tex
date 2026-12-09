@@ -2,6 +2,7 @@
 % SPDX-License-Identifier: CC-BY-4.0
 % Copyright (c) 2026 Benjamin Stanley Frohman. Paper: CC BY 4.0. Lean code: Apache-2.0.
 % (AI assistance: Grok AI assisted with drafting and review; it is not a co-author.)
+% Revision 2: written against main at b470c23 (merge of PR #3). The DOI below is a placeholder macro.
 \documentclass[11pt]{article}
 \usepackage{frohman-paper}
 \usepackage{fancyvrb}
@@ -13,16 +14,16 @@
 \fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[L]{\thepage}\fancyfoot[R]{\footnotesize\copyright\ 2026 B.\,S.~Frohman $\cdot$ Paper CC~BY~4.0 $\cdot$ Code Apache-2.0}}
 
 % ---- Front matter: author + ORCID + affiliation; no email ----
-\renewcommand{\shorttitle}{Formalizing (A2) for discrete logarithm on $E/\mathbb{F}_p$}
-\renewcommand{\papersubtitle}{A Lean~4 formalization, an exact equivalence with one-wayness, and a faithfulness audit}
+\renewcommand{\shorttitle}{Conditional Lean 4 framework toward (A2) $\Rightarrow\mathrm{P}\neq\mathrm{NP}$}
+\renewcommand{\papersubtitle}{(A2) is an open hypothesis. Neither (A2) nor the implication (A2)~$\Rightarrow\mathrm{P}\neq\mathrm{NP}$ is proved here.}
 \renewcommand{\paperdate}{9 December 2026}
-% DOI placeholder: to be filled in when Zenodo reserves the record.
+% DOI placeholder: leave empty until Zenodo reserves the record; then \renewcommand{\paperdoi}{10.5281/zenodo.NNNNNNN}.
 \renewcommand{\paperdoi}{}
 \fancyhead[L]{\footnotesize\scshape B.\,S.~Frohman}
 \renewcommand{\frohmantitle}[1]{%
   \thispagestyle{plain}%
   \begin{center}
-  {\small\scshape\color{blue!50!black} Formalization --- the assumption (A2) is \emph{not} proved; this is not a proof of $\mathrm{P}\neq\mathrm{NP}$\par}\vspace{10pt}
+  {\small\scshape\color{blue!50!black} Conditional framework --- (A2) is \emph{not} proved; this is not a proof of $\mathrm{P}\neq\mathrm{NP}$\par}\vspace{10pt}
   {\LARGE\bfseries #1\par}\vspace{6pt}
   \ifx\papersubtitle\empty\else{\large\itshape\papersubtitle\par}\vspace{6pt}\fi
   \vspace{6pt}{\large\scshape Benjamin Stanley Frohman\par}\vspace{2pt}
@@ -57,20 +58,21 @@
 \endgroup
 
 \begin{document}
-\hypersetup{pdftitle={Formalizing the Discrete-Logarithm Hardness Assumption (A2) on y^2=x^3+x^2-12 over F_p in Lean 4: Equivalence with One-Wayness and a Faithfulness Audit},pdfauthor={Benjamin Stanley Frohman}}
-\frohmantitle{A Lean 4 Formalization of the Discrete-Logarithm Assumption (A2) on $y^2=x^3+x^2-12$ over $\mathbb{F}_p$}
+\hypersetup{pdftitle={A Conditional Lean 4 Framework Toward A2 implies P != NP: Faithful Formalization of an Elliptic-Curve Discrete-Log Hypothesis, Barrier Isolation, and Verified Sanity Checks},pdfauthor={Benjamin Stanley Frohman}}
+\frohmantitle{A Conditional Lean 4 Framework Toward (A2)\,$\Rightarrow\mathrm{P}\neq\mathrm{NP}$: Faithful Formalization of an Elliptic-Curve Discrete-Logarithm Hypothesis, Barrier Isolation, and Verified Sanity Checks}
 
 \begin{scopebox}
-\textbf{Scope and honest framing.} This note describes a \emph{formalization}. It states the hardness assumption (A2) for the discrete-logarithm problem on the elliptic curve $\EC\colon y^2=x^3+x^2-12$ over $\mathbb{F}_p$, against adversaries that are polynomial-time Turing machines in Mathlib's model of computation, and proves, in Lean~4 with only the three standard axioms, an \emph{exact equivalence} between (A2) and one-wayness of the map $k\mapsto kP$ against those adversaries, together with a \emph{reduction} of (A2) to one fully explicit open statement and a \emph{faithfulness audit} showing that (A2) cannot hold by a loophole.
-\textbf{(A2) is not proved here, and the formalization does not prove it.} The statement that remains is a lower bound against every polynomial-time Turing machine; it implies $\Pclass\neq\NPclass$ (Section~\ref{sec:pnp}) and is open. This note is \textbf{not} a proof of $\Pclass\neq\NPclass$ and resolves no open problem. Everything about the P-versus-NP landscape in Sections~\ref{sec:pnp}--\ref{sec:barriers} is classical, cited and \emph{not} formalized.
+\textbf{In one sentence.} We formalize in Lean~4 the discrete-logarithm hardness hypothesis (A2) on $y^2=x^3+x^2-12$ against Mathlib's polynomial-time Turing machines, prove it equivalent to one-wayness of $k\mapsto kP$ and audit it against degenerate readings, and prove, \emph{conditional on two named and unproved Turing-machine facts}, a generic reduction from fast inverters to fast distinguishers; (A2) itself and the implication (A2)~$\Rightarrow\Pclass\neq\NPclass$ are \textbf{not} proved.
+
+\textbf{Scope and honest framing.} (1)~\textbf{(A2) is an open hypothesis} ($\mathsf{A2}_{\mathrm{faithful}}$ in the Lean sources); no theorem proves it, and the repository states that no theorem may conclude it. (2)~\textbf{No theorem proves (A2)~$\Rightarrow\Pclass\neq\NPclass$.} That implication is the goal of the programme of which this note is a stage; here it appears only as an informal sketch (Section~\ref{sec:pnp}), and the Turing-machine formalization it needs is in progress, not done. This note resolves no open problem and makes no claim about the Millennium problem. (3)~The headline merged result is the \emph{conditional} reduction \lean{full_prg_distinguisher_reduction} (Section~\ref{sec:follow}); it depends on the named, \emph{unproved} propositions \lean{PolyTimeComp} and \lean{PolyTimeSelfEq}, and it is stated for an arbitrary bit-string map, not instantiated for $k\mapsto kP$ on $\EC$. (4)~The generic-group material is \emph{collision counting only}; the adaptive generic-group model and the efficiency of blinding are not formalized. No time-bounded Kolmogorov-complexity ($K^t$) statement is formalized, and ``ECDLP $\in\NPclass$'' is not a Lean theorem. All Lean-checked claims below carry their Lean name; everything else is cited or sketched and labelled as such.
 \end{scopebox}
 
 \begin{abstract}
-We give a faithful Lean~4 formalization of the discrete-logarithm hardness assumption (A2) on the elliptic curve $\EC\colon y^2=x^3+x^2-12$ over finite fields $\mathbb{F}_p$, $p\nmid 30$. An adversary is a deterministic, uniform Turing machine in Mathlib's \mlean{FinTM2} model running in polynomial time in the length of its input $1^n\,0\,\langle p_n\rangle\langle P_n\rangle\langle Q\rangle$; its success is measured by the exact rational probability, over a uniform exponent $k<\ord P_n$, of returning a preimage of $kP_n$. We prove that (A2) for a family of base points is \emph{equivalent} to one-wayness of $k\mapsto kP_n$ against polynomial-time adversaries, and that the existence of a polynomial-time samplable family satisfying (A2) is equivalent to an explicit lower bound against every polynomial-time Turing machine. We then audit the formalization: the adversary class is non-empty (a concrete constant-zero machine), the constant adversary succeeds with probability exactly $1/\ord P_n$, (A2) forces $1/\ord P_n$ to be negligible, and (A2) is false for every bounded-order family, in particular for $p=7$, $P=(2,0)$. The assumption itself remains unproved and open; it would imply $\Pclass\neq\NPclass$. All Lean results use only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, with no \texttt{sorry}.
+We give a faithful Lean~4 formalization of the discrete-logarithm hardness hypothesis (A2) on the elliptic curve $\EC\colon y^2=x^3+x^2-12$ over finite fields $\mathbb{F}_p$, $p\nmid 30$. An adversary is a deterministic, uniform Turing machine in Mathlib's \mlean{FinTM2} model running in polynomial time in the length of its input $1^n\,0\,\langle p_n\rangle\langle P_n\rangle\langle Q\rangle$; its success is the exact rational probability, over a uniform exponent $k<\ord P_n$, of returning a preimage of $kP_n$. We prove that (A2) for a family of base points is \emph{equivalent} to one-wayness of $k\mapsto kP_n$ against polynomial-time adversaries, and that the existence of a polynomial-time samplable family satisfying (A2) is equivalent to an explicit lower bound against every polynomial-time Turing machine. A faithfulness audit shows the adversary class is non-empty, the measure is a genuine probability, (A2) forces $1/\ord P_n$ to be negligible, and (A2) is false for every bounded-order family (for instance $p=7$, $P=(2,0)$). We then record the follow-up modules: counting facts for maps between bit strings; a bridge between machines and bit maps; a reduction ``fast inverter $\Rightarrow$ fast distinguisher'' that is proved \emph{conditional on} two named, unproved facts about composition of polynomial-time machines; blinding on $\langle P\rangle$; and generic-group collision counting. Related work and the barriers (relativization, natural proofs, algebrization, $\NPclass$-hardness of discrete logarithm) that any route from (A2) to $\Pclass\neq\NPclass$ must respect are stated and cited, not formalized. The hypothesis (A2) is open; no theorem here proves it, and none proves that it implies $\Pclass\neq\NPclass$. All Lean results depend only on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, with no \texttt{sorry}, as confirmed by the continuous-integration runs at the merge commit \texttt{b470c23} (Section~\ref{sec:repro}).
 \end{abstract}
 \begin{mscblock}
 \textit{2020 Mathematics Subject Classification.} 68Q17, 94A60; 11G20, 68V20.\par
-\textit{Keywords.} discrete logarithm; one-way functions; elliptic curves over finite fields; formalization; Lean~4; Mathlib; Turing machines; barriers to proving $\Pclass\neq\NPclass$.
+\textit{Keywords.} discrete logarithm; one-way functions; elliptic curves over finite fields; formalization; Lean~4; Mathlib; Turing machines; barriers to proving $\Pclass\neq\NPclass$; generic-group model; conditional reduction.
 \end{mscblock}
 
 \section{Introduction}\label{sec:intro}
@@ -85,12 +87,13 @@ The assumption belongs to a Liu--Pass-style framework~\cite{LiuPass2020} in the 
 \item A precise statement of (A2) with $\mathcal{C}$ the polynomial-time Turing machines (Section~\ref{sec:defs}).
 \item An \emph{exact equivalence}: (A2) for a family $I$ holds if and only if $k\mapsto kP_n$ is one-way against polynomial-time adversaries (Theorems~\ref{thm:iffpoly}--\ref{thm:iffcore}).
 \item A \emph{faithfulness audit}: the class is non-empty, the measure is a genuine probability, and (A2) fails for bounded families (Section~\ref{sec:audit}), so (A2) cannot be true by a degenerate choice.
+\item \emph{Follow-up modules} (Section~\ref{sec:follow}): counting facts, a machine-to-bit-map bridge, a reduction ``fast inverter $\Rightarrow$ fast distinguisher'' that is \emph{conditional} on two named unproved propositions (\lean{PolyTimeComp}, \lean{PolyTimeSelfEq}), blinding on $\langle P\rangle$, and generic-group collision counting.
 \end{enumerate}
-What it does \emph{not} provide is a proof of (A2). After the reduction, the open core is a lower bound against every polynomial-time Turing machine (Hypothesis~\ref{hyp:core}); every method tried reduces to it or collapses (Section~\ref{sec:pnp}).
+What it does \emph{not} provide is a proof of (A2), or of (A2)~$\Rightarrow\Pclass\neq\NPclass$. After the equivalence, the open core is a lower bound against every polynomial-time Turing machine (Hypothesis~\ref{hyp:core}); every method tried reduces to it or collapses (Section~\ref{sec:pnp}). The programme's intended route, from (A2) to $\Pclass\neq\NPclass$ in Mathlib's machine model, is only sketched here, and is the subject of ongoing formalization.
 
-\paragraph{Organization.} Section~\ref{sec:defs} gives the definitions, each with the Lean source copied verbatim from the repository. Section~\ref{sec:results} states the ten theorems, with the Lean names. Section~\ref{sec:audit} is the loophole audit. Section~\ref{sec:pnp} explains the relation to one-way functions and to $\Pclass\neq\NPclass$. Section~\ref{sec:barriers} recalls the known barriers. Section~\ref{sec:repro} records exactly what was run and how each number was confirmed. Everything in Sections~\ref{sec:pnp}--\ref{sec:barriers} is background, cited and not formalized.
+\paragraph{Organization.} Section~\ref{sec:defs} gives the definitions, each with the Lean source copied verbatim from the repository. Section~\ref{sec:results} states the ten core theorems, with the Lean names. Section~\ref{sec:audit} is the loophole audit. Section~\ref{sec:follow} covers the follow-up modules merged to \texttt{main}, with an explicit status table. Section~\ref{sec:pnp} explains the relation to one-way functions and to $\Pclass\neq\NPclass$, and states the programme's goal and its present status. Section~\ref{sec:barriers} gives related work and the known barriers. Section~\ref{sec:repro} records exactly what was run and how each number was confirmed. Everything in Sections~\ref{sec:pnp}--\ref{sec:barriers} is background, cited and not formalized.
 
-\paragraph{Conventions.} Lean identifiers are set in \lean{typewriter}. Identifiers from Mathlib are written the same way and marked as such in the text; all other identifiers live in the namespace \lean{EllipticCurve_y2_x3_x2_12.LiuPass} of the repository, which is omitted. Lean displays are \emph{excerpts copied mechanically} from the repository source at the pinned commit (Section~\ref{sec:repro}); a script (\file{check_paper.py}) re-extracts them and compares. For theorems the displays show the statement only (the text up to \lean{:=}); the proofs are in the repository. In the framework file the variable \lean{F : GenFamily} is a section variable, which is why it does not appear in the signatures of \lean{invSucc}, \lean{descSucc}, \lean{reduce}, \lean{OneWay} etc.\ below.
+\paragraph{Conventions.} Lean identifiers are set in \lean{typewriter}. Identifiers from Mathlib are written the same way and marked as such in the text; all other identifiers live in the namespaces \lean{EllipticCurve_y2_x3_x2_12.LiuPass} and \lean{EllipticCurve_y2_x3_x2_12.A2Follow} (the generic-group file uses the sub-namespace \lean{A2Follow.GGM}) of the repository, which are omitted. Lean displays are \emph{excerpts copied mechanically} from the repository source at the pinned commit (Section~\ref{sec:repro}); a script (\file{check_paper.py}) re-extracts them and compares. For theorems the displays show the statement only (the text up to \lean{:=}); the proofs are in the repository. In the framework file the variable \lean{F : GenFamily} is a section variable, which is why it does not appear in the signatures of \lean{invSucc}, \lean{descSucc}, \lean{reduce}, \lean{OneWay} etc.\ below.
 
 %% ------------------------------------------------------------------
 \section{Definitions}\label{sec:defs}
@@ -298,6 +301,138 @@ The adversary sees $n$, $p_n$, $P_n$ and $Q$ through the self-delimiting codes \
 \end{audit}
 
 %% ------------------------------------------------------------------
+\section{Follow-up modules on \texttt{main}}\label{sec:follow}
+This section records what the modules merged after the ten theorems of Section~\ref{sec:results} actually prove: the directory \file{A2Follow/} and the file \file{LiuPass/Assumptions.lean}. They are \emph{generic} statements about maps between bit strings, a conditional reduction, and counting facts. \textbf{None of them proves (A2), and none of them proves that (A2) implies $\Pclass\neq\NPclass$.} The table states the status of each piece; a statement that is not in the table is not claimed.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.3}\raggedright
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Piece & Status & Lean (Section) \\
+\midrule
+Counting facts for maps $\mathsf{Bits}\,n\to\mathsf{Bits}\,m$: pigeonhole, uniform-input inversion bound, counting form of ``inverter $\Rightarrow$ distinguisher'' & proved, unconditional; information-theoretic only & \lean{card_KtCompressible_le}, \lean{uniform_inversion_bound}, \lean{inverter_gives_distinguisher_advantage} (\S\ref{sec:counting}) \\
+Tape-level adequacy: a machine implements a bit map on codewords & proved & \lean{distinguisher_matches_bits} (\S\ref{sec:cond}) \\
+A polynomial-time \mlean{FinTM2} distinguisher, and the end-to-end reduction ``fast inverter $\Rightarrow$ fast distinguisher'' & proved \emph{conditional on} the named hypotheses \lean{PolyTimeComp} and \lean{PolyTimeSelfEq}, which are \textbf{not proved} & \lean{distinguisher_is_polytime}, \lean{full_prg_distinguisher_reduction} (\S\ref{sec:cond}) \\
+Composition of polynomial-time \mlean{FinTM2} machines & \textbf{not proved} (Mathlib lists it only as a wanted proof); only the arithmetic of the time bound and two smoke tests are proved & \lean{poly_comp_eval_bound}, \lean{id_smoke_test_comp}, \lean{id_smoke_test_self_eq} (\S\ref{sec:cond}) \\
+Blinding $r\mapsto y+rP$ is a bijection onto $\langle P\rangle$, also on $\EC(\mathbb{F}_p)$ & proved; efficiency of the randomized wrapper \textbf{not formalized} & \lean{curve_blinding_bijective}, \lean{curve_blinding_uniform} (\S\ref{sec:blind}) \\
+Collision counting for linear forms over $\mathbb{F}_p$, with arithmetic corollaries & proved; the adaptive generic-group model is \textbf{not formalized} & \lean{card_collisions_pair_le_one}, \lean{card_BadSecrets_le}, \lean{sqrt_query_bound}, \lean{exp_query_bound} (\S\ref{sec:ggm}) \\
+(A2) holds for the class of \emph{blind} adversaries on super-polynomial families & proved; a trivial class, not $\mathrm{polyClass}$ & \lean{minDescHard_blindAdv}, \lean{superPoly_cyclicFamily} (\S\ref{sec:blindclass}) \\
+(A2) $\Rightarrow\Pclass\neq\NPclass$; time-bounded Kolmogorov complexity ($K^t$) statements; ``$\mathrm{ECDLP}\in\NPclass$'' as a Lean theorem & \textbf{not formalized}; not claimed & --- \\
+\bottomrule
+\end{tabularx}
+\end{center}
+In the displays below, the section variables \texttt{\{F : GenFamily\}} (file \file{Assumptions.lean}), \texttt{\{p : ℕ\} [Fact p.Prime]} (generic-group file) and \texttt{\{G : Type*\} [AddCommGroup G]} (blinding file) are in scope, exactly as in the sources.
+
+\subsection{Counting facts (unconditional, information-theoretic)}\label{sec:counting}
+Write $\mathsf{Bits}\,n=\mathrm{Fin}(2^n)$.
+\leanblock{Bits}
+\leanblock{KtWitness}
+\leanblock{KtCompressible}
+\begin{remark}\label{rem:ktname}
+The identifiers contain ``\texttt{Kt}'' for historical reasons. The structure \lean{KtWitness} is an arbitrary function from seeds of $s$ bits to strings of $m$ bits; \emph{no time bound is modelled}. The theorems below are pigeonhole and counting facts about such functions and are \textbf{not} statements about time-bounded Kolmogorov complexity; no $K^t$ statement is formalized or claimed.
+\end{remark}
+\begin{theorem}[\lean{card_KtCompressible_le}]\label{thm:pigeon}
+For every $M\colon\mathsf{Bits}\,s\to\mathsf{Bits}\,m$ the image of $M$ has at most $2^s$ elements.
+\end{theorem}
+\leanblock{card_KtCompressible_le}
+\begin{theorem}[\lean{uniform_inversion_bound}]\label{thm:uniform}
+For all $G\colon\mathsf{Bits}\,n\to\mathsf{Bits}\,m$ and all $f\colon\mathsf{Bits}\,m\to\mathsf{Bits}\,n$,
+\[
+\frac{|\{y: G(f(y))=y\}|}{2^m}\;\le\;\frac{2^n}{2^m}.
+\]
+That is: against a \emph{uniform} $y$, every function (computable or not) inverts $G$ with probability at most $2^n/2^m$.
+\end{theorem}
+\leanblock{uniform_inversion_bound}
+\begin{theorem}[\lean{inverter_gives_distinguisher_advantage}]\label{thm:advantage}
+Let $G\colon\mathsf{Bits}\,n\to\mathsf{Bits}\,m$, $f\colon\mathsf{Bits}\,m\to\mathsf{Bits}\,n$, and let $D(y):=[\,G(f(y))=y\,]$. If $\varepsilon\le\Pr_x[G(f(G(x)))=G(x)]$ with $x$ uniform on $\mathsf{Bits}\,n$, then
+\[
+\varepsilon-\frac{2^n}{2^m}\;\le\;\Pr_{x}[D(G(x))]-\Pr_{y}[D(y)],
+\]
+with $y$ uniform on $\mathsf{Bits}\,m$ (the \emph{counting} form of ``inverter $\Rightarrow$ distinguisher'').
+\end{theorem}
+\leanblock{inverter_gives_distinguisher_advantage}
+The bound is informative only when $2^n/2^m$ is small compared with $\varepsilon$, i.e.\ when $G$ stretches its input. Witness existence (every $G(x)$ has a preimage) is \lean{image_preimage_exists}, and \lean{inverter_implies_compressible} says that the set of strings on which $f$ inverts $G$ lies in the image of $G$, viewed as a \lean{KtWitness}. These are information-theoretic facts, not computational hardness.
+
+\subsection{Tape-level adequacy and the conditional reduction}\label{sec:cond}
+To speak about Turing machines one needs a link between maps on $\mathsf{Bits}\,n$ and functions on bit lists. A fixed-length codec and the notion ``\emph{the machine implements the bit map on codewords}'' are
+\leanblock{BitCodec}
+\leanblock{ImplementsOnBits}
+\begin{theorem}[\lean{distinguisher_matches_bits}]\label{thm:adequacy}
+If $G_{\mathrm{tm}}$ and $f_{\mathrm{tm}}$ implement $G$ and $f$ on codewords (\lean{ImplementsOnBits}), then for every $y\in\mathsf{Bits}\,m$ the tape-level test $w\mapsto[\,G_{\mathrm{tm}}(f_{\mathrm{tm}}(w))=w\,]$ accepts the codeword of $y$ if and only if $G(f(y))=y$.
+\end{theorem}
+\leanblock{distinguisher_matches_bits}
+The two machine-level facts that the reduction needs, and which are \textbf{not proved}, are stated as ordinary propositions (never axioms, never \texttt{sorry}):
+\begin{hyp}[\lean{PolyTimeComp}]\label{hyp:comp}
+Sequential composition of polynomial-time machines: if $f\colon\alpha\to\beta$ and $g\colon\beta\to\gamma$ are computed by polynomial-time \mlean{FinTM2} machines (for the given finite encodings), so is $g\circ f$.
+\end{hyp}
+\leanblock{PolyTimeComp}
+\begin{hyp}[\lean{PolyTimeSelfEq}]\label{hyp:selfeq}
+The duplicate-and-compare gadget: if $h$ is computed by a polynomial-time machine, so is $w\mapsto[\,h(w)=w\,]$.
+\end{hyp}
+\leanblock{PolyTimeSelfEq}
+Mathlib contains no proof of composition for \mlean{TM2ComputableInPolyTime} (it only records it as a statement to be proved), and the composed machine is not constructed in the repository. The repository does prove the \emph{arithmetic} of the time bound of a composition (\lean{poly_comp_eval_bound}), a bound on stack growth (\lean{finTM2_evalsToInTime_length_le}), and two smoke tests showing that the conclusions have the right shape on real machines (\lean{id_smoke_test_comp}, \lean{id_smoke_test_self_eq}); these are not proofs of Hypotheses~\ref{hyp:comp} and~\ref{hyp:selfeq}. The repository's documentation also records a doubt about Hypothesis~\ref{hyp:selfeq}: it quantifies over all polynomial-time $h$, while only the instances actually used need hold.
+\begin{theorem}[\lean{distinguisher_is_polytime}]\label{thm:distpoly}
+Assume Hypotheses~\ref{hyp:comp} and~\ref{hyp:selfeq}. If $G,f\colon\mathrm{List}\,\mathrm{Bool}\to\mathrm{List}\,\mathrm{Bool}$ are computed by polynomial-time machines, then $y\mapsto[\,G(f(y))=y\,]$ is computed by a polynomial-time \mlean{FinTM2}.
+\end{theorem}
+\leanblock{distinguisher_is_polytime}
+\begin{theorem}[\lean{full_prg_distinguisher_reduction}]\label{thm:fullreduction}
+Assume Hypotheses~\ref{hyp:comp} and~\ref{hyp:selfeq}. Let $G\colon\mathsf{Bits}\,n\to\mathsf{Bits}\,m$ and $f\colon\mathsf{Bits}\,m\to\mathsf{Bits}\,n$ be implemented on codewords by polynomial-time machines $G_{\mathrm{tm}}$, $f_{\mathrm{tm}}$, and suppose $f$ inverts $G$ on the image of a uniform input with probability at least $\varepsilon$. Then there is a polynomial-time \mlean{FinTM2} test $D$ with
+(i) $D(\mathrm{enc}(y))=\mathsf{true}\iff G(f(y))=y$, and
+(ii) $\varepsilon-2^n/2^m\le\Pr_x[G(f(G(x)))=G(x)]-\Pr_y[G(f(y))=y]$, i.e.\ $D$ distinguishes $G(x)$ from a uniform string with advantage at least $\varepsilon-2^{n-m}$.
+\end{theorem}
+\leanblock{full_prg_distinguisher_reduction}
+\begin{remark}[What Theorem~\ref{thm:fullreduction} is, and is not]\label{rem:fullreduction}
+It is the formal ``fast inverter $\Rightarrow$ fast distinguisher'' step, for an \emph{arbitrary} map $G$ between bit strings, conditional on Hypotheses~\ref{hyp:comp} and~\ref{hyp:selfeq}. It is \textbf{not} instantiated for the point generator $k\mapsto kP$ on $\EC(\mathbb{F}_p)$: no theorem in the repository produces a bit-string map $G$ from (A2) and applies this reduction to it, and no theorem concludes that (A2) holds or fails because of it. It is also not a proof that (A2) implies $\Pclass\neq\NPclass$. The hypotheses on $G$, $f$ (polynomial-time machines implementing them on codewords) are hypotheses of the theorem, not facts about any particular $G$.
+\end{remark}
+
+\subsection{Blinding (random self-reducibility of the discrete logarithm)}\label{sec:blind}
+For $y\in\langle P\rangle$ the map $r\mapsto y+rP$ from $\mathbb{Z}/N$ ($N=\operatorname{ord}P$) to $\langle P\rangle$ is a bijection, so a uniform blinding scalar $r$ yields a uniform element of $\langle P\rangle$ whose discrete logarithm is shifted by $r$.
+\leanblock{blindMap}
+\begin{theorem}[\lean{curve_blinding_bijective}]\label{thm:blindbij}
+For every instance $I$ and every $y\in\langle I.P\rangle\le\EC(\mathbb{F}_{p})$, the blinding map $r\mapsto y+rP$ is a bijection from $\mathbb{Z}/\operatorname{ord}P$ onto $\langle P\rangle$.
+\end{theorem}
+\leanblock{curve_blinding_bijective}
+\begin{theorem}[\lean{curve_blinding_uniform}]\label{thm:blinduni}
+For every instance $I$ and all $y,z\in\langle I.P\rangle$ there is exactly one $r\in\mathbb{Z}/\operatorname{ord}P$ with $y+rP=z$.
+\end{theorem}
+\leanblock{curve_blinding_uniform}
+Both are instances of the generic statements \lean{blinding_bijective} and \lean{blinding_uniform}. \textbf{Not formalized:} that the randomized wrapper (blind with $r$, call an average-case oracle, subtract $r$) preserves polynomial running time in the Turing-machine cost model, so the worst-case-to-average-case reduction is not proved here. This is the step that would require composition of machines (Hypothesis~\ref{hyp:comp}).
+
+\subsection{Generic-group collision counting only}\label{sec:ggm}
+Shoup's generic-group lower bound~\cite{Shoup1997} rests on a counting step: distinct linear forms $as+b$ over $\mathbb{F}_p$ agree on at most one secret $s$, so a transcript of $q$ forms has few ``bad'' secrets. That counting step, and arithmetic corollaries, are formalized; the adaptive generic-group model (opaque handles, the simulation argument) is \textbf{not}.
+\begin{theorem}[\lean{card_collisions_pair_le_one}]\label{thm:collpair}
+Let $p$ be prime and $u\neq v$ in $\mathbb{F}_p\times\mathbb{F}_p$. Then $|\{s\in\mathbb{F}_p: u_1s+u_2=v_1s+v_2\}|\le1$.
+\end{theorem}
+\leanblock{card_collisions_pair_le_one}
+\leanblock{BadSecrets}
+\begin{theorem}[\lean{card_BadSecrets_le}]\label{thm:badsecrets}
+For every list $L$ of $q$ linear forms, the set of secrets on which two distinct forms of $L$ collide has at most $q(q-1)$ elements.
+\end{theorem}
+\leanblock{card_BadSecrets_le}
+\begin{theorem}[\lean{sqrt_query_bound}]\label{thm:sqrtq}
+If $0<p$ and $\tfrac12\le q(q-1)/p$ (as a real number), then $\sqrt{p/2}\le q$.
+\end{theorem}
+\leanblock{sqrt_query_bound}
+\begin{theorem}[\lean{exp_query_bound}]\label{thm:expq}
+If $0<p$, $2^n\le p$ and $\tfrac12\le q(q-1)/p$, then $2^{\lfloor n/2\rfloor-1}\le q$ (natural-number subtraction and division).
+\end{theorem}
+\leanblock{exp_query_bound}
+The corollaries are about the \emph{counting hypothesis} $\tfrac12\le q(q-1)/p$ only. They are not a theorem that every generic algorithm needs $\Omega(\sqrt p)$ group operations, and they say nothing about Turing machines that see the encodings of points.
+
+\subsection{(A2) for blind adversaries: non-vacuity in the other direction}\label{sec:blindclass}
+Besides the audit of Section~\ref{sec:audit} (which shows (A2) is not trivially true), the file \file{Assumptions.lean} shows that (A2)-style hardness is satisfiable for a trivial class. The \emph{blind} adversaries are those whose output does not depend on the input point; \lean{SuperPoly} says the base-point orders grow faster than every polynomial.
+\leanblock{blindAdv}
+\leanblock{SuperPoly}
+\begin{theorem}[\lean{minDescHard_blindAdv}]\label{thm:blind}
+If $F$ is a generation family with $\mathrm{SuperPoly}(F)$, then $\mathsf{MinDescHard}(\mathrm{blindAdv}\,F)$ and $\mathsf{OneWay}(\mathrm{blindAdv}\,F)$.
+\end{theorem}
+\leanblock{minDescHard_blindAdv}
+\begin{theorem}[\lean{superPoly_cyclicFamily}]\label{thm:cyclic}
+The family \lean{cyclicFamily}, with $G_n=\mathbb{Z}/(n+1)^n$ and $P_n=1$, satisfies $\mathrm{SuperPoly}$.
+\end{theorem}
+\leanblock{superPoly_cyclicFamily}
+Note that \lean{cyclicFamily} is a cyclic group of integers, not an elliptic-curve family, and that blind adversaries are far weaker than polynomial-time machines; Theorem~\ref{thm:blind} shows only that the hardness predicate is not unsatisfiable, and says nothing about $\mathrm{polyClass}$.
+
+%% ------------------------------------------------------------------
 \section{One-way functions and \texorpdfstring{$\Pclass$}{P} versus \texorpdfstring{$\NPclass$}{NP}}\label{sec:pnp}
 \emph{This section is background. Nothing in it is formalized in Lean, and nothing in it is a new result.}
 
@@ -305,11 +440,17 @@ The adversary sees $n$, $p_n$, $P_n$ and $Q$ through the self-delimiting codes \
 
 \paragraph{(A2) implies $\Pclass\neq\NPclass$ (informal).} Suppose $\Pclass=\NPclass$. The relation $R=\{(x,k): x\text{ encodes }(1^n,p,P,Q)\text{ and }kP=Q\text{ with }k<2^{|x|}\}$ is decidable in polynomial time by double-and-add, and every $Q=kP$ with $k<\ord_n\le\#\EC(\mathbb{F}_{p})\le p+1+2\sqrt p$ (Hasse's bound) has a witness of length $\le|x|$. If $\Pclass=\NPclass$, a witness can be found in polynomial time by the standard self-reducibility of $\NPclass$-search. Such a procedure, realized as a \mlean{FinTM2} (which, being a standard model of polynomial-time computation, is possible but is not formalized here), is an adversary with $\invS=1$ at every $n$, contradicting Theorem~\ref{thm:iffcore}'s right-hand side. Hence $\mathsf{A2}_{\mathrm{faithful}}\Rightarrow\Pclass\neq\NPclass$. This implication is the reason the open core, Hypothesis~\ref{hyp:core}, is \emph{at least as strong as} $\Pclass\neq\NPclass$ and, as for one-way functions in general, believed to be strictly stronger: no implication in the other direction is known. We do not formalize this paragraph, and nothing in the repository proves or claims it.
 
+\paragraph{The programme's goal, and what is done.} The goal of the programme of which this note is a stage is a machine-checked proof, in Mathlib's Turing-machine model, of the implication $\mathsf{A2}_{\mathrm{faithful}}\Rightarrow\Pclass\neq\NPclass$. \textbf{No such theorem is in the repository.} The paragraph above is a sketch. Making it formal requires, at least: realizing double-and-add on $\EC(\mathbb{F}_p)$ as a polynomial-time \mlean{FinTM2}; the search-to-decision self-reduction as a machine; and composition of polynomial-time machines (Hypothesis~\ref{hyp:comp}), which Mathlib does not provide and which the repository so far only assumes (Section~\ref{sec:cond}). The machine-level reduction of Theorem~\ref{thm:fullreduction} is a first, conditional step in this direction, and it concerns inverters and distinguishers, not $\NPclass$. Even a complete formal proof of the implication would be an implication: it would not establish (A2), and so would not establish $\Pclass\neq\NPclass$. A name for a theorem that claimed to do so was deliberately not used.
+
 \paragraph{Status.} It is open whether $\mathsf{A2}_{\mathrm{faithful}}$ holds. Every approach that we tried reduces to Hypothesis~\ref{hyp:core}: the bridge of Theorem~\ref{thm:iffow} only restates it; closure under reduction modulo $\ord_n$ is already absorbed; the group structure of $\EC(\mathbb{F}_p)$ gives random self-reducibility (worst case equals average case) but cannot create hardness; and small or fixed instances do the opposite, since (A2) is \emph{false} for bounded families (Theorems~\ref{thm:bounded}--\ref{thm:seven}), so any proof has to use growing primes.
 
 %% ------------------------------------------------------------------
-\section{Known barriers}\label{sec:barriers}
-\emph{This section is background, cited and not formalized.} A proof of $\mathsf{A2}_{\mathrm{faithful}}$ would, by the previous section, prove $\Pclass\neq\NPclass$, so the classical barriers to the latter apply to any proof of the former. We state them as they bear on this problem.
+\section{Related work and known barriers}\label{sec:barriers}
+\emph{This section is background, cited and not formalized.} A proof of $\mathsf{A2}_{\mathrm{faithful}}$ would, by the sketch of the previous section, prove $\Pclass\neq\NPclass$, so the classical barriers to the latter apply to any proof of the former. We state them as they bear on this problem; they are the reason the programme isolates a conditional framework rather than claiming a proof.
+
+\paragraph{Generic groups.} Shoup~\cite{Shoup1997} proves that in the generic-group model, in which an algorithm sees group elements only through random opaque encodings and queries a group-operation oracle, computing a discrete logarithm in a group of prime order $p$ needs $\Omega(\sqrt p)$ operations. The formalization here covers only the counting step behind such bounds (Section~\ref{sec:ggm}); it does not formalize the model, and the bound does not apply to Turing machines that see the encodings of points (the real elliptic-curve group is not generic: the encodings carry structure). So generic-group results do not support (A2) against Turing machines, and are listed here only as related work.
+
+\paragraph{One-way functions and Kolmogorov complexity.} Liu and Pass~\cite{LiuPass2020} show that one-way functions exist if and only if time-bounded Kolmogorov complexity is mildly hard on average. The framework of Section~\ref{sec:defs} is \emph{in the style of} that equivalence (a ``description'' is a short program or, here, an exponent $k$, and hardness is average-case), but no $K^t$ statement and no part of the Liu--Pass theorem is formalized: Mathlib has no universal machine, and the decoder here is the fixed map $k\mapsto kP_n$. The identifiers containing ``\texttt{Kt}'' are only pigeonhole counting (Remark~\ref{rem:ktname}).
 
 \paragraph{Relativization.} Baker, Gill and Solovay~\cite{BakerGillSolovay1975} construct oracles $A$ with $\Pclass^A=\NPclass^A$ and $B$ with $\Pclass^B\neq\NPclass^B$. The argument of the previous section relativizes (double-and-add and the search self-reduction go through with an oracle), so relative to an oracle $A$ with $\Pclass^A=\NPclass^A$ the oracle version of (A2) is false. Therefore a proof of (A2) must use properties of Turing machines that do not hold relative to every oracle; a diagonalization or simulation argument that treats the machines as black boxes cannot suffice.
 
@@ -327,29 +468,40 @@ The adversary sees $n$, $p_n$, $P_n$ and $Q$ through the self-delimiting codes \
 Item & Value \\
 \midrule
 Repository & \file{https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12} (private at the time of writing) \\
-Pull request, branch & PR~\#3 (state: open, draft, base \texttt{main} at \texttt{0d9560a}), branch \texttt{attempt/a2-hardness-20261209} \\
-Commit audited & \texttt{2b0fb35edd50fb99f6555377f8b3e31bd582cc47} (PR head) \\
-Final merge SHA & \textbf{PENDING} --- to be filled in after the merge to \texttt{main} \\
-Toolchain & \texttt{leanprover/lean4:v4.22.0} (Lean 4.22.0, commit \texttt{ba2cbbf0}, Lake 5.0.0) \\
+Merge & PR~\#3 (branch \texttt{attempt/a2-hardness-20261209}, head \texttt{2d421a68}) merged into \texttt{main} on 9~December 2026 as \texttt{b470c23a6915a96b3c714451dc00438150d0ac4d}; the follow-up modules of PR~\#4 are contained in it (merge \texttt{2d421a6}). Confirmed with \texttt{gh pr view} (state \texttt{MERGED}). \\
+Toolchain & \texttt{leanprover/lean4:v4.22.0} (Lean 4.22.0, Lake 5.0.0; from the CI artifact \file{environment.txt}) \\
 Mathlib & rev \texttt{79e94a093aff4a60fb1b1f92d9681e407124c2ca} (tag \texttt{v4.22.0}) \\
-Lean CI & run \texttt{48274876083} (success) \\
-Kernel certificate & runs \texttt{48274866951} (push, on the head commit) and \texttt{48274876528} (pull request; built on GitHub's merge ref \texttt{5a4a2eb} of the head into \texttt{main}), both success \\
-Lean files & \file{EllipticCurve_y2_x3_x2_12/LiuPass/{Framework,Curve,A2,ZeroMachine,A2Audit}.lean} \\
+\file{lake-manifest.json} & sha256 {\scriptsize\texttt{77749d44165d6b52e70a457e34ef7e72af99e67346b6710b8c7e3b2fc9e10846}} (from the CI artifact) \\
+Lean files & 25 \texttt{.lean} files; those cited here are in \file{LiuPass/} (\file{Framework}, \file{Curve}, \file{A2}, \file{ZeroMachine}, \file{A2Audit}, \file{Assumptions}) and \file{A2Follow/} (\file{SanityChecks}, \file{BitAdequacy}, \file{TM2Bounds}, \file{TM2Hyp}, \file{Blinding}, \file{GGMCounting}) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Push runs at \texttt{b470c23}, all with conclusion \texttt{success} (read with \texttt{gh run view}):
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{0.2\linewidth}p{0.17\linewidth}X@{}}
+\toprule
+Workflow & Run ID & Result line read from the log or artifact \\
+\midrule
+Lean CI & \texttt{48296908617} & ``audited 96 declarations, 96 results, 96 standard-only'' (step ``Standard axioms only''); source scan: 25 \texttt{.lean} files, no \texttt{sorry}, \texttt{admit}, \texttt{native\_decide} or \texttt{axiom} declaration \\
+Kernel certificate & \texttt{48296908686} & ``AUDIT PASS: 219 theorems in 21 modules depend only on propext, Classical.choice, Quot.sound (or on no axioms)''; ``RESULT: 24 of 24 modules replayed through the kernel, 0 failures''; ``RESULT: 0 hits'' in the \texttt{sorry}/\texttt{admit}/\texttt{native\_decide}/\texttt{axiom} scan \\
+truth-gate & \texttt{48296908758} & ``TRUTH GATE AUDIT PASS: 26 main theorems'' (this gate is for the repository's elliptic-curve paper) \\
+a2-truth-gate & \texttt{48296908760} & ``static checks: PASS (10 entries; 10 theorems stated in the paper, all locked; A2\_faithful unproved)''; this run checks the \emph{earlier} revision of this note, by its sha256 \\
+Paper PDF & \texttt{48296908730} & builds the repository's elliptic-curve paper, not this note \\
 \bottomrule
 \end{tabularx}
 \end{center}
 \paragraph{Confirmed counts, and how.}
 \begin{enumerate}[label=(\arabic*)]
-\item \emph{Lean CI run 48274876083:} the log of the step ``Standard axioms only'' reads ``audited 34 declarations, 34 results, 34 standard-only'' (read from the CI log with \texttt{gh run view --log}); the same run's source scan finds no \texttt{sorry}, \texttt{admit}, \texttt{native\_decide} or \texttt{axiom} declaration. The 34 are the 34 \texttt{\#print axioms} lines of \file{AxiomAudit.lean} (counted from the source); they cover the whole repository, of which the ten theorems of Section~\ref{sec:results} are part.
-\item \emph{Kernel-certificate runs 48274866951 and 48274876528:} both logs read ``AUDIT PASS: 72 theorems in 11 modules depend only on propext, Classical.choice, Quot.sound (or on no axioms)'' and ``RESULT: 12 of 12 modules replayed through the kernel, 0 failures'' (external kernel re-check, \texttt{leanchecker}/\texttt{lean4checker}); read from the CI logs.
-\item \emph{Local rebuild:} on the head commit, with the exact pinned Mathlib build, \texttt{lake build} completed successfully, and \texttt{lake env lean AxiomAudit.lean} printed 34 results, each depending only on \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} and none on \texttt{sorryAx}. The ten theorems of Section~\ref{sec:results} were also printed individually: all depend exactly on those three axioms. Local lines are not CI numbers: they were reproduced independently.
-\item \emph{Names:} \file{check_paper.py} checks that every identifier typeset with \texttt{\textbackslash lean} exists in the repository source, that each of the ten theorems occurs in \file{AxiomAudit.lean}, and that every Lean display in this note equals a slice of the source.
+\item The counts differ because they count different things, and each is cited only with its source. The Lean CI count (96) is the number of \texttt{\#print axioms} lines of \file{AxiomAudit.lean}. The kernel certificate runs \texttt{collectAxioms} on every theorem of every built module: ``219 theorems in 21 modules''; its artifact \file{axioms.txt} contains 216 entries (215 distinct names), \emph{each} listing only \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} or no axiom. The 24 modules replayed by the external checker include modules without theorems.
+\item \emph{Footprints of the theorems quoted in this note} are taken from \file{axioms.txt} of the kernel-certificate artifact of run \texttt{48296908686}, which contains an entry for every theorem and lemma cited here, and not from any local run or draft. Each theorem's footprint is listed in the companion locks list.
+\item \emph{Names:} \file{check_paper.py} checks that every identifier typeset with \texttt{\textbackslash lean} exists in the repository source at \texttt{b470c23}, that each theorem environment of this note is cited by name, that every Lean display equals a contiguous slice of the source (re-extracted by \file{extract_lean.py}), and that the sentences locked by the Truth Gate occur verbatim.
+\item \emph{Locks:} the Truth Gate pins a sha256 of this note and a verbatim quotation of the statement behind every theorem environment; a revision of this note needs a regenerated lock. The lock for the present revision is \textbf{pending}.
 \end{enumerate}
-The pull-request runs of the Lean CI and the kernel certificate build GitHub's merge ref of the head into \texttt{main}; the push run of the kernel certificate builds the head itself, and the local rebuild is of the head. The merge ref \texttt{5a4a2eb} and the head \texttt{2b0fb35} have identical trees (\texttt{git diff} between them is empty, because \texttt{main} at \texttt{0d9560a} is an ancestor of the head), so the three builds are of the same sources. Once the final merge SHA exists, the hash and the certificate for it supersede these.
+The final PDF distributed with the Zenodo record is to be built by the repository's CI from this source, not by hand. This source needs a Unicode engine (XeLaTeX or Tectonic) because of the Lean excerpts; the repository's \texttt{Paper PDF} workflow currently runs \texttt{pdflatex} on a different file.
 
-\paragraph{Reproducing.} With \texttt{elan} installed: \texttt{git clone} the repository at the commit above; \texttt{lake exe cache get}; \texttt{lake build}; \texttt{lake env lean AxiomAudit.lean}. The toolchain and Mathlib are pinned by \file{lean-toolchain}, \file{lakefile.toml} and \file{lake-manifest.json}.
+\paragraph{Reproducing.} With \texttt{elan} installed: \texttt{git clone} the repository at \texttt{b470c23}; \texttt{lake exe cache get}; \texttt{lake build}; \texttt{lake env lean AxiomAudit.lean}. The toolchain and Mathlib are pinned by \file{lean-toolchain}, \file{lakefile.toml} and \file{lake-manifest.json}.
 
-\paragraph{What was not verified.} The informal claims of Sections~\ref{sec:pnp}--\ref{sec:barriers} (the implication to $\Pclass\neq\NPclass$, the place of discrete logarithm in $\NPclass\cap\coNP$, the barrier statements) are classical or sketched and are \emph{not} formalized; the Mathlib model \mlean{FinTM2} is used as the definition of ``polynomial time'', and its agreement with other standard models is not formalized. Injectivity of the input codes is by inspection (Audit~\ref{aud:enc}).
+\paragraph{What was not verified.} The informal claims of Sections~\ref{sec:pnp}--\ref{sec:barriers} (the implication to $\Pclass\neq\NPclass$, the place of discrete logarithm in $\NPclass\cap\coNP$, the barrier statements, the description of Shoup's and Liu--Pass's results) are classical or sketched and are \emph{not} formalized; Hypotheses~\ref{hyp:comp} and~\ref{hyp:selfeq} are assumed, not proved, in Theorems~\ref{thm:distpoly} and~\ref{thm:fullreduction}; the efficiency of blinding and the adaptive generic-group model are not formalized; the Mathlib model \mlean{FinTM2} is used as the definition of ``polynomial time'', and its agreement with other standard models is not formalized. Injectivity of the input codes is by inspection (Audit~\ref{aud:enc}).
 
 \section*{Licence and citation}
 This paper is licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0, \url{https://creativecommons.org/licenses/by/4.0/}). The Lean 4 code in the repository is licensed under the Apache License, Version 2.0, and ships with a \file{NOTICE} file; any use, reproduction or redistribution of the code, in whole or in part, must retain that \file{NOTICE} and credit Benjamin Stanley Frohman as the author. If you use this paper or the formalization, please cite them (Zenodo DOI: \emph{placeholder, to be filled in when the record is reserved}).

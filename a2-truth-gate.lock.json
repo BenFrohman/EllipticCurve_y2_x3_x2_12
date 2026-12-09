@@ -14,11 +14,11 @@
   ],
   "paper": {
     "path": "paper/a2-formalization.tex",
-    "sha256": "ce22a91f6d722ab557110ecb61adbdfdeffb0e2458d023bc34e194094e8caa61",
-    "section": "Sections 3-4 (Equivalence and reduction; The audit theorems)"
+    "sha256": "8ce553c8dfe8735b94d451da25d1eae66b96b53b54b3a49a6e93dfe1c39fe81e",
+    "section": "Sections 3-6 (equivalence and reduction, audit theorems, follow-up modules; see each entry's @section)"
   },
   "openHypothesis": "A2_faithful is an open hypothesis: it appears only as Paper.open_hypothesis and is not proved",
-  "transcriptionRegionSha256": "8a1c50889c5add3a326f29ae1976ddd8da04c713afbfd83db46040a60b10c861",
+  "transcriptionRegionSha256": "00525277605565fb64247f28ed9be3f3c92c9a2e82739b79e7c60a36f0f93d2b",
   "entries": [
     {
       "id": "iffpoly",
@@ -172,6 +172,197 @@
       "formalClaimSha256": "6694db69943fdc6afd2c174db445910010813703e4940901bfcffe5f5aafd954",
       "correspondenceSha256": "7f0d45ea138e99db325088218cc7d10e68a7e71e63c2ce7d2444b67dc93fb103",
       "publicTheoremSha256": "4599d39b5cdb4302b4ea96ec160d0cb545ce99227a8b7b306f418234453332ba"
+    },
+    {
+      "id": "pigeon",
+      "leanTheorem": "EllipticCurve_y2_x3_x2_12.A2Follow.card_KtCompressible_le",
+      "publicTheorem": "EllipticCurve_y2_x3_x2_12.A2Semantics.card_KtCompressible_le_locked",
+      "quotes": [
+        "Write $\\mathsf{Bits}\\,n=\\mathrm{Fin}(2^n)$.",
+        "For every $M\\colon\\mathsf{Bits}\\,s\\to\\mathsf{Bits}\\,m$ the image of $M$ has at most $2^s$ elements."
+      ],
+      "paperClaimSha256": "9111ce675231979ac624e60908be4f48eac642c06a583ba3d3b40950edebc773",
+      "formalClaimSha256": "becf5f5dec215b103c024a8989932e27d3efc339e60c585e99019dd8f1dab134",
+      "correspondenceSha256": "10cc1b18be8f7ab85bd3519e98d1a65703b3dbfae27ca3703dc8444b60b8efb6",
+      "publicTheoremSha256": "37fe7405e58591154c5bf7102ce3a7a1ba2232ca09f8d90d887a10e887682af4"
+    },
+    {
+      "id": "unifbound",
+      "leanTheorem": "EllipticCurve_y2_x3_x2_12.A2Follow.uniform_inversion_bound",
+      "publicTheorem": "EllipticCurve_y2_x3_x2_12.A2Semantics.uniform_inversion_bound_locked",
+      "quotes": [
+        "Write $\\mathsf{Bits}\\,n=\\mathrm{Fin}(2^n)$.",
+        "For all $G\\colon\\mathsf{Bits}\\,n\\to\\mathsf{Bits}\\,m$ and all $f\\colon\\mathsf{Bits}\\,m\\to\\mathsf{Bits}\\,n$,",
+        "\\frac{|\\{y: G(f(y))=y\\}|}{2^m}\\;\\le\\;\\frac{2^n}{2^m}.",
+        "That is: against a \\emph{uniform} $y$, every function (computable or not) inverts $G$ with probability at most $2^n/2^m$."
+      ],
+      "paperClaimSha256": "32fc0188abd44b8b1b766e1cb2b7e562009fa14ab27b5598c744986e79b94ce1",
+      "formalClaimSha256": "f13c9e9f7f7f41266299e5d8c910d15c0d96d95d386eac299d1314934a38d7a8",
+      "correspondenceSha256": "db14108978c1e70fb47d019875c6291d546c69f24ca4a848988fe24ac658af15",
+      "publicTheoremSha256": "05a48247bbcf369d39ee3eab1b287b83932eb01d5751ecc2e2a8e80b3e4101c0"
+    },
+    {
+      "id": "advantage",
+      "leanTheorem": "EllipticCurve_y2_x3_x2_12.A2Follow.inverter_gives_distinguisher_advantage",
+      "publicTheorem": "EllipticCurve_y2_x3_x2_12.A2Semantics.inverter_gives_distinguisher_advantage_locked",
+      "quotes": [
+        "Write $\\mathsf{Bits}\\,n=\\mathrm{Fin}(2^n)$.",
+        "Let $G\\colon\\mathsf{Bits}\\,n\\to\\mathsf{Bits}\\,m$, $f\\colon\\mathsf{Bits}\\,m\\to\\mathsf{Bits}\\,n$, and let $D(y):=[\\,G(f(y))=y\\,]$. If $\\varepsilon\\le\\Pr_x[G(f(G(x)))=G(x)]$ with $x$ uniform on $\\mathsf{Bits}\\,n$, then",
+        "\\varepsilon-\\frac{2^n}{2^m}\\;\\le\\;\\Pr_{x}[D(G(x))]-\\Pr_{y}[D(y)],",
+        "with $y$ uniform on $\\mathsf{Bits}\\,m$ (the \\emph{counting} form of ``inverter $\\Rightarrow$ distinguisher'')."
+      ],
+      "paperClaimSha256": "5ff468630e663d837b95097831ec7aa3a28f73915ed88035cf0d9147a5e06e5f",
+      "formalClaimSha256": "5eafcfad2a2f6efa5d265803ee1b4cf0f84098b89c7dfd6a28af123acc6c72c9",
+      "correspondenceSha256": "95828a886d4dfe87e135538bbf92c59da2eccac81ffb1f7c3a4a5262dfbe9ba5",
+      "publicTheoremSha256": "1f6f87c13d288c01dded84ab1943e6c43ba8ac7d93b065f85826273eb075d96d"
+    },
+    {
+      "id": "adequacy",
+      "leanTheorem": "EllipticCurve_y2_x3_x2_12.A2Follow.distinguisher_matches_bits",
+      "publicTheorem": "EllipticCurve_y2_x3_x2_12.A2Semantics.distinguisher_matches_bits_locked",
+      "quotes": [
+        "Write $\\mathsf{Bits}\\,n=\\mathrm{Fin}(2^n)$.",
+        "To speak about Turing machines one needs a link between maps on $\\mathsf{Bits}\\,n$ and functions on bit lists. A fixed-length codec and the notion ``\\emph{the machine implements the bit map on codewords}'' are",
+        "If $G_{\\mathrm{tm}}$ and $f_{\\mathrm{tm}}$ implement $G$ and $f$ on codewords (\\lean{ImplementsOnBits}), then for every $y\\in\\mathsf{Bits}\\,m$ the tape-level test $w\\mapsto[\\,G_{\\mathrm{tm}}(f_{\\mathrm{tm}}(w))=w\\,]$ accepts the codeword of $y$ if and only if $G(f(y))=y$."
+      ],
+      "paperClaimSha256": "5fae70215eede12215dc57c324d0e45758d83e1fdc8f3b28626622df639d4fb5",
+      "formalClaimSha256": "30a089c5afda0283c7759e8fa50005f44078959b5e049b7865c79aa13b546ec6",
+      "correspondenceSha256": "c37d55ab2033460f7570fb632c1d57208c7e943963c69bc4aa5d5fd80a257e33",
+      "publicTheoremSha256": "4365f52d6505b8665f5b80fb299e8b6a81bad161ee7fdb420f17a8aa964ec5cb"
+    },
+    {
+      "id": "distpoly",
+      "leanTheorem": "EllipticCurve_y2_x3_x2_12.A2Follow.distinguisher_is_polytime",
+      "publicTheorem": "EllipticCurve_y2_x3_x2_12.A2Semantics.distinguisher_is_polytime_locked",
+      "quotes": [
+        "Sequential composition of polynomial-time machines: if $f\\colon\\alpha\\to\\beta$ and $g\\colon\\beta\\to\\gamma$ are computed by polynomial-time \\mlean{FinTM2} machines (for the given finite encodings), so is $g\\circ f$.",
+        "The duplicate-and-compare gadget: if $h$ is computed by a polynomial-time machine, so is $w\\mapsto[\\,h(w)=w\\,]$.",
+        "Assume Hypotheses~\\ref{hyp:comp} and~\\ref{hyp:selfeq}. If $G,f\\colon\\mathrm{List}\\,\\mathrm{Bool}\\to\\mathrm{List}\\,\\mathrm{Bool}$ are computed by polynomial-time machines, then $y\\mapsto[\\,G(f(y))=y\\,]$ is computed by a polynomial-time \\mlean{FinTM2}."
+      ],
+      "paperClaimSha256": "f228614957be0993e2c3b8f550753cf66c6d1021a513d6543b1f1eef1b42bb9f",
+      "formalClaimSha256": "6feb476d8f9a11959551300e818a5c9ecfa4533be143d0ef48b4bb8c262954b5",
+      "correspondenceSha256": "7923be4128d083f5aaf0af7526529552e3f1300bebddda08232e21713f03fe94",
+      "publicTheoremSha256": "5054538b6e77ea57381461691a88d6f6da8520dee80c345a2304fdd4b25a51a5"
+    },
+    {
+      "id": "fullred",
+      "leanTheorem": "EllipticCurve_y2_x3_x2_12.A2Follow.full_prg_distinguisher_reduction",
+      "publicTheorem": "EllipticCurve_y2_x3_x2_12.A2Semantics.full_prg_distinguisher_reduction_locked",
+      "quotes": [
+        "Write $\\mathsf{Bits}\\,n=\\mathrm{Fin}(2^n)$.",
+        "To speak about Turing machines one needs a link between maps on $\\mathsf{Bits}\\,n$ and functions on bit lists. A fixed-length codec and the notion ``\\emph{the machine implements the bit map on codewords}'' are",
+        "Sequential composition of polynomial-time machines: if $f\\colon\\alpha\\to\\beta$ and $g\\colon\\beta\\to\\gamma$ are computed by polynomial-time \\mlean{FinTM2} machines (for the given finite encodings), so is $g\\circ f$.",
+        "The duplicate-and-compare gadget: if $h$ is computed by a polynomial-time machine, so is $w\\mapsto[\\,h(w)=w\\,]$.",
+        "Assume Hypotheses~\\ref{hyp:comp} and~\\ref{hyp:selfeq}. Let $G\\colon\\mathsf{Bits}\\,n\\to\\mathsf{Bits}\\,m$ and $f\\colon\\mathsf{Bits}\\,m\\to\\mathsf{Bits}\\,n$ be implemented on codewords by polynomial-time machines $G_{\\mathrm{tm}}$, $f_{\\mathrm{tm}}$, and suppose $f$ inverts $G$ on the image of a uniform input with probability at least $\\varepsilon$. Then there is a polynomial-time \\mlean{FinTM2} test $D$ with",
+        "(i) $D(\\mathrm{enc}(y))=\\mathsf{true}\\iff G(f(y))=y$, and",
+        "(ii) $\\varepsilon-2^n/2^m\\le\\Pr_x[G(f(G(x)))=G(x)]-\\Pr_y[G(f(y))=y]$, i.e.\\ $D$ distinguishes $G(x)$ from a uniform string with advantage at least $\\varepsilon-2^{n-m}$."
+      ],
+      "paperClaimSha256": "36c63db3d531e77067a5ec38e189bbe6796358a113ea8b849a77403d68c276cc",
+      "formalClaimSha256": "dd8a187ae887ccccabcf63a796527a5d44a2cd9af784863372e8ba8c915d2c36",
+      "correspondenceSha256": "67eebb5f7c6ff4c338fdb5261d427ff062f373151808dfd6d3a7bddcace06eda",
+      "publicTheoremSha256": "029576652d7c4659f46ba268277ead6f32f46a4b1e9ef2dd184b547600ef2e0e"
+    },
+    {
+      "id": "blindbij",
+      "leanTheorem": "EllipticCurve_y2_x3_x2_12.A2Follow.curve_blinding_bijective",
+      "publicTheorem": "EllipticCurve_y2_x3_x2_12.A2Semantics.curve_blinding_bijective_locked",
+      "quotes": [
+        "For $y\\in\\langle P\\rangle$ the map $r\\mapsto y+rP$ from $\\mathbb{Z}/N$ ($N=\\operatorname{ord}P$) to $\\langle P\\rangle$ is a bijection, so a uniform blinding scalar $r$ yields a uniform element of $\\langle P\\rangle$ whose discrete logarithm is shifted by $r$.",
+        "For every instance $I$ and every $y\\in\\langle I.P\\rangle\\le\\EC(\\mathbb{F}_{p})$, the blinding map $r\\mapsto y+rP$ is a bijection from $\\mathbb{Z}/\\operatorname{ord}P$ onto $\\langle P\\rangle$."
+      ],
+      "paperClaimSha256": "f78386bd961e4722ea7cb7603ba01ead7ec80c2d31d6621dfbc4e500747c980d",
+      "formalClaimSha256": "b81e0a0d889bbfab4e25996592e9b5d8bb2087f51c441a7fa79b2b995888c70f",
+      "correspondenceSha256": "270bad443dba3a9ccd1a6e370d855b308dc661f8f6e6a2fda2186369e80a6779",
+      "publicTheoremSha256": "0fe91903e4404f1f8c4833c40f1d4fdeb2922a07abfbd4a228926ffe8d12113c"
+    },
+    {
+      "id": "blinduni",
+      "leanTheorem": "EllipticCurve_y2_x3_x2_12.A2Follow.curve_blinding_uniform",
+      "publicTheorem": "EllipticCurve_y2_x3_x2_12.A2Semantics.curve_blinding_uniform_locked",
+      "quotes": [
+        "For $y\\in\\langle P\\rangle$ the map $r\\mapsto y+rP$ from $\\mathbb{Z}/N$ ($N=\\operatorname{ord}P$) to $\\langle P\\rangle$ is a bijection, so a uniform blinding scalar $r$ yields a uniform element of $\\langle P\\rangle$ whose discrete logarithm is shifted by $r$.",
+        "For every instance $I$ and all $y,z\\in\\langle I.P\\rangle$ there is exactly one $r\\in\\mathbb{Z}/\\operatorname{ord}P$ with $y+rP=z$."
+      ],
+      "paperClaimSha256": "881a0a1ee167453b2d78bb2e0a2f817fb7d061a79bfb756f7c234cced5619c2b",
+      "formalClaimSha256": "0abe33964115b4102b58d08aa721874e5a1a66b1a0f310012b0b36b9a10d77a1",
+      "correspondenceSha256": "0f94f3670fffac3a8e8294a499e4bdb1711ed0d8e1f075f88e6a284b51ba3a7a",
+      "publicTheoremSha256": "abcc5077b51a0196795045487251c756f88e94147c11da294bcd9e72f5e2b497"
+    },
+    {
+      "id": "collpair",
+      "leanTheorem": "EllipticCurve_y2_x3_x2_12.A2Follow.GGM.card_collisions_pair_le_one",
+      "publicTheorem": "EllipticCurve_y2_x3_x2_12.A2Semantics.card_collisions_pair_le_one_locked",
+      "quotes": [
+        "Let $p$ be prime and $u\\neq v$ in $\\mathbb{F}_p\\times\\mathbb{F}_p$. Then $|\\{s\\in\\mathbb{F}_p: u_1s+u_2=v_1s+v_2\\}|\\le1$."
+      ],
+      "paperClaimSha256": "ade6894b18f6d72e814d2f27a0b449d302023f8cb56a592c14d7f4c0994cc74d",
+      "formalClaimSha256": "c5a7bc0ee40070b1aab9e1ab8283ece4e06b49cde3ce52251bec2cdb711a78fa",
+      "correspondenceSha256": "26501ce99ff2a309fcbee0e82e57ad015be4a10b9da68d3d18462fdff40c41eb",
+      "publicTheoremSha256": "1dace9e89f153b3a4b8a76fc4d538a665e149bf6fe11b569a9702cdf8d66b080"
+    },
+    {
+      "id": "badsec",
+      "leanTheorem": "EllipticCurve_y2_x3_x2_12.A2Follow.GGM.card_BadSecrets_le",
+      "publicTheorem": "EllipticCurve_y2_x3_x2_12.A2Semantics.card_BadSecrets_le_locked",
+      "quotes": [
+        "For every list $L$ of $q$ linear forms, the set of secrets on which two distinct forms of $L$ collide has at most $q(q-1)$ elements."
+      ],
+      "paperClaimSha256": "7077b3aa163f878413087c48cdf884a89c32529854cf10d6def3a6c369b27944",
+      "formalClaimSha256": "c669f71d5ac56a652a3d830fa79a30f0e16320406cc6e0befefe6e6e1883d0a0",
+      "correspondenceSha256": "5dc943f2cc0188107c06be531d8ba27dac2ca150c7d6ac4d4becaeff56427ffc",
+      "publicTheoremSha256": "4098fbc8d7d867a8b69b4f9616f2e8cdeadb860287f41ba8102a25017b7d2ef6"
+    },
+    {
+      "id": "sqrtq",
+      "leanTheorem": "EllipticCurve_y2_x3_x2_12.A2Follow.sqrt_query_bound",
+      "publicTheorem": "EllipticCurve_y2_x3_x2_12.A2Semantics.sqrt_query_bound_locked",
+      "quotes": [
+        "If $0<p$ and $\\tfrac12\\le q(q-1)/p$ (as a real number), then $\\sqrt{p/2}\\le q$."
+      ],
+      "paperClaimSha256": "a79588c7729529c35404c274bf2ada51ee9be7ed68ab3e57b0e7e66e9e66bddd",
+      "formalClaimSha256": "d2a033f341920254f272701685c0ba92dc72da0efdbcbdb0635ea446332720fe",
+      "correspondenceSha256": "a9e93e08485a4f8902fa383b50a43bcaae681f38739edefef7bb51b2784d660d",
+      "publicTheoremSha256": "cb702a4a8f9998a6c955cafd5b01b12cd779412f916b7d9ea4aea17dcdea6792"
+    },
+    {
+      "id": "expq",
+      "leanTheorem": "EllipticCurve_y2_x3_x2_12.A2Follow.exp_query_bound",
+      "publicTheorem": "EllipticCurve_y2_x3_x2_12.A2Semantics.exp_query_bound_locked",
+      "quotes": [
+        "If $0<p$, $2^n\\le p$ and $\\tfrac12\\le q(q-1)/p$, then $2^{\\lfloor n/2\\rfloor-1}\\le q$ (natural-number subtraction and division)."
+      ],
+      "paperClaimSha256": "e8bbe0557b2499dd0a46594f8750728f90438c0d90c8a4435e351346513ad245",
+      "formalClaimSha256": "10f7b24453892fa993b0ae8f9b16a459dabcc6ba83737dec37e057c66a0a0ab5",
+      "correspondenceSha256": "bc22dcec0f1cc0a47c937aae506f41f900d3a200668773bcaada6ab206197df1",
+      "publicTheoremSha256": "b5d3944b1b7d9f549fa027ef5628773ec1c07eef5213bb27bcf0ed6a84d09d71"
+    },
+    {
+      "id": "blindhard",
+      "leanTheorem": "EllipticCurve_y2_x3_x2_12.LiuPass.minDescHard_blindAdv",
+      "publicTheorem": "EllipticCurve_y2_x3_x2_12.A2Semantics.minDescHard_blindAdv_locked",
+      "quotes": [
+        "A sequence $\\varepsilon\\colon\\mathbb{N}\\to\\mathbb{Q}$ is \\emph{negligible} if for every $c\\in\\mathbb{N}$ there is $N$ with $\\varepsilon(n)\\le (n+1)^{-c}$ for all $n\\ge N$.",
+        "Here \\lean{OneWay C} says that every member of the class $C$ inverts the generator with negligible probability, and \\lean{MinDescHard C} says that every member computes the minimal description with negligible probability. The abstract bridge (no machine model yet) is",
+        "Besides the audit of Section~\\ref{sec:audit} (which shows (A2) is not trivially true), the file \\file{Assumptions.lean} shows that (A2)-style hardness is satisfiable for a trivial class. The \\emph{blind} adversaries are those whose output does not depend on the input point; \\lean{SuperPoly} says the base-point orders grow faster than every polynomial.",
+        "If $F$ is a generation family with $\\mathrm{SuperPoly}(F)$, then $\\mathsf{MinDescHard}(\\mathrm{blindAdv}\\,F)$ and $\\mathsf{OneWay}(\\mathrm{blindAdv}\\,F)$."
+      ],
+      "paperClaimSha256": "4f6c1daee76186f18fd88d858ed042ed14a58d697ed9857157453e34a442a15f",
+      "formalClaimSha256": "c848c4800f8c3aa62cbd0c9ff403d053a71877edee80bf4cb96dff9dd7fd4b63",
+      "correspondenceSha256": "29bc7a38acd14e9f4fc8bf2a729b4fab6444444080ae3af1fc178c0d1c43f4bf",
+      "publicTheoremSha256": "8ea4f9b65c41819fc8a9ca09c1906f42d2a8cf91109d50baf497d0afe2864b99"
+    },
+    {
+      "id": "cyclic",
+      "leanTheorem": "EllipticCurve_y2_x3_x2_12.LiuPass.superPoly_cyclicFamily",
+      "publicTheorem": "EllipticCurve_y2_x3_x2_12.A2Semantics.superPoly_cyclicFamily_locked",
+      "quotes": [
+        "Besides the audit of Section~\\ref{sec:audit} (which shows (A2) is not trivially true), the file \\file{Assumptions.lean} shows that (A2)-style hardness is satisfiable for a trivial class. The \\emph{blind} adversaries are those whose output does not depend on the input point; \\lean{SuperPoly} says the base-point orders grow faster than every polynomial.",
+        "The family \\lean{cyclicFamily}, with $G_n=\\mathbb{Z}/(n+1)^n$ and $P_n=1$, satisfies $\\mathrm{SuperPoly}$."
+      ],
+      "paperClaimSha256": "302ca055eb0ad874b81616a4164b23beb647cfaf5780ba5cc45bdce9288a0d4f",
+      "formalClaimSha256": "b68edecc9a488e4191d3fa11e5eddc82f8469817b5c50cda843f5b22e6aa0683",
+      "correspondenceSha256": "6ec51c51efbc05e06c09748822c8be3a594e35035b213a3321208952dd5cf38a",
+      "publicTheoremSha256": "9649bcdb2b2ea8a9695e108b7f90ffe9e162692e510a870b45ad741b74094061"
     }
   ]
 }

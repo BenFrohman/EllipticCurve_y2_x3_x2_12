@@ -1,0 +1,2 @@
+theorem addOrderOf_T₂ {F : Type*} [Field F] [DecidableEq F] (h2 : (2 : F) ≠ 0) :
+    addOrderOf (T₂ F h2) = 2

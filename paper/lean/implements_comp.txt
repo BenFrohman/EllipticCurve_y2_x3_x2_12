@@ -1,0 +1,5 @@
+lemma implements_comp {n m : ℕ} (Cₙ : BitCodec n) (Cₘ : BitCodec m)
+    {f_tm : List Bool → List Bool} {f_bits : Bits m → Bits n}
+    {G_tm : List Bool → List Bool} {G_bits : Bits n → Bits m}
+    (hf : ImplementsOnBits Cₘ Cₙ f_tm f_bits) (hG : ImplementsOnBits Cₙ Cₘ G_tm G_bits) :
+    ImplementsOnBits Cₘ Cₘ (G_tm ∘ f_tm) (G_bits ∘ f_bits)

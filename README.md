@@ -54,7 +54,7 @@ the point generator `k ↦ k • Pₙ` on `E(𝔽_{pₙ})` is one-way against th
 statement about this specific family and adversary class, not the existence of one-way functions
 in general.
 
-What is kernel-checked (ten theorems, paper `paper/a2-formalization.tex`):
+What is kernel-checked (the ten core theorems below, plus 14 more in the follow-up modules described in the next section; all 24 have their own Truth Gate lock; paper `paper/a2-formalization.tex`, built by CI as the artifact `a2-paper-pdf`):
 
 - `A2_for_iff_oneWay_poly`, `A2_for_iff_oneWay`: for each family, (A2) is exactly one-wayness
   against polynomial-time adversaries.
@@ -65,7 +65,7 @@ What is kernel-checked (ten theorems, paper `paper/a2-formalization.tex`):
   is non-empty, the success measure is a genuine probability, and (A2) is **false** for every
   family of bounded order, so it cannot hold through a loophole.
 
-The informal implication "(A2) ⇒ P ≠ NP" is only a sketch (paper, Section 5); it is **not**
+The informal implication "(A2) ⇒ P ≠ NP" is only a sketch (paper, section "One-way functions and P versus NP"); it is **not**
 formalized here. Nothing in this repository proves (A2), P ≠ NP, or the existence of one-way
 functions.
 

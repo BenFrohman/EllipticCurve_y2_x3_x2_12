@@ -1,0 +1,3 @@
+theorem finTM2_evalsToInTime_length_le (tm : FinTM2) (t : ℕ) (cfg cfg' : TM2.Cfg tm.Γ tm.Λ tm.σ)
+    (heval : EvalsToInTime tm.step cfg (some cfg') t) (k : tm.K) :
+    (cfg'.stk k).length ≤ (cfg.stk k).length + finTM2MaxPushes tm * t

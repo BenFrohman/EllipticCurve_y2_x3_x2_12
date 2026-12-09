@@ -17,7 +17,7 @@ kernel through an explicit, independently written transcription of the paper's o
 
 ## What is locked
 
-One entry per theorem the paper states with `\lean{…}` (ten): `A2_faithful_iff_core`,
+One entry per theorem the paper states with `\lean{…}` (24: the ten core theorems below and the 14 theorems of the follow-up modules and the blind class: `card_KtCompressible_le`, `uniform_inversion_bound`, `inverter_gives_distinguisher_advantage`, `distinguisher_matches_bits`, `distinguisher_is_polytime`, `full_prg_distinguisher_reduction`, `curve_blinding_bijective`, `curve_blinding_uniform`, `card_collisions_pair_le_one`, `card_BadSecrets_le`, `sqrt_query_bound`, `exp_query_bound`, `minDescHard_blindAdv`, `superPoly_cyclicFamily`; the lock lists each one's Lean name, so entries outside `LiuPass` are supported). The ten core theorems: `A2_faithful_iff_core`,
 `A2_for_iff_oneWay_poly`, `A2_for_iff_oneWay`, `oneWay_of_A2_faithful`, `zero_mem_polyClass`,
 `polyClass_nonempty`, `descSucc_zero`, `A2_for_negligible_inv_ord`, `not_A2_for_of_bounded`,
 `not_A2_for_seven`. For each entry `<id>` the file `A2Semantics.lean` contains
@@ -35,7 +35,7 @@ One entry per theorem the paper states with `\lean{…}` (ten): `A2_faithful_iff
 
 `A2_faithful` is **not** proved and is not locked. It appears only as the stated open hypothesis
 `Paper.open_hypothesis` (a `def … : Prop`). The checker rejects the lock if any theorem in the repository
-concludes `A2_faithful`. The paper's implication (A2) ⇒ P ≠ NP is a sketch (paper, Section 5) and is not
+concludes `A2_faithful`. The paper's implication (A2) ⇒ P ≠ NP is a sketch (paper, section "One-way functions and P versus NP") and is not
 formalized; nothing here proves P ≠ NP.
 
 ## What the checker enforces (`scripts/a2-verify-lock.sh`)
@@ -47,7 +47,7 @@ formalized; nothing here proves P ≠ NP.
    `(intended_correspondence_<id>).mp <repository theorem>`;
 4. every `theorem`/`corollary` environment of the paper with `\lean{…}` has exactly one entry and vice versa;
 5. no theorem concludes `A2_faithful`;
-6. no `sorry`, `admit`, `native_decide`, `axiom`, `unsafe`, `opaque`, `implemented_by`;
+6. no `sorry`, `admit`, `native_decide`, `axiom`, `unsafe`, `opaque`, `implemented_by` in any tracked `.lean` file (comments and strings ignored, no exemptions);
 7. `lake build` is clean and `A2TruthGateAudit.lean` reports only `propext`, `Classical.choice`, `Quot.sound`
    for every locked and public theorem.
 

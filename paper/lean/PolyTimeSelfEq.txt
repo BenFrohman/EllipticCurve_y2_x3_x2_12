@@ -1,0 +1,5 @@
+def PolyTimeSelfEq : Prop :=
+  ∀ h : List Bool → List Bool,
+    Nonempty (TM2ComputableInPolyTime LiuPass.finEncodingListBool LiuPass.finEncodingListBool h) →
+    Nonempty (TM2ComputableInPolyTime LiuPass.finEncodingListBool finEncodingBoolBool
+      (fun w => decide (h w = w)))

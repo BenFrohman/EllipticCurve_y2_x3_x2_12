@@ -1,0 +1,6 @@
+theorem A2_faithful_iff_core : A2_faithful ↔ ∃ I : ℕ → CurveInstance, Samplable I ∧
+    ∀ f : List Bool → List Bool,
+      Nonempty (TM2ComputableInPolyTime finEncodingListBool finEncodingListBool f) →
+      ∀ c : ℕ, ∃ N : ℕ, ∀ n ≥ N,
+        invSucc (curveFamily I) (fun m Q => decodeNat (f (advInput I m Q))) n ≤
+          1 / ((n : ℚ) + 1) ^ c

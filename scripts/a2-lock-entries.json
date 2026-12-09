@@ -101,5 +101,140 @@
    "For a family $I\\colon\\mathbb{N}\\to\\mathsf{CurveInstance}$: \\emph{every $B\\in\\mathrm{polyClass}(I)$ has negligible description success}, $\\mathsf{A2}_I:=\\mathsf{MinDescHard}(\\mathrm{polyClass}(I))$, i.e.\\ $\\forall B\\in\\mathrm{polyClass}(I)$, $\\forall c$, $\\exists N$, $\\forall n\\ge N$, $\\descS(B)(n)\\le (n+1)^{-c}$.",
    "$\\ord_n:=\\operatorname{addOrderOf}(P_n)$, $\\gen_n(k):=k\\cdot P_n$ and $\\minDesc_n(Q):=\\min\\{k\\in\\mathbb{N}:kP_n=Q\\}$ (and $0$ if there is no such $k$)."
   ]
+ },
+ {
+  "id": "pigeon",
+  "name": "card_KtCompressible_le",
+  "lean": "EllipticCurve_y2_x3_x2_12.A2Follow.card_KtCompressible_le",
+  "quotes": [
+   "Write $\\mathsf{Bits}\\,n=\\mathrm{Fin}(2^n)$.",
+   "For every $M\\colon\\mathsf{Bits}\\,s\\to\\mathsf{Bits}\\,m$ the image of $M$ has at most $2^s$ elements."
+  ]
+ },
+ {
+  "id": "unifbound",
+  "name": "uniform_inversion_bound",
+  "lean": "EllipticCurve_y2_x3_x2_12.A2Follow.uniform_inversion_bound",
+  "quotes": [
+   "Write $\\mathsf{Bits}\\,n=\\mathrm{Fin}(2^n)$.",
+   "For all $G\\colon\\mathsf{Bits}\\,n\\to\\mathsf{Bits}\\,m$ and all $f\\colon\\mathsf{Bits}\\,m\\to\\mathsf{Bits}\\,n$,",
+   "\\frac{|\\{y: G(f(y))=y\\}|}{2^m}\\;\\le\\;\\frac{2^n}{2^m}.",
+   "That is: against a \\emph{uniform} $y$, every function (computable or not) inverts $G$ with probability at most $2^n/2^m$."
+  ]
+ },
+ {
+  "id": "advantage",
+  "name": "inverter_gives_distinguisher_advantage",
+  "lean": "EllipticCurve_y2_x3_x2_12.A2Follow.inverter_gives_distinguisher_advantage",
+  "quotes": [
+   "Write $\\mathsf{Bits}\\,n=\\mathrm{Fin}(2^n)$.",
+   "Let $G\\colon\\mathsf{Bits}\\,n\\to\\mathsf{Bits}\\,m$, $f\\colon\\mathsf{Bits}\\,m\\to\\mathsf{Bits}\\,n$, and let $D(y):=[\\,G(f(y))=y\\,]$. If $\\varepsilon\\le\\Pr_x[G(f(G(x)))=G(x)]$ with $x$ uniform on $\\mathsf{Bits}\\,n$, then",
+   "\\varepsilon-\\frac{2^n}{2^m}\\;\\le\\;\\Pr_{x}[D(G(x))]-\\Pr_{y}[D(y)],",
+   "with $y$ uniform on $\\mathsf{Bits}\\,m$ (the \\emph{counting} form of ``inverter $\\Rightarrow$ distinguisher'')."
+  ]
+ },
+ {
+  "id": "adequacy",
+  "name": "distinguisher_matches_bits",
+  "lean": "EllipticCurve_y2_x3_x2_12.A2Follow.distinguisher_matches_bits",
+  "quotes": [
+   "Write $\\mathsf{Bits}\\,n=\\mathrm{Fin}(2^n)$.",
+   "To speak about Turing machines one needs a link between maps on $\\mathsf{Bits}\\,n$ and functions on bit lists. A fixed-length codec and the notion ``\\emph{the machine implements the bit map on codewords}'' are",
+   "If $G_{\\mathrm{tm}}$ and $f_{\\mathrm{tm}}$ implement $G$ and $f$ on codewords (\\lean{ImplementsOnBits}), then for every $y\\in\\mathsf{Bits}\\,m$ the tape-level test $w\\mapsto[\\,G_{\\mathrm{tm}}(f_{\\mathrm{tm}}(w))=w\\,]$ accepts the codeword of $y$ if and only if $G(f(y))=y$."
+  ]
+ },
+ {
+  "id": "distpoly",
+  "name": "distinguisher_is_polytime",
+  "lean": "EllipticCurve_y2_x3_x2_12.A2Follow.distinguisher_is_polytime",
+  "quotes": [
+   "Sequential composition of polynomial-time machines: if $f\\colon\\alpha\\to\\beta$ and $g\\colon\\beta\\to\\gamma$ are computed by polynomial-time \\mlean{FinTM2} machines (for the given finite encodings), so is $g\\circ f$.",
+   "The duplicate-and-compare gadget: if $h$ is computed by a polynomial-time machine, so is $w\\mapsto[\\,h(w)=w\\,]$.",
+   "Assume Hypotheses~\\ref{hyp:comp} and~\\ref{hyp:selfeq}. If $G,f\\colon\\mathrm{List}\\,\\mathrm{Bool}\\to\\mathrm{List}\\,\\mathrm{Bool}$ are computed by polynomial-time machines, then $y\\mapsto[\\,G(f(y))=y\\,]$ is computed by a polynomial-time \\mlean{FinTM2}."
+  ]
+ },
+ {
+  "id": "fullred",
+  "name": "full_prg_distinguisher_reduction",
+  "lean": "EllipticCurve_y2_x3_x2_12.A2Follow.full_prg_distinguisher_reduction",
+  "quotes": [
+   "Write $\\mathsf{Bits}\\,n=\\mathrm{Fin}(2^n)$.",
+   "To speak about Turing machines one needs a link between maps on $\\mathsf{Bits}\\,n$ and functions on bit lists. A fixed-length codec and the notion ``\\emph{the machine implements the bit map on codewords}'' are",
+   "Sequential composition of polynomial-time machines: if $f\\colon\\alpha\\to\\beta$ and $g\\colon\\beta\\to\\gamma$ are computed by polynomial-time \\mlean{FinTM2} machines (for the given finite encodings), so is $g\\circ f$.",
+   "The duplicate-and-compare gadget: if $h$ is computed by a polynomial-time machine, so is $w\\mapsto[\\,h(w)=w\\,]$.",
+   "Assume Hypotheses~\\ref{hyp:comp} and~\\ref{hyp:selfeq}. Let $G\\colon\\mathsf{Bits}\\,n\\to\\mathsf{Bits}\\,m$ and $f\\colon\\mathsf{Bits}\\,m\\to\\mathsf{Bits}\\,n$ be implemented on codewords by polynomial-time machines $G_{\\mathrm{tm}}$, $f_{\\mathrm{tm}}$, and suppose $f$ inverts $G$ on the image of a uniform input with probability at least $\\varepsilon$. Then there is a polynomial-time \\mlean{FinTM2} test $D$ with",
+   "(i) $D(\\mathrm{enc}(y))=\\mathsf{true}\\iff G(f(y))=y$, and",
+   "(ii) $\\varepsilon-2^n/2^m\\le\\Pr_x[G(f(G(x)))=G(x)]-\\Pr_y[G(f(y))=y]$, i.e.\\ $D$ distinguishes $G(x)$ from a uniform string with advantage at least $\\varepsilon-2^{n-m}$."
+  ]
+ },
+ {
+  "id": "blindbij",
+  "name": "curve_blinding_bijective",
+  "lean": "EllipticCurve_y2_x3_x2_12.A2Follow.curve_blinding_bijective",
+  "quotes": [
+   "For $y\\in\\langle P\\rangle$ the map $r\\mapsto y+rP$ from $\\mathbb{Z}/N$ ($N=\\operatorname{ord}P$) to $\\langle P\\rangle$ is a bijection, so a uniform blinding scalar $r$ yields a uniform element of $\\langle P\\rangle$ whose discrete logarithm is shifted by $r$.",
+   "For every instance $I$ and every $y\\in\\langle I.P\\rangle\\le\\EC(\\mathbb{F}_{p})$, the blinding map $r\\mapsto y+rP$ is a bijection from $\\mathbb{Z}/\\operatorname{ord}P$ onto $\\langle P\\rangle$."
+  ]
+ },
+ {
+  "id": "blinduni",
+  "name": "curve_blinding_uniform",
+  "lean": "EllipticCurve_y2_x3_x2_12.A2Follow.curve_blinding_uniform",
+  "quotes": [
+   "For $y\\in\\langle P\\rangle$ the map $r\\mapsto y+rP$ from $\\mathbb{Z}/N$ ($N=\\operatorname{ord}P$) to $\\langle P\\rangle$ is a bijection, so a uniform blinding scalar $r$ yields a uniform element of $\\langle P\\rangle$ whose discrete logarithm is shifted by $r$.",
+   "For every instance $I$ and all $y,z\\in\\langle I.P\\rangle$ there is exactly one $r\\in\\mathbb{Z}/\\operatorname{ord}P$ with $y+rP=z$."
+  ]
+ },
+ {
+  "id": "collpair",
+  "name": "card_collisions_pair_le_one",
+  "lean": "EllipticCurve_y2_x3_x2_12.A2Follow.GGM.card_collisions_pair_le_one",
+  "quotes": [
+   "Let $p$ be prime and $u\\neq v$ in $\\mathbb{F}_p\\times\\mathbb{F}_p$. Then $|\\{s\\in\\mathbb{F}_p: u_1s+u_2=v_1s+v_2\\}|\\le1$."
+  ]
+ },
+ {
+  "id": "badsec",
+  "name": "card_BadSecrets_le",
+  "lean": "EllipticCurve_y2_x3_x2_12.A2Follow.GGM.card_BadSecrets_le",
+  "quotes": [
+   "For every list $L$ of $q$ linear forms, the set of secrets on which two distinct forms of $L$ collide has at most $q(q-1)$ elements."
+  ]
+ },
+ {
+  "id": "sqrtq",
+  "name": "sqrt_query_bound",
+  "lean": "EllipticCurve_y2_x3_x2_12.A2Follow.sqrt_query_bound",
+  "quotes": [
+   "If $0<p$ and $\\tfrac12\\le q(q-1)/p$ (as a real number), then $\\sqrt{p/2}\\le q$."
+  ]
+ },
+ {
+  "id": "expq",
+  "name": "exp_query_bound",
+  "lean": "EllipticCurve_y2_x3_x2_12.A2Follow.exp_query_bound",
+  "quotes": [
+   "If $0<p$, $2^n\\le p$ and $\\tfrac12\\le q(q-1)/p$, then $2^{\\lfloor n/2\\rfloor-1}\\le q$ (natural-number subtraction and division)."
+  ]
+ },
+ {
+  "id": "blindhard",
+  "name": "minDescHard_blindAdv",
+  "lean": "EllipticCurve_y2_x3_x2_12.LiuPass.minDescHard_blindAdv",
+  "quotes": [
+   "A sequence $\\varepsilon\\colon\\mathbb{N}\\to\\mathbb{Q}$ is \\emph{negligible} if for every $c\\in\\mathbb{N}$ there is $N$ with $\\varepsilon(n)\\le (n+1)^{-c}$ for all $n\\ge N$.",
+   "Here \\lean{OneWay C} says that every member of the class $C$ inverts the generator with negligible probability, and \\lean{MinDescHard C} says that every member computes the minimal description with negligible probability. The abstract bridge (no machine model yet) is",
+   "Besides the audit of Section~\\ref{sec:audit} (which shows (A2) is not trivially true), the file \\file{Assumptions.lean} shows that (A2)-style hardness is satisfiable for a trivial class. The \\emph{blind} adversaries are those whose output does not depend on the input point; \\lean{SuperPoly} says the base-point orders grow faster than every polynomial.",
+   "If $F$ is a generation family with $\\mathrm{SuperPoly}(F)$, then $\\mathsf{MinDescHard}(\\mathrm{blindAdv}\\,F)$ and $\\mathsf{OneWay}(\\mathrm{blindAdv}\\,F)$."
+  ]
+ },
+ {
+  "id": "cyclic",
+  "name": "superPoly_cyclicFamily",
+  "lean": "EllipticCurve_y2_x3_x2_12.LiuPass.superPoly_cyclicFamily",
+  "quotes": [
+   "Besides the audit of Section~\\ref{sec:audit} (which shows (A2) is not trivially true), the file \\file{Assumptions.lean} shows that (A2)-style hardness is satisfiable for a trivial class. The \\emph{blind} adversaries are those whose output does not depend on the input point; \\lean{SuperPoly} says the base-point orders grow faster than every polynomial.",
+   "The family \\lean{cyclicFamily}, with $G_n=\\mathbb{Z}/(n+1)^n$ and $P_n=1$, satisfies $\\mathrm{SuperPoly}$."
+  ]
  }
 ]

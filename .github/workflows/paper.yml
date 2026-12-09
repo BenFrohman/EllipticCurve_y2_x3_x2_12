@@ -1,5 +1,10 @@
 # Copyright (c) 2026 Benjamin Stanley Frohman. Released under Apache 2.0 license.
-# Builds the paper PDF from paper/elliptic_curve_y2_x3_x2_12.tex and uploads it with its sha256.
+# Builds two paper PDFs and uploads each with its sha256:
+#   * paper/elliptic_curve_y2_x3_x2_12.tex with pdflatex            (artifact paper-pdf);
+#   * paper/a2-formalization.tex with Tectonic (XeLaTeX engine)     (artifact a2-paper-pdf).
+# The A2 paper job fails if the tex sha256 differs from the one pinned in a2-truth-gate.lock.json, if the paper
+# and the Lean sources disagree (paper/check_paper.py), on any TeX error and on any undefined reference or
+# citation. SOURCE_DATE_EPOCH is fixed so the PDF bytes are reproducible.
 name: Paper PDF
 
 on:
@@ -35,3 +40,74 @@ jobs:
         with:
           name: paper-pdf
           path: paper-out/
+
+  a2-pdf:
+    name: A2 paper PDF (Tectonic)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # 2026-12-09T00:00:00Z. Fixed, so the PDF (creation date, ids) is byte-reproducible.
+      SOURCE_DATE_EPOCH: "1796774400"
+      TECTONIC_VERSION: "0.15.0"
+      TECTONIC_SHA256: "dfb82876f2986862996e564fa507a9e576e0c1e3bee63c2c1bd677c2543e6407"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: tex sha256 must equal the sha256 pinned in the Truth Gate lock
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, sys
+          lock = json.load(open("a2-truth-gate.lock.json", encoding="utf-8"))
+          path, want = lock["paper"]["path"], lock["paper"]["sha256"]
+          got = hashlib.sha256(open(path, "rb").read()).hexdigest()
+          print("lock:", path, want)
+          print("file:", path, got)
+          if got != want:
+              print("FAIL: tex sha256 does not match the lock")
+              sys.exit(1)
+          print("OK: tex sha256 matches the lock")
+          PY
+      - name: Paper and Lean sources agree (names, displays, lock quotes)
+        run: python3 paper/check_paper.py . --no-axioms
+      - name: Install Tectonic (pinned release, sha256-verified)
+        run: |
+          set -euo pipefail
+          curl -sSfL -o tectonic.tar.gz "https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%40${TECTONIC_VERSION}/tectonic-${TECTONIC_VERSION}-x86_64-unknown-linux-musl.tar.gz"
+          echo "${TECTONIC_SHA256}  tectonic.tar.gz" | sha256sum -c -
+          mkdir -p "$HOME/.local/bin"
+          tar -xzf tectonic.tar.gz -C "$HOME/.local/bin"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Build the PDF (Tectonic, XeLaTeX engine)
+        working-directory: paper
+        run: |
+          set -euo pipefail
+          tectonic --version
+          tectonic -X compile --keep-logs a2-formalization.tex
+          if grep -E "(Reference|Citation) .* undefined|LaTeX Error|Emergency stop" a2-formalization.log; then
+            echo "FAIL: undefined reference or citation, or a TeX error"
+            exit 1
+          fi
+          echo "OK: no undefined reference or citation"
+      - name: sha256 of tex and pdf
+        run: |
+          set -euo pipefail
+          mkdir -p a2-paper-out
+          cp paper/a2-formalization.pdf paper/a2-formalization.tex a2-paper-out/
+          (cd a2-paper-out && sha256sum a2-formalization.tex a2-formalization.pdf | tee SHA256SUMS)
+          python3 - <<'PY'
+          import hashlib, json, sys
+          lock = json.load(open("a2-truth-gate.lock.json", encoding="utf-8"))
+          got = hashlib.sha256(open("a2-paper-out/a2-formalization.tex", "rb").read()).hexdigest()
+          if got != lock["paper"]["sha256"]:
+              print("FAIL: tex in the artifact does not match the lock")
+              sys.exit(1)
+          print("OK: tex in the artifact matches the lock sha256", got)
+          PY
+          echo "SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH}" > a2-paper-out/BUILD.txt
+          echo "tectonic ${TECTONIC_VERSION} (sha256 ${TECTONIC_SHA256})" >> a2-paper-out/BUILD.txt
+          echo "commit $(git rev-parse HEAD)" >> a2-paper-out/BUILD.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: a2-paper-pdf
+          path: a2-paper-out/

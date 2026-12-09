@@ -1,0 +1,1 @@
+theorem A2_for_iff_oneWay (I : ℕ → CurveInstance) : A2_for I ↔ OneWay (polyClass I)

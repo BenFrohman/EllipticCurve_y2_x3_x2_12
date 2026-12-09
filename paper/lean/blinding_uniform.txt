@@ -1,0 +1,3 @@
+theorem blinding_uniform {N : ℕ} [NeZero N] (P : G) (hN : addOrderOf P = N)
+    (y z : AddSubgroup.zmultiples P) :
+    ∃! r : ZMod N, blindMap P y r = z

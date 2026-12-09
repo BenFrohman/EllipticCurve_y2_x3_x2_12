@@ -1,0 +1,3 @@
+def ImplementsOnBits {n m : ℕ} (Cₙ : BitCodec n) (Cₘ : BitCodec m)
+    (g_tm : List Bool → List Bool) (g_bits : Bits n → Bits m) : Prop :=
+  ∀ x : Bits n, g_tm (Cₙ.encode x) = Cₘ.encode (g_bits x)

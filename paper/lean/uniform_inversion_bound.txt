@@ -1,0 +1,3 @@
+theorem uniform_inversion_bound {n m : ℕ} (G : Bits n → Bits m) (f : Bits m → Bits n) :
+    ((Finset.univ.filter (fun y => G (f y) = y)).card : ℚ) / (2 ^ m : ℚ) ≤
+      (2 ^ n : ℚ) / (2 ^ m : ℚ)

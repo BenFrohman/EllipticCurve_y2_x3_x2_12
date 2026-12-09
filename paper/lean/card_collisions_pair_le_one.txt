@@ -1,0 +1,2 @@
+theorem card_collisions_pair_le_one (u v : ZMod p × ZMod p) (h : u ≠ v) :
+    (Finset.univ.filter (fun s : ZMod p => u.1 * s + u.2 = v.1 * s + v.2)).card ≤ 1

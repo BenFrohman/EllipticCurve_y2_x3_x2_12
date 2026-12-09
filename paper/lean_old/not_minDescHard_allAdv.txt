@@ -1,0 +1,1 @@
+theorem not_minDescHard_allAdv : ¬ MinDescHard (allAdv F)

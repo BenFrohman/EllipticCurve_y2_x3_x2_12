@@ -1,0 +1,2 @@
+theorem blinding_bijective {N : ℕ} [NeZero N] (P : G) (hN : addOrderOf P = N)
+    (y : AddSubgroup.zmultiples P) : Function.Bijective (blindMap (N := N) P y)

@@ -1,0 +1,4 @@
+def encPoint {p : ℕ} [Fact p.Prime] (Q : (E (ZMod p)).toAffine.Point) : List Bool :=
+  match pointCoords Q with
+  | none => [false]
+  | some (x, y) => true :: (sdNat x.val ++ sdNat y.val)

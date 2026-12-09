@@ -1,0 +1,363 @@
+% Author: Benjamin Stanley Frohman
+% SPDX-License-Identifier: CC-BY-4.0
+% Copyright (c) 2026 Benjamin Stanley Frohman. Paper: CC BY 4.0. Lean code: Apache-2.0.
+% (AI assistance: Grok AI assisted with drafting and review; it is not a co-author.)
+\documentclass[11pt]{article}
+\usepackage{frohman-paper}
+\usepackage{fancyvrb}
+\usepackage{etoolbox}
+
+% ---- Licence footer: the paper is CC BY 4.0; the Lean code is Apache-2.0 ----
+\fancyfoot[C]{}\fancyfoot[L]{\thepage}
+\fancyfoot[R]{\footnotesize\copyright\ 2026 B.\,S.~Frohman $\cdot$ Paper CC~BY~4.0 $\cdot$ Code Apache-2.0}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[L]{\thepage}\fancyfoot[R]{\footnotesize\copyright\ 2026 B.\,S.~Frohman $\cdot$ Paper CC~BY~4.0 $\cdot$ Code Apache-2.0}}
+
+% ---- Front matter: author + ORCID + affiliation; no email ----
+\renewcommand{\shorttitle}{Formalizing (A2) for discrete logarithm on $E/\mathbb{F}_p$}
+\renewcommand{\papersubtitle}{A Lean~4 formalization, an exact equivalence with one-wayness, and a faithfulness audit}
+\renewcommand{\paperdate}{9 December 2026}
+% DOI placeholder: to be filled in when Zenodo reserves the record.
+\renewcommand{\paperdoi}{}
+\fancyhead[L]{\footnotesize\scshape B.\,S.~Frohman}
+\renewcommand{\frohmantitle}[1]{%
+  \thispagestyle{plain}%
+  \begin{center}
+  {\small\scshape\color{blue!50!black} Formalization --- the assumption (A2) is \emph{not} proved; this is not a proof of $\mathrm{P}\neq\mathrm{NP}$\par}\vspace{10pt}
+  {\LARGE\bfseries #1\par}\vspace{6pt}
+  \ifx\papersubtitle\empty\else{\large\itshape\papersubtitle\par}\vspace{6pt}\fi
+  \vspace{6pt}{\large\scshape Benjamin Stanley Frohman\par}\vspace{2pt}
+  {\small ORCID \href{https://orcid.org/0009-0006-7068-3718}{0009-0006-7068-3718}\quad$\cdot$\quad Independent Researcher, Texas, United States\par}\vspace{2pt}
+  {\small\paperdate\par}\vspace{2pt}
+  \ifdefempty{\paperdoi}%
+    {\small Zenodo DOI: \emph{[placeholder --- to be filled in when Zenodo reserves the record]}\par}%
+    {\small DOI \doi{\paperdoi}\par}
+  \end{center}\vspace{4pt}}
+
+% ---- notation ----
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\EC}{E}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\gen}{\operatorname{gen}}
+\newcommand{\minDesc}{\operatorname{minDesc}}
+\newcommand{\invS}{\operatorname{invSucc}}
+\newcommand{\descS}{\operatorname{descSucc}}
+\newcommand{\red}{\operatorname{reduce}}
+\newcommand{\Pclass}{\mathrm{P}}
+\newcommand{\NPclass}{\mathrm{NP}}
+\newcommand{\coNP}{\mathrm{coNP}}
+\newcommand{\Neg}{\operatorname{Negl}}
+\newcommand{\mlean}[1]{\lean{#1}}% a Mathlib (not repository) identifier
+\newcommand{\leanblock}[1]{\par\vspace{-3pt}\VerbatimInput[fontsize=\footnotesize,frame=leftline,framesep=5pt,xleftmargin=4pt,formatcom=\color{black!85},codes={\catcode`\∤=\active}]{lean/#1.txt}\vspace{-4pt}}
+\newtheorem{audit}[theorem]{Audit item}
+% glyph fallback inside verbatim Lean displays: U+2224 is missing in DejaVu Sans Mono
+\newfontfamily\fallbackfont{DejaVu Sans}
+\begingroup\catcode`\∤=\active
+\gdef∤{{\fallbackfont\char"2224}}
+\endgroup
+
+\begin{document}
+\hypersetup{pdftitle={Formalizing the Discrete-Logarithm Hardness Assumption (A2) on y^2=x^3+x^2-12 over F_p in Lean 4: Equivalence with One-Wayness and a Faithfulness Audit},pdfauthor={Benjamin Stanley Frohman}}
+\frohmantitle{A Lean 4 Formalization of the Discrete-Logarithm Assumption (A2) on $y^2=x^3+x^2-12$ over $\mathbb{F}_p$}
+
+\begin{scopebox}
+\textbf{Scope and honest framing.} This note describes a \emph{formalization}. It states the hardness assumption (A2) for the discrete-logarithm problem on the elliptic curve $\EC\colon y^2=x^3+x^2-12$ over $\mathbb{F}_p$, against adversaries that are polynomial-time Turing machines in Mathlib's model of computation, and proves, in Lean~4 with only the three standard axioms, an \emph{exact equivalence} between (A2) and one-wayness of the map $k\mapsto kP$ against those adversaries, together with a \emph{reduction} of (A2) to one fully explicit open statement and a \emph{faithfulness audit} showing that (A2) cannot hold by a loophole.
+\textbf{(A2) is not proved here, and the formalization does not prove it.} The statement that remains is a lower bound against every polynomial-time Turing machine; it implies $\Pclass\neq\NPclass$ (Section~\ref{sec:pnp}) and is open. This note is \textbf{not} a proof of $\Pclass\neq\NPclass$ and resolves no open problem. Everything about the P-versus-NP landscape in Sections~\ref{sec:pnp}--\ref{sec:barriers} is classical, cited and \emph{not} formalized.
+\end{scopebox}
+
+\begin{abstract}
+We give a faithful Lean~4 formalization of the discrete-logarithm hardness assumption (A2) on the elliptic curve $\EC\colon y^2=x^3+x^2-12$ over finite fields $\mathbb{F}_p$, $p\nmid 30$. An adversary is a deterministic, uniform Turing machine in Mathlib's \mlean{FinTM2} model running in polynomial time in the length of its input $1^n\,0\,\langle p_n\rangle\langle P_n\rangle\langle Q\rangle$; its success is measured by the exact rational probability, over a uniform exponent $k<\ord P_n$, of returning a preimage of $kP_n$. We prove that (A2) for a family of base points is \emph{equivalent} to one-wayness of $k\mapsto kP_n$ against polynomial-time adversaries, and that the existence of a polynomial-time samplable family satisfying (A2) is equivalent to an explicit lower bound against every polynomial-time Turing machine. We then audit the formalization: the adversary class is non-empty (a concrete constant-zero machine), the constant adversary succeeds with probability exactly $1/\ord P_n$, (A2) forces $1/\ord P_n$ to be negligible, and (A2) is false for every bounded-order family, in particular for $p=7$, $P=(2,0)$. The assumption itself remains unproved and open; it would imply $\Pclass\neq\NPclass$. All Lean results use only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, with no \texttt{sorry}.
+\end{abstract}
+\begin{mscblock}
+\textit{2020 Mathematics Subject Classification.} 68Q17, 94A60; 11G20, 68V20.\par
+\textit{Keywords.} discrete logarithm; one-way functions; elliptic curves over finite fields; formalization; Lean~4; Mathlib; Turing machines; barriers to proving $\Pclass\neq\NPclass$.
+\end{mscblock}
+
+\section{Introduction}\label{sec:intro}
+Hardness assumptions in cryptography are rarely written down in a form a proof assistant can check. They quantify over ``all efficient adversaries'', and the meaning of ``efficient'' is exactly what is usually left informal. In this note we fix one such assumption, (A2), for the discrete-logarithm problem on the fixed elliptic curve
+\[
+\EC\colon\quad y^2=x^3+x^2-12,\qquad \Delta(\EC)=-61440=-2^{12}\cdot3\cdot5,
+\]
+which has good reduction at every prime $p\nmid 30$, and give it a precise meaning over Mathlib's polynomial-time Turing machines~\cite{Mathlib2020,deMouraUllrich2021}.
+
+The assumption belongs to a Liu--Pass-style framework~\cite{LiuPass2020} in the same repository. In that framework one asks that every adversary $B$ in an efficiency class $\mathcal{C}$ has negligible \emph{description success}, i.e.\ negligible probability of outputting the minimal exponent $k$ with $kP_n=Q$; class $\mathcal{C}$ is assumed closed under reducing outputs modulo $\ord P_n$ (the assumption (A1)). The framework is \emph{not} the Liu--Pass theorem: Mathlib has no universal machine, and the ``description'' here is relative to the fixed decoder $k\mapsto kP_n$, not to a universal machine. What the formalization does provide is the following, all kernel-checked.
+\begin{enumerate}[label=(\roman*)]
+\item A precise statement of (A2) with $\mathcal{C}$ the polynomial-time Turing machines (Section~\ref{sec:defs}).
+\item An \emph{exact equivalence}: (A2) for a family $I$ holds if and only if $k\mapsto kP_n$ is one-way against polynomial-time adversaries (Theorems~\ref{thm:iffpoly}--\ref{thm:iffcore}).
+\item A \emph{faithfulness audit}: the class is non-empty, the measure is a genuine probability, and (A2) fails for bounded families (Section~\ref{sec:audit}), so (A2) cannot be true by a degenerate choice.
+\end{enumerate}
+What it does \emph{not} provide is a proof of (A2). After the reduction, the open core is a lower bound against every polynomial-time Turing machine (Hypothesis~\ref{hyp:core}); every method tried reduces to it or collapses (Section~\ref{sec:pnp}).
+
+\paragraph{Organization.} Section~\ref{sec:defs} gives the definitions, each with the Lean source copied verbatim from the repository. Section~\ref{sec:results} states the ten theorems, with the Lean names. Section~\ref{sec:audit} is the loophole audit. Section~\ref{sec:pnp} explains the relation to one-way functions and to $\Pclass\neq\NPclass$. Section~\ref{sec:barriers} recalls the known barriers. Section~\ref{sec:repro} records exactly what was run and how each number was confirmed. Everything in Sections~\ref{sec:pnp}--\ref{sec:barriers} is background, cited and not formalized.
+
+\paragraph{Conventions.} Lean identifiers are set in \lean{typewriter}. Identifiers from Mathlib are written the same way and marked as such in the text; all other identifiers live in the namespace \lean{EllipticCurve_y2_x3_x2_12.LiuPass} of the repository, which is omitted. Lean displays are \emph{excerpts copied mechanically} from the repository source at the pinned commit (Section~\ref{sec:repro}); a script (\file{check_paper.py}) re-extracts them and compares. For theorems the displays show the statement only (the text up to \lean{:=}); the proofs are in the repository. In the framework file the variable \lean{F : GenFamily} is a section variable, which is why it does not appear in the signatures of \lean{invSucc}, \lean{descSucc}, \lean{reduce}, \lean{OneWay} etc.\ below.
+
+%% ------------------------------------------------------------------
+\section{Definitions}\label{sec:defs}
+
+\subsection{The curve and the point generator}
+Let $\EC$ denote the Weierstrass curve with $[a_1,a_2,a_3,a_4,a_6]=[0,1,0,0,-12]$ over a commutative ring $R$.
+\leanblock{E}
+For a prime $p\nmid 30$ the reduction $\EC(\mathbb{F}_p)$ is an elliptic curve (the kernel-checked lemma \lean{E_Δ_ne_zero} shows $\Delta(\EC)\neq0$ in $\mathbb{F}_p$), and its group of points is finite.  An \emph{instance} is a good prime together with a base point:
+\leanblock{CurveInstance}
+For $I\colon\mathbb{N}\to\mathsf{CurveInstance}$ write $I_n=(p_n,P_n)$ for the instance at security parameter $n$. The base point has finite order because $\EC(\mathbb{F}_p)$ is finite (\lean{CurveInstance.finOrd}):
+\leanblock{CurveInstance_finOrd}
+The abstract layer is a \emph{generation family}: for every $n$, an additive group $G_n$ and a point $P_n$ of finite order.
+\leanblock{GenFamily}
+\begin{definition}[order, generator, minimal description]\label{def:ord}
+$\ord_n:=\operatorname{addOrderOf}(P_n)$, $\gen_n(k):=k\cdot P_n$ and $\minDesc_n(Q):=\min\{k\in\mathbb{N}:kP_n=Q\}$ (and $0$ if there is no such $k$).
+\end{definition}
+\leanblock{GenFamily_ord}
+\leanblock{GenFamily_gen}
+\leanblock{GenFamily_minDesc}
+\begin{remark}[$\ord\ge1$, no division by zero]\label{rem:ordpos}
+Every $\ord_n$ is a positive natural number: this is the kernel-checked lemma \lean{GenFamily.ord_pos}, a direct consequence of the field \lean{finOrd}. Hence every quotient by $\ord_n$ below is a quotient by a positive integer.
+\end{remark}
+\leanblock{GenFamily_ord_pos}
+The curve family attached to $I$ takes $G_n=\EC(\mathbb{F}_{p_n})$ and $P_n=I_n.P$:
+\leanblock{curveFamily}
+
+\subsection{Adversaries, success probabilities, negligibility}
+An (unrestricted) adversary is a family of maps $A_n\colon G_n\to\mathbb{N}$.
+\leanblock{Adv}
+Success is an \emph{exact rational}, not a limit and not a real number: the fraction of exponents $k<\ord_n$ on which the adversary succeeds.
+\begin{definition}[inversion and description success]\label{def:succ}
+\begin{gather*}
+\invS(A)(n)=\frac{\bigl|\{k<\ord_n:\ A_n(kP_n)\cdot P_n=kP_n\}\bigr|}{\ord_n},\\[2pt]
+\descS(B)(n)=\frac{\bigl|\{k<\ord_n:\ B_n(kP_n)=\minDesc_n(kP_n)\}\bigr|}{\ord_n}.
+\end{gather*}
+\end{definition}
+\leanblock{invSucc}
+\leanblock{descSucc}
+Output reduction modulo the order, and the abstract adversary classes, are
+\leanblock{reduce}
+\leanblock{AdvClass}
+\begin{definition}[negligible]\label{def:negl}
+A sequence $\varepsilon\colon\mathbb{N}\to\mathbb{Q}$ is \emph{negligible} if for every $c\in\mathbb{N}$ there is $N$ with $\varepsilon(n)\le (n+1)^{-c}$ for all $n\ge N$.
+\end{definition}
+\leanblock{Negligible}
+\leanblock{OneWay}
+\leanblock{MinDescHard}
+Here \lean{OneWay C} says that every member of the class $C$ inverts the generator with negligible probability, and \lean{MinDescHard C} says that every member computes the minimal description with negligible probability. The abstract bridge (no machine model yet) is
+\leanblock{liuPass_style_equivalence}
+with proof ingredients \lean{invSucc_eq_descSucc_reduce} ($\invS(A)=\descS(\red A)$), \lean{descSucc_le_invSucc} ($\descS(B)\le\invS(B)$) and \lean{minDesc_gen} ($\minDesc_n(kP_n)=k$ for $k<\ord_n$):
+\leanblock{invSucc_eq_descSucc_reduce}
+\leanblock{descSucc_le_invSucc}
+\leanblock{minDesc_gen}
+
+\subsection{Polynomial-time adversaries over Mathlib's Turing machines}
+\emph{Machine model.} We use Mathlib's multi-stack machines \mlean{FinTM2} and the predicate \mlean{TM2ComputableInPolyTime}: a function $f$ on encoded inputs is in this class if some \mlean{FinTM2} outputs $f(a)$ within $\operatorname{time}(|\mathrm{enc}(a)|)$ steps, for a polynomial $\operatorname{time}\in\mathbb{N}[X]$. Bit strings are encoded as themselves:
+\leanblock{finEncodingListBool}
+Natural numbers are written in a self-delimiting code (every bit doubled, then \texttt{10}), points as \texttt{0} for $\mathcal{O}$ and $\texttt{1}\langle x\rangle\langle y\rangle$ otherwise, where \mlean{encodeNat} is Mathlib's binary encoding of $\mathbb{N}$:
+\leanblock{sdNat}
+\leanblock{encPoint}
+\begin{definition}[adversary input]\label{def:advinput}
+At security parameter $n$ and challenge $Q$, the adversary receives
+$\;1^n\,0\,\langle p_n\rangle\langle P_n\rangle\langle Q\rangle$ (\lean{advInput}):
+\end{definition}
+\leanblock{advInput}
+The security parameter $n$ is written in \emph{unary}, so the input length is at least $n$: a machine that is polynomial in its input length is thereby at least allowed polynomial time in $n$.
+\begin{definition}[polynomial-time adversary]\label{def:polytime}
+$A$ is a \emph{polynomial-time adversary} for $I$, written \lean{PolyTimeAdv}$\,I\,A$, if there is a single $f\colon\mathsf{List\,Bool}\to\mathsf{List\,Bool}$ computed by one polynomial-time \mlean{FinTM2}, uniformly in $n$, such that $A_n(Q)=\mathrm{decodeNat}\bigl(f(\mathrm{advInput}\;I\;n\;Q)\bigr)$ for all $n,Q$. The output bit string is read as a natural number by Mathlib's \mlean{decodeNat}, which satisfies $\mathrm{decodeNat}(\mathrm{encodeNat}(m))=m$ (\mlean{decode_encodeNat}), so every natural number is representable.
+\end{definition}
+\leanblock{PolyTimeAdv}
+\begin{definition}[the adversary class]\label{def:polyclass}
+\lean{polyClass}$\,I$ is the least class that contains the polynomial-time adversaries and is closed under reducing outputs modulo $\ord_n$ (assumption (A1)): $B$ is a member iff $B=A$ or $B=\red A$ for some polynomial-time $A$.
+\end{definition}
+\leanblock{polyClass}
+(The remaining field, \lean{closed\_reduce}, is proved from \lean{reduce\_reduce}; see the source.) Closing under \lean{reduce} makes the class \emph{larger}, which can only make (A2) harder to prove; Theorem~\ref{thm:iffpoly} shows that the closure changes nothing: (A2) is equivalent to the statement about the polynomial-time adversaries alone.
+
+\subsection{The named hypotheses}
+Every hypothesis used in the results is a named \lean{Prop}; none is an axiom.
+\begin{hyp}[$\mathsf{A2}_I$ --- \lean{A2_for}]\label{hyp:a2for}
+For a family $I\colon\mathbb{N}\to\mathsf{CurveInstance}$: \emph{every $B\in\mathrm{polyClass}(I)$ has negligible description success}, $\mathsf{A2}_I:=\mathsf{MinDescHard}(\mathrm{polyClass}(I))$, i.e.\ $\forall B\in\mathrm{polyClass}(I)$, $\forall c$, $\exists N$, $\forall n\ge N$, $\descS(B)(n)\le (n+1)^{-c}$.
+\end{hyp}
+\leanblock{A2_for}
+\begin{hyp}[$\mathsf{Samp}_I$ --- \lean{Samplable}]\label{hyp:samp}
+The public parameters are generated by a polynomial-time Turing machine from $1^n$: there is a single $g$ computed by a polynomial-time \mlean{FinTM2} with $g(1^n)=\langle p_n\rangle\langle P_n\rangle$ for every $n$.
+\end{hyp}
+\leanblock{Samplable}
+\begin{hyp}[$\mathsf{A2}_{\mathrm{faithful}}$ --- \lean{A2_faithful}]\label{hyp:a2f}
+There is a family $I$ with $\mathsf{Samp}_I$ and $\mathsf{A2}_I$.
+\emph{This hypothesis is not proved, and it is not claimed to be true.} Whether it holds is open (Section~\ref{sec:pnp}).
+\end{hyp}
+\leanblock{A2_faithful}
+\begin{hyp}[$\mathsf{Core}$]\label{hyp:core}
+The explicit right-hand side of Theorem~\ref{thm:iffcore}: there is a polynomial-time samplable family $I$ such that every polynomial-time Turing machine $f$ inverts the generator with negligible probability, i.e.\ $\forall c\,\exists N\,\forall n\ge N$, $\invS\bigl(m,Q\mapsto\mathrm{decodeNat}(f(\mathrm{advInput}\,I\,m\,Q))\bigr)(n)\le(n+1)^{-c}$.
+\end{hyp}
+\begin{hyp}[$\mathsf{OW}_I$ --- \lean{OneWay}$\,(\mathrm{polyClass}\,I)$]\label{hyp:ow}
+Every member of $\mathrm{polyClass}(I)$ inverts $k\mapsto kP_n$ with negligible probability.
+\end{hyp}
+\begin{hyp}[$\mathsf{Bdd}(I,M)$]\label{hyp:bdd}
+For a family $I$ and $M\in\mathbb{N}$: $\ord_n\le M$ for all $n$.
+\end{hyp}
+
+%% ------------------------------------------------------------------
+\section{The results}\label{sec:results}
+All ten statements are copied from \file{LiuPass/A2.lean} and \file{LiuPass/A2Audit.lean} at the pinned commit. Each is kernel-checked using only the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, and no \texttt{sorry} (Section~\ref{sec:repro} records how this was confirmed).
+
+\subsection{Equivalence and reduction}
+\begin{theorem}[\lean{A2_for_iff_oneWay_poly}]\label{thm:iffpoly}
+For every $I$: $\mathsf{A2}_I$ if and only if every polynomial-time adversary $A$ (not closed under \lean{reduce}) has negligible inversion success $\invS(A)$.
+\end{theorem}
+\leanblock{A2_for_iff_oneWay_poly}
+\emph{Proof idea (Lean).} $\invS(A)=\descS(\red A)$ and $\descS(B)\le\invS(B)$, together with the downward closure of ``negligible''; members of $\mathrm{polyClass}(I)$ are $A$ or $\red A$ with $A$ polynomial-time.
+
+\begin{theorem}[\lean{A2_for_iff_oneWay}]\label{thm:iffow}
+For every $I$: $\mathsf{A2}_I\iff\mathsf{OW}_I$, i.e.\ (A2) is exactly one-wayness of $k\mapsto kP_n$ against the class $\mathrm{polyClass}(I)$.
+\end{theorem}
+\leanblock{A2_for_iff_oneWay}
+\emph{Proof idea.} The abstract equivalence \lean{liuPass_style_equivalence}, symmetrized.
+
+\begin{theorem}[\lean{A2_faithful_iff_core}]\label{thm:iffcore}
+$\mathsf{A2}_{\mathrm{faithful}}\iff\mathsf{Core}$: some polynomial-time samplable family satisfies (A2) if and only if some polynomial-time samplable family has the property that \emph{every} polynomial-time Turing machine inverts it with negligible probability.
+\end{theorem}
+\leanblock{A2_faithful_iff_core}
+\emph{Proof idea.} Rewrite with Theorem~\ref{thm:iffpoly}; unpack \lean{PolyTimeAdv}: an adversary is $A=(m,Q\mapsto\mathrm{decodeNat}(f(\mathrm{advInput}\,I\,m\,Q)))$ for a polynomial-time $f$.
+
+\begin{theorem}[\lean{oneWay_of_A2_faithful}]\label{thm:owfaithful}
+If $\mathsf{A2}_{\mathrm{faithful}}$, then there is a polynomial-time samplable family $I$ such that $k\mapsto kP_n$ is one-way against $\mathrm{polyClass}(I)$.
+\end{theorem}
+\leanblock{oneWay_of_A2_faithful}
+\emph{Proof idea.} Theorem~\ref{thm:iffow}. (The converse is Theorem~\ref{thm:iffcore}, in the form above.)
+
+\subsection{The audit theorems}
+\begin{theorem}[\lean{zero_mem_polyClass}]\label{thm:zeromem}
+For every $I$, the constant adversary $(n,Q)\mapsto0$ belongs to $\mathrm{polyClass}(I)$.
+\end{theorem}
+\leanblock{zero_mem_polyClass}
+\emph{Proof idea.} The machine \lean{zeroTM}, a concrete \mlean{FinTM2} with one stack of bits, pops its whole input and halts with an empty output stack, in $|\text{input}|+1$ steps (\lean{zeroComputer}). The empty output decodes to $0$ (\lean{decodeNat_nil}).
+
+\begin{corollary}[\lean{polyClass_nonempty}]\label{cor:nonempty}
+For every $I$, $\mathrm{polyClass}(I)$ is non-empty.
+\end{corollary}
+\leanblock{polyClass_nonempty}
+
+\begin{theorem}[\lean{descSucc_zero}]\label{thm:descsuccz}
+For every generation family $F$ and every $n$, the constant adversary succeeds at computing the minimal description with probability exactly $1/\ord_n$: $\descS(0)(n)=1/\ord_n$.
+\end{theorem}
+\leanblock{descSucc_zero}
+\emph{Proof idea.} $\minDesc_n(kP_n)=k$ for $k<\ord_n$ (\lean{minDesc_gen}), so the success event is $\{k=0\}$, a single element of $\{0,\dots,\ord_n-1\}$; $\ord_n\ge1$ (Remark~\ref{rem:ordpos}).
+
+\begin{theorem}[\lean{A2_for_negligible_inv_ord}]\label{thm:negl}
+If $\mathsf{A2}_I$, then $n\mapsto1/\ord_n$ is negligible.
+\end{theorem}
+\leanblock{A2_for_negligible_inv_ord}
+\emph{Proof idea.} Apply (A2) to the constant adversary (Theorem~\ref{thm:zeromem}) and use Theorem~\ref{thm:descsuccz}.
+
+\begin{theorem}[\lean{not_A2_for_of_bounded}]\label{thm:bounded}
+If $\mathsf{Bdd}(I,M)$ for some $M$, then $\neg\,\mathsf{A2}_I$: (A2) fails for every family of bounded order.
+\end{theorem}
+\leanblock{not_A2_for_of_bounded}
+\emph{Proof idea.} Take $c=1$ in Theorem~\ref{thm:negl} to get $N$; at $n=N+M+1$ one has $1/\ord_n\le1/(n+1)$, hence $\ord_n\ge n+1>M$, contradicting $\mathsf{Bdd}$.
+
+\begin{theorem}[\lean{not_A2_for_seven}]\label{thm:seven}
+For the constant family $I_n=(p,P)=(7,(2,0))$, $\neg\,\mathsf{A2}_I$.
+\end{theorem}
+\leanblock{not_A2_for_seven}
+Here the instance and the order are
+\leanblock{instanceSeven}
+\leanblock{ord_seven}
+\emph{Proof idea.} $(2,0)$ is a point of exact order $2$ on $\EC(\mathbb{F}_7)$ (\lean{addOrderOf_T₂}; indeed $2^3+2^2-12=0$); so $\ord_n=2$ for all $n$ and Theorem~\ref{thm:bounded} applies with $M=2$.
+
+%% ------------------------------------------------------------------
+\section{Faithfulness audit}\label{sec:audit}
+A formalization of a hardness assumption can be vacuous (true for a silly reason) or trivially false (so that the reduction is empty). The following table lists the loopholes we checked, what excludes each, and whether the exclusion is a Lean theorem or an argument by inspection of the definitions.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{0.2\linewidth}X p{0.27\linewidth}@{}}
+\toprule
+Loophole & Status & Witness \\
+\midrule
+Empty adversary class (then ``every $B\in\mathcal{C}$'' is vacuous) & Ruled out: the class contains a real constant-zero machine. & Thm.~\ref{thm:zeromem}, Cor.~\ref{cor:nonempty}: \lean{zero_mem_polyClass}, \lean{polyClass_nonempty} (Lean) \\
+Degenerate probability measure & Ruled out: the sample space $\{0,\dots,\ord_n-1\}$ is non-empty and the constant adversary has success exactly $1/\ord_n$. & Thm.~\ref{thm:descsuccz}: \lean{descSucc_zero}; Rem.~\ref{rem:ordpos}: \lean{GenFamily.ord_pos} (Lean) \\
+Constant or bounded generator & Ruled out: (A2) \emph{forces} $1/\ord_n$ negligible, so (A2) is false for every bounded-order family, including $p=7$, $P=(2,0)$. & Thms.~\ref{thm:negl}--\ref{thm:seven}: \lean{A2_for_negligible_inv_ord}, \lean{not_A2_for_of_bounded}, \lean{not_A2_for_seven} (Lean) \\
+Finite range of $n$ & Ruled out: ``negligible'' quantifies over every $c$ and all large $n$; no finite range of $n$ can help, as the bounded case shows. & Def.~\ref{def:negl}; Thm.~\ref{thm:bounded} (Lean) \\
+No efficiency limit at all & Without a resource bound nothing is one-way: the exact discrete-log adversary $Q\mapsto\minDesc_n(Q)$ has success $1$. Hence all hardness comes from the machine bound. & \lean{not_oneWay_allAdv_curve}, \lean{not_minDescHard_allAdv} (Lean) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{audit}[\lean{invSucc} accepts \emph{any} preimage --- no information-theoretic hardness]\label{aud:anypre}
+The inversion success \lean{invSucc} counts a run as successful when $A_n(kP_n)\cdot P_n=kP_n$, so any $k'\equiv k\pmod{\ord_n}$ is accepted. Equivalently, by $\invS(A)=\descS(\red A)$, inverting is the same task as computing the minimal description of $kP_n$ \emph{after reduction modulo $\ord_n$}. In particular, there is no information-theoretic hardness: the point $kP_n$ determines $k\bmod\ord_n$ uniquely, and an unbounded adversary outputs it with probability $1$ (the table above). All hardness in (A2) is computational, and it is carried entirely by the class $\mathrm{polyClass}(I)$. The reduction modulo $\ord_n$ (which is not known to be polynomial-time computable, since $\ord_n$ requires factoring the group order beyond Schoof's polynomial-time point counting~\cite{Schoof1985}) therefore only enlarges the class, and Theorem~\ref{thm:iffpoly} shows it does not change (A2).
+\end{audit}
+\begin{audit}[\lean{Samplable} requires a polynomial-time machine that generates $(p_n,P_n)$]\label{aud:samp}
+The assumption \lean{A2_for} makes sense for \emph{any} family $I$; the existential statement \lean{A2_faithful} additionally requires $\mathsf{Samp}_I$: a single polynomial-time \mlean{FinTM2} $g$ with $g(1^n)=\langle p_n\rangle\langle P_n\rangle$ (Hypothesis~\ref{hyp:samp}). Without it one could choose $I$ by an arbitrary (even uncomputable) rule, e.g.\ to make $(p_n,P_n)$ encode a non-uniform advice string, and the existential would be a statement about arbitrary sequences rather than about parameters an honest user could generate. Samplability also forces $|p_n|\le\mathrm{poly}(n)$, so the bit length of the input, and with it the allowed running time, is polynomial in $n$. Only the encodings $\langle p_n\rangle\langle P_n\rangle$ are required to be computable; \lean{Samplable} does not require that $P_n$ be a generator of $\EC(\mathbb{F}_{p_n})$ or that $\ord_n$ be known.
+\end{audit}
+\begin{audit}[$\ord\ge1$, no division by zero]\label{aud:ord}
+$\ord_n=\operatorname{addOrderOf}(P_n)\ge1$ because $\EC(\mathbb{F}_{p_n})$ is finite (\lean{CurveInstance.finOrd}, \lean{GenFamily.ord_pos}). Both $\invS$ and $\descS$ divide by $\ord_n$, so they are well defined for every family; and the sample space $\{0,\dots,\ord_n-1\}$ is non-empty, which is what makes Theorem~\ref{thm:descsuccz} a statement about a genuine probability.
+\end{audit}
+\begin{audit}[\lean{advInput} carries $n$ in unary]\label{aud:unary}
+The input begins with $1^n0$, so its length is at least $n+1$. Running time ``polynomial in the input length'' is therefore at least a polynomial in $n$, which is the standard convention for security parameters: the adversary is not starved of time because $n$ was encoded in binary. Combined with Audit~\ref{aud:samp}, the input length is polynomial in $n$.
+\end{audit}
+\begin{audit}[Deterministic, uniform adversaries; the PPT version is stronger]\label{aud:det}
+Adversaries here are \emph{deterministic and uniform} Turing machines, i.e.\ polynomial-time machines without advice or randomness. This is the weaker (easier to satisfy) form of hardness; the usual cryptographic assumption, hardness against probabilistic polynomial-time (or non-uniform) adversaries, is a stronger statement and implies the one formalized here. Randomness is not modeled because Mathlib has no probabilistic Turing machines. Our (A2) is also a statement about \emph{one} fixed curve family, not about the existence of one-way functions in general (Section~\ref{sec:pnp}).
+\end{audit}
+\begin{audit}[Input codes]\label{aud:enc}
+The adversary sees $n$, $p_n$, $P_n$ and $Q$ through the self-delimiting codes \lean{sdNat} and \lean{encPoint}. That these codes are injective (so that no information about $Q$ is lost) is evident from the definitions (the code of a point is recovered from its affine coordinates, and \lean{pointCoords_injective} is kernel-checked), but injectivity of \lean{sdNat} and \lean{encPoint} \emph{themselves} is \textbf{not} a theorem in the repository; this item is an argument by inspection, not a machine-checked statement.
+\end{audit}
+
+%% ------------------------------------------------------------------
+\section{One-way functions and \texorpdfstring{$\Pclass$}{P} versus \texorpdfstring{$\NPclass$}{NP}}\label{sec:pnp}
+\emph{This section is background. Nothing in it is formalized in Lean, and nothing in it is a new result.}
+
+\paragraph{What (A2) is.} By Theorem~\ref{thm:iffow}, (A2) for a family $I$ \emph{is} the statement that the function $k\mapsto kP_n$ on $\{0,\dots,\ord_n-1\}$ is one-way against polynomial-time Turing machines, in the sense that no such machine inverts it on more than a negligible fraction of inputs. This is the classical discrete-logarithm assumption, in the form suggested by Diffie and Hellman~\cite{DiffieHellman1976}, for elliptic-curve groups. Two caveats keep this precise. (a) It concerns one specific candidate function family, not the existence of one-way functions in general; ``one-way function exists'' is the \emph{existential} statement over all functions. (b) Adversaries are deterministic and uniform (Audit~\ref{aud:det}); the standard definition of a one-way function uses probabilistic polynomial-time adversaries, so (A2) is implied by, not equivalent to, the standard assumption about this function.
+
+\paragraph{(A2) implies $\Pclass\neq\NPclass$ (informal).} Suppose $\Pclass=\NPclass$. The relation $R=\{(x,k): x\text{ encodes }(1^n,p,P,Q)\text{ and }kP=Q\text{ with }k<2^{|x|}\}$ is decidable in polynomial time by double-and-add, and every $Q=kP$ with $k<\ord_n\le\#\EC(\mathbb{F}_{p})\le p+1+2\sqrt p$ (Hasse's bound) has a witness of length $\le|x|$. If $\Pclass=\NPclass$, a witness can be found in polynomial time by the standard self-reducibility of $\NPclass$-search. Such a procedure, realized as a \mlean{FinTM2} (which, being a standard model of polynomial-time computation, is possible but is not formalized here), is an adversary with $\invS=1$ at every $n$, contradicting Theorem~\ref{thm:iffcore}'s right-hand side. Hence $\mathsf{A2}_{\mathrm{faithful}}\Rightarrow\Pclass\neq\NPclass$. This implication is the reason the open core, Hypothesis~\ref{hyp:core}, is \emph{at least as strong as} $\Pclass\neq\NPclass$ and, as for one-way functions in general, believed to be strictly stronger: no implication in the other direction is known. We do not formalize this paragraph, and nothing in the repository proves or claims it.
+
+\paragraph{Status.} It is open whether $\mathsf{A2}_{\mathrm{faithful}}$ holds. Every approach that we tried reduces to Hypothesis~\ref{hyp:core}: the bridge of Theorem~\ref{thm:iffow} only restates it; closure under reduction modulo $\ord_n$ is already absorbed; the group structure of $\EC(\mathbb{F}_p)$ gives random self-reducibility (worst case equals average case) but cannot create hardness; and small or fixed instances do the opposite, since (A2) is \emph{false} for bounded families (Theorems~\ref{thm:bounded}--\ref{thm:seven}), so any proof has to use growing primes.
+
+%% ------------------------------------------------------------------
+\section{Known barriers}\label{sec:barriers}
+\emph{This section is background, cited and not formalized.} A proof of $\mathsf{A2}_{\mathrm{faithful}}$ would, by the previous section, prove $\Pclass\neq\NPclass$, so the classical barriers to the latter apply to any proof of the former. We state them as they bear on this problem.
+
+\paragraph{Relativization.} Baker, Gill and Solovay~\cite{BakerGillSolovay1975} construct oracles $A$ with $\Pclass^A=\NPclass^A$ and $B$ with $\Pclass^B\neq\NPclass^B$. The argument of the previous section relativizes (double-and-add and the search self-reduction go through with an oracle), so relative to an oracle $A$ with $\Pclass^A=\NPclass^A$ the oracle version of (A2) is false. Therefore a proof of (A2) must use properties of Turing machines that do not hold relative to every oracle; a diagonalization or simulation argument that treats the machines as black boxes cannot suffice.
+
+\paragraph{Natural proofs.} Razborov and Rudich~\cite{RazborovRudich1997} show that a ``natural'' combinatorial property (constructive and large) that is useful against $\mathrm{P/poly}$ would break pseudorandom generators, and hence one-way functions, of sufficiently strong (subexponential) security; so \emph{natural proofs of circuit lower bounds cannot exist if such one-way functions exist}. The relevance to (A2) is therefore double-edged: (A2) is itself an assertion of the kind of hardness whose strong (non-uniform, subexponential) form is what makes natural proofs fail, so a proof of the circuit version of (A2) by a natural property would be self-undermining. We stress the limits of this remark: the barrier is for \emph{non-uniform} circuit lower bounds, while (A2) as formalized is a \emph{uniform} statement against deterministic Turing machines, and the barrier does not by itself rule out a uniform proof.
+
+\paragraph{Algebrization.} Aaronson and Wigderson~\cite{AaronsonWigderson2009} extend relativization to arithmetization-based techniques (``algebrizing'' proofs) and show that such techniques cannot resolve $\Pclass$ versus $\NPclass$ either. Any proof of (A2) would have to be non-algebrizing as well.
+
+\paragraph{Discrete logarithm is not $\NPclass$-hard unless $\mathrm{PH}$ collapses.} The decision form of the discrete logarithm is, on the inputs where it makes sense ($Q\in\langle P\rangle$, the promise under which $Q=kP$ in (A2)), in $\NPclass\cap\coNP$ (more precisely, its promise version lies in $\mathrm{UP}\cap\mathrm{coUP}$): a witness $k$ with $kP=Q$ certifies an upper bound on $\log_PQ$; and since $k\mapsto kP$ is injective on $\{0,\dots,\ord_n-1\}$, a certified order $\ord_n$ (a factorization of $\#\EC(\mathbb{F}_p)$ with primality certificates) lets one certify a \emph{lower} bound by exhibiting a larger witness. Consequently, if this problem were $\NPclass$-hard under (many-one) polynomial-time reductions then $\NPclass=\coNP$, and the polynomial hierarchy would collapse to its first level; this is the classical observation of Brassard~\cite{Brassard1979} that a proof of $\NPclass$-completeness of breaking a one-way cryptosystem would imply $\NPclass=\coNP$; the precise hypotheses (promise problems, the kind of reduction) were analyzed by Even, Selman and Yacobi~\cite{EvenSelmanYacobi1984}. So (A2) cannot be established by showing that discrete logarithm is $\NPclass$-hard (without collapsing the polynomial hierarchy): its hardness, if true, is a different, \emph{average-case}, kind of hardness. Again, this is a cited classical remark, whose exact hypotheses we do not re-derive.
+
+%% ------------------------------------------------------------------
+\section{Reproducibility}\label{sec:repro}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+Item & Value \\
+\midrule
+Repository & \file{https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12} (private at the time of writing) \\
+Pull request, branch & PR~\#3 (state: open, draft, base \texttt{main} at \texttt{0d9560a}), branch \texttt{attempt/a2-hardness-20261209} \\
+Commit audited & \texttt{2b0fb35edd50fb99f6555377f8b3e31bd582cc47} (PR head) \\
+Final merge SHA & \textbf{PENDING} --- to be filled in after the merge to \texttt{main} \\
+Toolchain & \texttt{leanprover/lean4:v4.22.0} (Lean 4.22.0, commit \texttt{ba2cbbf0}, Lake 5.0.0) \\
+Mathlib & rev \texttt{79e94a093aff4a60fb1b1f92d9681e407124c2ca} (tag \texttt{v4.22.0}) \\
+Lean CI & run \texttt{48274876083} (success) \\
+Kernel certificate & runs \texttt{48274866951} (push, on the head commit) and \texttt{48274876528} (pull request; built on GitHub's merge ref \texttt{5a4a2eb} of the head into \texttt{main}), both success \\
+Lean files & \file{EllipticCurve_y2_x3_x2_12/LiuPass/{Framework,Curve,A2,ZeroMachine,A2Audit}.lean} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\paragraph{Confirmed counts, and how.}
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Lean CI run 48274876083:} the log of the step ``Standard axioms only'' reads ``audited 34 declarations, 34 results, 34 standard-only'' (read from the CI log with \texttt{gh run view --log}); the same run's source scan finds no \texttt{sorry}, \texttt{admit}, \texttt{native\_decide} or \texttt{axiom} declaration. The 34 are the 34 \texttt{\#print axioms} lines of \file{AxiomAudit.lean} (counted from the source); they cover the whole repository, of which the ten theorems of Section~\ref{sec:results} are part.
+\item \emph{Kernel-certificate runs 48274866951 and 48274876528:} both logs read ``AUDIT PASS: 72 theorems in 11 modules depend only on propext, Classical.choice, Quot.sound (or on no axioms)'' and ``RESULT: 12 of 12 modules replayed through the kernel, 0 failures'' (external kernel re-check, \texttt{leanchecker}/\texttt{lean4checker}); read from the CI logs.
+\item \emph{Local rebuild:} on the head commit, with the exact pinned Mathlib build, \texttt{lake build} completed successfully, and \texttt{lake env lean AxiomAudit.lean} printed 34 results, each depending only on \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} and none on \texttt{sorryAx}. The ten theorems of Section~\ref{sec:results} were also printed individually: all depend exactly on those three axioms. Local lines are not CI numbers: they were reproduced independently.
+\item \emph{Names:} \file{check_paper.py} checks that every identifier typeset with \texttt{\textbackslash lean} exists in the repository source, that each of the ten theorems occurs in \file{AxiomAudit.lean}, and that every Lean display in this note equals a slice of the source.
+\end{enumerate}
+The pull-request runs of the Lean CI and the kernel certificate build GitHub's merge ref of the head into \texttt{main}; the push run of the kernel certificate builds the head itself, and the local rebuild is of the head. The merge ref \texttt{5a4a2eb} and the head \texttt{2b0fb35} have identical trees (\texttt{git diff} between them is empty, because \texttt{main} at \texttt{0d9560a} is an ancestor of the head), so the three builds are of the same sources. Once the final merge SHA exists, the hash and the certificate for it supersede these.
+
+\paragraph{Reproducing.} With \texttt{elan} installed: \texttt{git clone} the repository at the commit above; \texttt{lake exe cache get}; \texttt{lake build}; \texttt{lake env lean AxiomAudit.lean}. The toolchain and Mathlib are pinned by \file{lean-toolchain}, \file{lakefile.toml} and \file{lake-manifest.json}.
+
+\paragraph{What was not verified.} The informal claims of Sections~\ref{sec:pnp}--\ref{sec:barriers} (the implication to $\Pclass\neq\NPclass$, the place of discrete logarithm in $\NPclass\cap\coNP$, the barrier statements) are classical or sketched and are \emph{not} formalized; the Mathlib model \mlean{FinTM2} is used as the definition of ``polynomial time'', and its agreement with other standard models is not formalized. Injectivity of the input codes is by inspection (Audit~\ref{aud:enc}).
+
+\section*{Licence and citation}
+This paper is licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0, \url{https://creativecommons.org/licenses/by/4.0/}). The Lean 4 code in the repository is licensed under the Apache License, Version 2.0, and ships with a \file{NOTICE} file; any use, reproduction or redistribution of the code, in whole or in part, must retain that \file{NOTICE} and credit Benjamin Stanley Frohman as the author. If you use this paper or the formalization, please cite them (Zenodo DOI: \emph{placeholder, to be filled in when the record is reserved}).
+
+\section*{Acknowledgements}
+Grok AI assisted with drafting and review; it is not a co-author. The author is responsible for the content.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

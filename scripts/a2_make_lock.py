@@ -37,7 +37,7 @@ lock = {
     },
     "standard_axioms": ["propext", "Classical.choice", "Quot.sound"],
     "paper": {"path": PAPER, "sha256": sha(open(PAPER, "rb").read()),
-              "section": "Sections 3-4 (Equivalence and reduction; The audit theorems)"},
+              "section": "Sections 3-6 (equivalence and reduction, audit theorems, follow-up modules; see each entry's @section)"},
     "openHypothesis": "A2_faithful is an open hypothesis: it appears only as Paper.open_hypothesis and is not proved",
     "transcriptionRegionSha256": sha(region.encode()),
     "entries": [],
@@ -45,7 +45,7 @@ lock = {
 for e in entries:
     i, n = e["id"], e["name"]
     lock["entries"].append({
-        "id": i, "leanTheorem": NS + ".LiuPass." + n,
+        "id": i, "leanTheorem": e.get("lean", NS + ".LiuPass." + n),
         "publicTheorem": NS + ".A2Semantics.%s_locked" % n,
         "quotes": e["quotes"],
         "paperClaimSha256": sha(block("def", "paper_claim_" + i).encode()),

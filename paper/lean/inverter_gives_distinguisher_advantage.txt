@@ -1,0 +1,7 @@
+theorem inverter_gives_distinguisher_advantage {n m : ℕ} (G : Bits n → Bits m)
+    (f : Bits m → Bits n) (ε : ℚ)
+    (h_img_succ : ε ≤
+      ((Finset.univ.filter (fun x : Bits n => G (f (G x)) = G x)).card : ℚ) / (2 ^ n : ℚ)) :
+    ε - (2 ^ n : ℚ) / (2 ^ m : ℚ) ≤
+      (((Finset.univ.filter (fun x : Bits n => G (f (G x)) = G x)).card : ℚ) / (2 ^ n : ℚ)) -
+      (((Finset.univ.filter (fun y : Bits m => G (f y) = y)).card : ℚ) / (2 ^ m : ℚ))

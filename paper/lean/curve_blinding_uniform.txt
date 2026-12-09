@@ -1,0 +1,2 @@
+theorem curve_blinding_uniform (I : CurveInstance) (y z : AddSubgroup.zmultiples I.P) :
+    ∃! r : ZMod (addOrderOf I.P), blindMap I.P y r = z

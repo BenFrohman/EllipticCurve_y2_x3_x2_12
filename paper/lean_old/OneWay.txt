@@ -1,0 +1,1 @@
+def OneWay (C : AdvClass F) : Prop := ∀ A, C.mem A → Negligible (invSucc F A)

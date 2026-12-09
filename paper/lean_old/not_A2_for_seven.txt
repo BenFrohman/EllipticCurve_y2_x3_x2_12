@@ -1,0 +1,1 @@
+theorem not_A2_for_seven : ¬ A2_for (fun _ => instanceSeven)

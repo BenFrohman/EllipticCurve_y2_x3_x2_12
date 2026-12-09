@@ -16,6 +16,8 @@ jobs:
     timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Install elan (toolchain from lean-toolchain)
         run: |
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
@@ -67,6 +69,8 @@ jobs:
           done
           python3 certificates/tools/check_audit.py cert-out/axioms.raw.txt > cert-out/axioms.txt || { tail -50 cert-out/axioms.txt; exit 1; }
           tail -1 cert-out/axioms.txt
+      - name: A2 paper agrees with the Lean sources and with this run's axioms.txt
+        run: python3 paper/check_paper.py . --axioms cert-out/axioms.txt
       - name: External kernel re-check of every module (leanchecker / lean4checker, one module per run)
         # The stock checker treats its argument as a module-name prefix and replays every matching
         # module in parallel, which runs out of memory on a root module that imports the whole
