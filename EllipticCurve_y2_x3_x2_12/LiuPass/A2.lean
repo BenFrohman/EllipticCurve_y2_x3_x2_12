@@ -65,15 +65,16 @@ def PolyTimeAdv (I : ℕ → CurveInstance) (A : Adv (curveFamily I)) : Prop :=
 lemma reduce_reduce {F : GenFamily} (A : Adv F) : reduce F (reduce F A) = reduce F A := by
   funext n Q
   show A n Q % F.ord n % F.ord n = A n Q % F.ord n
-  exact Nat.mod_mod_self
+  exact Nat.mod_mod _ _
 
 /-- The least (A1)-closed class containing the polynomial-time adversaries. -/
 def polyClass (I : ℕ → CurveInstance) : AdvClass (curveFamily I) where
   mem B := ∃ A, PolyTimeAdv I A ∧ (B = A ∨ B = reduce _ A)
   closed_reduce := by
-    rintro B ⟨A, hA, rfl | rfl⟩
-    · exact ⟨A, hA, Or.inr rfl⟩
-    · exact ⟨A, hA, Or.inr (reduce_reduce A)⟩
+    rintro B ⟨A, hA, hB⟩
+    rcases hB with hB | hB
+    · exact ⟨A, hA, Or.inr (by rw [hB])⟩
+    · exact ⟨A, hA, Or.inr (by rw [hB, reduce_reduce])⟩
 
 /-- **(A2) for the family `I`**, with `𝒞 = polyClass I`: every member has negligible
 description success (uniform `k < ord Pₙ`, asymptotic in `n`). -/
