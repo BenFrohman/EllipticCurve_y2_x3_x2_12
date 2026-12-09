@@ -171,7 +171,8 @@ theorem not_oneWay_allAdv_curve (I : ℕ → CurveInstance) :
     ¬ OneWay (allAdv (curveFamily I)) :=
   not_oneWay_allAdv
 
-instance fact_prime_seven : Fact (Nat.Prime 7) := ⟨by norm_num⟩
+/-- `7` is prime. A local instance, so that statements elsewhere never pick it up. -/
+local instance fact_prime_seven : Fact (Nat.Prime 7) := ⟨by norm_num⟩
 
 /-- A concrete instance: `p = 7`, base point `(2, 0) ∈ E(𝔽₇)`. -/
 def instanceSeven : CurveInstance where

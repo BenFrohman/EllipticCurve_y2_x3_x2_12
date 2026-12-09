@@ -1,0 +1,27 @@
+# Lake / Lean build output
+.lake/
+build/
+lake-packages/
+*.olean
+*.ilean
+*.c
+*.trace
+# CI report directories (rebuilt by the workflows)
+truth-gate-report/
+cert-out/
+paper-out/
+# LaTeX auxiliary files (the PDF itself is tracked)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.toc
+*.synctex.gz
+paper/*.log
+# Editors and OS
+.DS_Store
+*.swp
+.vscode/
+.idea/

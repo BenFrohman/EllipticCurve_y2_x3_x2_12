@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this formalization, please cite it as below."
-title: "EllipticCurve_y2_x3_x2_12: Lean 4 formalization of the curve y^2 = x^3 + x^2 - 12 and of assumption (A2) for discrete logarithm on it"
+title: "Point Counts, Rational 2-Power Torsion and a Liu–Pass-Style Bridge for the Curve y^2 = x^3 + x^2 - 12, with an Audited Statement of Assumption (A2) (Lean 4 formalization)"
 type: software
 authors:
   - family-names: Frohman
@@ -11,3 +11,10 @@ authors:
 license: Apache-2.0
 repository-code: "https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12"
 url: "https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12"
+date-released: "2026-12-09"
+keywords:
+  - Lean 4
+  - Mathlib
+  - elliptic curves
+  - torsion
+  - one-way functions
