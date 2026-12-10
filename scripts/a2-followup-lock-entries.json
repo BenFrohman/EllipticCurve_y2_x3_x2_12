@@ -9,20 +9,20 @@
     "approval": "PENDING AUTHOR APPROVAL"
   },
   {
+    "id": "novac",
+    "name": "A2_for_seven_fails",
+    "lean": "EllipticCurve_y2_x3_x2_12.A2Follow.A2_for_seven_fails",
+    "quotes": [
+      "The constant family at $p=7$, $P=(2,0)$ does not satisfy $\\mathsf{A2}_I$, so a single fixed instance cannot witness $\\mathsf{A2}_{\\mathrm{faithful}}$."
+    ],
+    "approval": "PENDING AUTHOR APPROVAL"
+  },
+  {
     "id": "notA2",
     "name": "not_A2_of_perfect_poly_inverter",
     "lean": "EllipticCurve_y2_x3_x2_12.A2Follow.not_A2_of_perfect_poly_inverter",
     "quotes": [
       "If every samplable family admits a polynomial-time adversary with inversion success identically $1$, then $\\mathsf{A2}_{\\mathrm{faithful}}$ is false."
-    ],
-    "approval": "PENDING AUTHOR APPROVAL"
-  },
-  {
-    "id": "bridge",
-    "name": "A2_faithful_implies_PneNP",
-    "lean": "EllipticCurve_y2_x3_x2_12.A2Follow.A2_faithful_implies_PneNP",
-    "quotes": [
-      "Under the named hypothesis \\lean{Hyp\\_PeqNP\\_implies\\_perfect\\_dlog} (if $\\Pclass=\\NPclass$, then every samplable family admits a perfect polynomial-time discrete-log inverter as a \\mlean{FinTM2}), one has $\\mathsf{A2}_{\\mathrm{faithful}}\\Rightarrow\\Pclass\\neq\\NPclass$."
     ],
     "approval": "PENDING AUTHOR APPROVAL"
   }

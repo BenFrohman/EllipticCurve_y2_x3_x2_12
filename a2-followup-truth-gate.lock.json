@@ -14,11 +14,11 @@
   ],
   "paper": {
     "path": "paper/a2-followup.tex",
-    "sha256": "c178020cdc35d6decf00670d99bee118241af278dbfc06ce443ddf5a3e89f513",
+    "sha256": "596809e9bf14376df0a45de4a82b60152b9c747ea245627d814234c57c96cf08",
     "section": "The full chain (see each entry's @section)"
   },
   "openHypothesis": "A2_faithful / Paper.open_hypothesis is open; PneNP is not proved",
-  "transcriptionRegionSha256": "7df337ce96c931fd07c4134d2151c176fcf8b942a6b198c26ff247e78f60eecc",
+  "transcriptionRegionSha256": "0242722b5d8cc4f907c1c525ec5f9503d4a8855e325012bb4b5f43039011533e",
   "entries": [
     {
       "id": "sqrt",
@@ -29,8 +29,21 @@
       ],
       "paperClaimSha256": "c5ba04e06ca60874fb97d769bb409f18d9db00132f860816b453b84024381971",
       "formalClaimSha256": "c3066b0a98b6abf742061edc9b08dfe4805b7531328da892f875498cb498a48f",
-      "correspondenceSha256": "b99a7ba34159294ee09022ad70a54a27d79f6bf975d41767fbee7e187fb03993",
+      "correspondenceSha256": "5f91c8fbb3e43b2195920db617cfa5e0cb76f82e20ab6361ccc608f88a5d08f7",
       "publicTheoremSha256": "326486208d8a8c0a53debe748d4ceb21dc2218be1f575b54d90965b3bd355e8c",
+      "approval": "PENDING AUTHOR APPROVAL"
+    },
+    {
+      "id": "novac",
+      "leanTheorem": "EllipticCurve_y2_x3_x2_12.A2Follow.A2_for_seven_fails",
+      "publicTheorem": "EllipticCurve_y2_x3_x2_12.A2FollowupSemantics.A2_for_seven_fails_locked",
+      "quotes": [
+        "The constant family at $p=7$, $P=(2,0)$ does not satisfy $\\mathsf{A2}_I$, so a single fixed instance cannot witness $\\mathsf{A2}_{\\mathrm{faithful}}$."
+      ],
+      "paperClaimSha256": "2c48aca631f4f94e415755991e147d6a4fba81f4b2facca2b17a93ea9d000676",
+      "formalClaimSha256": "90c0f2b286bb6e9c6dedcd4aeb0e460eaf77ab1a308055d1f70fdd6dc071bc85",
+      "correspondenceSha256": "46d50ac75a780d25bdcff140b082a704fbd26f3eefbcc93e6c3bd91e9fa9ae0b",
+      "publicTheoremSha256": "fcc10af24f31f433c0b7b440b0ba000a3ecd359a529a55456a433f8afa6eb431",
       "approval": "PENDING AUTHOR APPROVAL"
     },
     {
@@ -41,22 +54,9 @@
         "If every samplable family admits a polynomial-time adversary with inversion success identically $1$, then $\\mathsf{A2}_{\\mathrm{faithful}}$ is false."
       ],
       "paperClaimSha256": "fdac5d4d053482558531334c83e73660be4c7e6f130d3563acb2b45de66a7c35",
-      "formalClaimSha256": "110dd5ff2da28b1ff4bfbda8b4dbed486fd7a6c8f2e13cfd82c9e43f8109f695",
+      "formalClaimSha256": "6cc61084134831f18a91b894c6b42967a8228e386d6686b91f6836249d6316dc",
       "correspondenceSha256": "52d595b80781d02448cefa0ad39a4c67c1cf519b2fdfa4c48698968024f3f857",
       "publicTheoremSha256": "df6d09be0b21089a18ef5286760b4281dfb2c512e22847bedd65d7df584e26ca",
-      "approval": "PENDING AUTHOR APPROVAL"
-    },
-    {
-      "id": "bridge",
-      "leanTheorem": "EllipticCurve_y2_x3_x2_12.A2Follow.A2_faithful_implies_PneNP",
-      "publicTheorem": "EllipticCurve_y2_x3_x2_12.A2FollowupSemantics.A2_faithful_implies_PneNP_locked",
-      "quotes": [
-        "Under the named hypothesis \\lean{Hyp\\_PeqNP\\_implies\\_perfect\\_dlog} (if $\\Pclass=\\NPclass$, then every samplable family admits a perfect polynomial-time discrete-log inverter as a \\mlean{FinTM2}), one has $\\mathsf{A2}_{\\mathrm{faithful}}\\Rightarrow\\Pclass\\neq\\NPclass$."
-      ],
-      "paperClaimSha256": "77c56f348385d91be29246bc031b6248898d9dba1ac32b64432ead01b47c1794",
-      "formalClaimSha256": "a1c281938c0a7ef3f50e56237e54ffb02b660d447024dceb6bf78ac5f89fa3ba",
-      "correspondenceSha256": "3002b7ce956405be714f512987c6aeceff29cd15cafdb0bdd8b964a39ca55f52",
-      "publicTheoremSha256": "f26f9432729a2de21d082eb7a30cb776288105a9a79ee20637ec25d437e18872",
       "approval": "PENDING AUTHOR APPROVAL"
     }
   ]

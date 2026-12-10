@@ -17,9 +17,9 @@ import EllipticCurve_y2_x3_x2_12.A2Follow.SqrtBarrier
 /-!
 # Truth Gate lock for the (A2) follow-up paper (`paper/a2-followup.tex`)
 
-Per-theorem locks for every theorem that paper states as Lean-checked. Correspondences are
-two-directional and never `Iff.rfl`. Public theorems are `(intended_correspondence).mp` only.
-Conjecture A2 and `P ≠ NP` are not proved.
+Locked theorems: `queries_ge_of_rand_dlog_success`, `A2_for_seven_fails`,
+`not_A2_of_perfect_poly_inverter`. Conjecture A2 and P≠NP are not proved.
+NP membership of DL bit-decision is not assumed behind a public theorem.
 -/
 
 namespace EllipticCurve_y2_x3_x2_12.A2FollowupSemantics
@@ -98,24 +98,6 @@ def open_hypothesis : Prop := ∃ F, Samp F ∧ A2I F
 def PerfectInv : Prop :=
   ∀ F, Samp F → ∃ A, PolyAdv F A ∧ ∀ n, invP F A n = 1
 
-def pairBits (x w : List Bool) : List Bool :=
-  sd x.length ++ x ++ w
-
-def InP (L : Set (List Bool)) : Prop :=
-  ∃ f : List Bool → Bool,
-    Nonempty (TM2ComputableInPolyTime boolEnc finEncodingBoolBool f) ∧
-    ∀ x, x ∈ L ↔ f x = true
-
-def InNP (L : Set (List Bool)) : Prop :=
-  ∃ V : List Bool → Bool,
-    Nonempty (TM2ComputableInPolyTime boolEnc finEncodingBoolBool V) ∧
-    ∃ c : ℕ, ∀ x, x ∈ L ↔ ∃ w, w.length ≤ (x.length + 1) ^ c ∧ V (pairBits x w) = true
-
-def Peq : Prop := ∀ L, InNP L → InP L
-def Pne : Prop := ¬ Peq
-
-def HypPeq : Prop := Peq → PerfectInv
-
 def rgReal {p : ℕ} {M : Type} (Qm : M → ℕ × ℕ × ZMod p × ZMod p) (x : ZMod p) :
     List M → List (ZMod p) × List (List Bool)
   | [] => ([1, x], [[], [decide (1 = x)]])
@@ -144,7 +126,7 @@ end Paper
 
 /--
 @paper: paper/a2-followup.tex
-@sha256: c178020cdc35d6decf00670d99bee118241af278dbfc06ce443ddf5a3e89f513
+@sha256: 596809e9bf14376df0a45de4a82b60152b9c747ea245627d814234c57c96cf08
 @section: The full chain
 @quote: "Let $p$ be prime. For every randomized generic algorithm making $q$ queries, if the real-game probability that its guess equals the secret is at least $\varepsilon>0$, then $q+2\ge\sqrt{2p\varepsilon}$. In particular, success $\ge1/2$ forces $q+2\ge\sqrt{p}$ (\lean{queries\_ge\_sqrt\_p\_of\_half})."
 -/
@@ -157,21 +139,23 @@ def paper_claim_sqrt : Prop :=
 
 /--
 @paper: paper/a2-followup.tex
-@sha256: c178020cdc35d6decf00670d99bee118241af278dbfc06ce443ddf5a3e89f513
+@sha256: 596809e9bf14376df0a45de4a82b60152b9c747ea245627d814234c57c96cf08
+@section: The full chain
+@quote: "The constant family at $p=7$, $P=(2,0)$ does not satisfy $\mathsf{A2}_I$, so a single fixed instance cannot witness $\mathsf{A2}_{\mathrm{faithful}}$."
+-/
+def paper_claim_novac : Prop :=
+  ∃ h : (Paper.Ecv (ZMod 7)).toAffine.Nonsingular 2 0,
+    ¬ Paper.A2I (fun _ =>
+      (⟨7, by norm_num, by decide, WeierstrassCurve.Affine.Point.some h⟩ : Paper.Inst))
+
+/--
+@paper: paper/a2-followup.tex
+@sha256: 596809e9bf14376df0a45de4a82b60152b9c747ea245627d814234c57c96cf08
 @section: The full chain
 @quote: "If every samplable family admits a polynomial-time adversary with inversion success identically $1$, then $\mathsf{A2}_{\mathrm{faithful}}$ is false."
 -/
 def paper_claim_notA2 : Prop :=
   Paper.PerfectInv → ¬ Paper.open_hypothesis
-
-/--
-@paper: paper/a2-followup.tex
-@sha256: c178020cdc35d6decf00670d99bee118241af278dbfc06ce443ddf5a3e89f513
-@section: The full chain
-@quote: "Under the named hypothesis \lean{Hyp\_PeqNP\_implies\_perfect\_dlog} (if $\Pclass=\NPclass$, then every samplable family admits a perfect polynomial-time discrete-log inverter as a \mlean{FinTM2}), one has $\mathsf{A2}_{\mathrm{faithful}}\Rightarrow\Pclass\neq\NPclass$."
--/
-def paper_claim_bridge : Prop :=
-  Paper.HypPeq → Paper.open_hypothesis → Paper.Pne
 
 -- END PAPER TRANSCRIPTION
 
@@ -183,8 +167,6 @@ open EllipticCurve_y2_x3_x2_12.A2Follow.Shoup
 
 noncomputable section
 
-/-! ### Inst bridge -/
-
 def toRepo (F : ℕ → Paper.Inst) : ℕ → CurveInstance :=
   fun n => { p := (F n).p, hp := ⟨(F n).prime⟩, good := (F n).good, P := (F n).pt }
 
@@ -193,12 +175,9 @@ def ofRepo (I : ℕ → CurveInstance) : ℕ → Paper.Inst :=
 
 theorem foldr_dbl (l t : List Bool) :
     l.foldr (fun b acc => b :: b :: acc) t = l.flatMap (fun b => [b, b]) ++ t := by
-  induction l with
-  | nil => rfl
-  | cons b l ih => simp [ih]
+  induction l with | nil => rfl | cons b l ih => simp [ih]
 
-theorem sd_eq (m : ℕ) : Paper.sd m = sdNat m := by
-  unfold Paper.sd sdNat; exact foldr_dbl _ _
+theorem sd_eq (m : ℕ) : Paper.sd m = sdNat m := by unfold Paper.sd sdNat; exact foldr_dbl _ _
 
 theorem ptCode_eq {p : ℕ} [Fact p.Prime] (Q : (Paper.Ecv (ZMod p)).toAffine.Point) :
     Paper.ptCode Q = encPoint Q := by
@@ -219,8 +198,7 @@ lemma invSucc_eq_ncard' {F : GenFamily} (A : Adv F) :
     invSucc F A = fun n =>
       ({k | k < addOrderOf (F.P n) ∧ (A n (k • F.P n)) • F.P n = k • F.P n}.ncard : ℚ) /
         (addOrderOf (F.P n) : ℚ) := by
-  funext n
-  unfold invSucc
+  funext n; unfold invSucc
   rw [show F.ord n = addOrderOf (F.P n) from rfl, ← Set.ncard_coe_finset]
   congr 3; ext k; simp [GenFamily.gen]
 
@@ -228,8 +206,7 @@ lemma minDesc_gen_eq_sInf' {F : GenFamily} (n k : ℕ) :
     F.minDesc n (F.gen n k) = sInf {m | F.gen n m = F.gen n k} := by
   have hex : ∃ m, F.gen n m = F.gen n k := ⟨k, rfl⟩
   apply le_antisymm
-  · have hmem : sInf {m | F.gen n m = F.gen n k} ∈ {m | F.gen n m = F.gen n k} :=
-      Nat.sInf_mem hex
+  · have hmem : sInf {m | F.gen n m = F.gen n k} ∈ {m | F.gen n m = F.gen n k} := Nat.sInf_mem hex
     unfold GenFamily.minDesc; rw [dif_pos hex]; exact Nat.find_min' hex hmem
   · unfold GenFamily.minDesc; rw [dif_pos hex]; exact Nat.sInf_le (Nat.find_spec hex)
 
@@ -237,12 +214,10 @@ lemma descSucc_eq_ncard' {F : GenFamily} (B : Adv F) :
     descSucc F B = fun n =>
       ({k | k < addOrderOf (F.P n) ∧ B n (k • F.P n) = sInf {m | m • F.P n = k • F.P n}}.ncard
         : ℚ) / (addOrderOf (F.P n) : ℚ) := by
-  funext n
-  unfold descSucc
+  funext n; unfold descSucc
   rw [show F.ord n = addOrderOf (F.P n) from rfl, ← Set.ncard_coe_finset]
   congr 3; ext k
-  simp only [Finset.coe_filter, Finset.mem_range, Set.mem_setOf_eq,
-    minDesc_gen_eq_sInf']
+  simp only [Finset.coe_filter, Finset.mem_range, Set.mem_setOf_eq, minDesc_gen_eq_sInf']
   rfl
 
 theorem invP_eq (F : ℕ → Paper.Inst) (A : ∀ n, Paper.Pts F n → ℕ) (n : ℕ) :
@@ -297,10 +272,8 @@ theorem open_iff : Paper.open_hypothesis ↔ A2_faithful :=
 theorem perfect_iff : Paper.PerfectInv ↔ PerfectPolyInverter := by
   constructor
   · intro h I hS
-    -- Use exists_family style transport on the single family I
     let F := ofRepo I
-    have hI : toRepo F = I := by
-      funext n; simp [toRepo, ofRepo, F]
+    have hI : toRepo F = I := by funext n; simp [toRepo, ofRepo, F]
     have hS' : Paper.Samp F := (samp_iff F).2 (by simpa [hI] using hS)
     obtain ⟨A, hA, h1⟩ := h F hS'
     refine ⟨A, (polyAdv_iff F A).1 hA, fun n => ?_⟩
@@ -309,80 +282,22 @@ theorem perfect_iff : Paper.PerfectInv ↔ PerfectPolyInverter := by
     obtain ⟨A, hA, h1⟩ := h (toRepo F) ((samp_iff F).1 hS)
     refine ⟨A, (polyAdv_iff F A).2 hA, fun n => (invP_eq F A n).trans (h1 n)⟩
 
-theorem pair_eq (x w : List Bool) : Paper.pairBits x w = pairBits x w := by
-  simp [Paper.pairBits, pairBits, sd_eq]
-
-theorem boolEnc_eq : Paper.boolEnc = finEncodingListBool := rfl
-
-theorem inP_iff (L : Set (List Bool)) : Paper.InP L ↔ InP L := by
-  constructor
-  · rintro ⟨f, hf, h⟩; exact ⟨f, hf, h⟩
-  · rintro ⟨f, hf, h⟩; exact ⟨f, hf, h⟩
-
-theorem inNP_iff (L : Set (List Bool)) : Paper.InNP L ↔ InNP L := by
-  constructor
-  · rintro ⟨V, hV, c, hc⟩
-    refine ⟨V, hV, c, fun x => (hc x).trans ?_⟩
-    constructor
-    · intro ⟨w, hw, hV'⟩
-      refine ⟨w, hw, ?_⟩
-      convert hV' using 2
-      exact (pair_eq x w).symm
-    · intro ⟨w, hw, hV'⟩
-      refine ⟨w, hw, ?_⟩
-      convert hV' using 2
-      exact pair_eq x w
-  · rintro ⟨V, hV, c, hc⟩
-    refine ⟨V, hV, c, fun x => (hc x).trans ?_⟩
-    constructor
-    · intro ⟨w, hw, hV'⟩
-      refine ⟨w, hw, ?_⟩
-      convert hV' using 2
-      exact pair_eq x w
-    · intro ⟨w, hw, hV'⟩
-      refine ⟨w, hw, ?_⟩
-      convert hV' using 2
-      exact (pair_eq x w).symm
-
-theorem peq_iff : Paper.Peq ↔ PeqNP := by
-  constructor
-  · intro h L hL; exact (inP_iff L).1 (h L ((inNP_iff L).2 hL))
-  · intro h L hL; exact (inP_iff L).2 (h L ((inNP_iff L).1 hL))
-
-theorem pne_iff : Paper.Pne ↔ PneNP := by
-  unfold Paper.Pne PneNP
-  constructor
-  · intro h hP; exact h ((peq_iff).2 hP)
-  · intro h hP; exact h ((peq_iff).1 hP)
-
-theorem hyp_iff : Paper.HypPeq ↔ Hyp_PeqNP_implies_perfect_dlog := by
-  constructor
-  · intro h hP; exact (perfect_iff).1 (h ((peq_iff).2 hP))
-  · intro h hP; exact (perfect_iff).2 (h ((peq_iff).1 hP))
-
-/-! ### Sqrt barrier: realGame ↔ Paper.realG -/
-
 theorem shoup_rgReal_eq {p : ℕ} [Fact p.Prime] {M : Type} (A : RandGenericAlg p M) (x : ZMod p)
     (ms : List M) : realTab A x ms = Paper.rgReal A.query x ms := by
   induction ms with
   | nil => simp [realTab, tab, push, answer, Paper.rgReal]
-  | cons m ms ih =>
-    simp only [realTab] at ih ⊢
-    simp only [tab, push, answer, Paper.rgReal, ih]
+  | cons m ms ih => simp only [realTab] at ih ⊢; simp only [tab, push, answer, Paper.rgReal, ih]
 
 theorem shoup_play_eq {p : ℕ} [Fact p.Prime] {M : Type} (A : RandGenericAlg p M)
     (view : List M → List (List Bool)) (k : ℕ) :
     play A view k = Paper.rgPlay (p := p) A.step view k := by
-  induction k with
-  | zero => rfl
-  | succ k ih => simp only [play, Paper.rgPlay, ih]
+  induction k with | zero => rfl | succ k ih => simp only [play, Paper.rgPlay, ih]
 
 theorem realGame_eq_realG {p : ℕ} [Fact p.Prime] {M : Type} (A : RandGenericAlg p M) (q : ℕ) :
     realGame A q = Paper.realG A.step A.query A.guess q := by
   simp only [realGame, outcome, Paper.realG, shoup_play_eq, shoup_rgReal_eq,
     PMF.bind_bind, PMF.pure_bind]
 
-/-- Repository statement of the square-root barrier. -/
 def formal_claim_sqrt : Prop :=
   ∀ (p : ℕ) [Fact p.Prime] (M : Type) (A : RandGenericAlg p M) (q : ℕ) (ε : ℝ),
     0 < ε →
@@ -394,20 +309,36 @@ theorem intended_correspondence_sqrt : formal_claim_sqrt ↔ paper_claim_sqrt :=
   constructor
   · intro h p _ M St Qm Gs q ε hε hSucc
     have := h p M ⟨St, Qm, Gs⟩ q ε hε
-    rw [realGame_eq_realG] at this
-    exact this hSucc
+    rw [realGame_eq_realG] at this; exact this hSucc
   · intro h p _ M A q ε hε hSucc
     have := h p M A.step A.query A.guess q ε hε
-    rw [← realGame_eq_realG] at this
-    exact this hSucc
+    rw [← realGame_eq_realG] at this; exact this hSucc
 
 theorem queries_ge_of_rand_dlog_success_locked : paper_claim_sqrt :=
   (intended_correspondence_sqrt).mp
     @EllipticCurve_y2_x3_x2_12.A2Follow.Shoup.queries_ge_of_rand_dlog_success
 
-/-- Repository statement of `not_A2_of_perfect_poly_inverter`. -/
-def formal_claim_notA2 : Prop :=
-  PerfectPolyInverter → ¬ A2_faithful
+local instance fact_prime_seven_followup : Fact (Nat.Prime 7) := ⟨by norm_num⟩
+
+set_option maxHeartbeats 800000
+def formal_claim_novac : Prop := ¬ A2_for (fun _ => instanceSeven)
+
+theorem intended_correspondence_novac : formal_claim_novac ↔ paper_claim_novac := by
+  unfold formal_claim_novac paper_claim_novac
+  constructor
+  · intro hf
+    refine ⟨nonsingular_two_zero (F := ZMod 7) (by decide), ?_⟩
+    intro hA
+    have h1 := (a2_iff _).1 hA
+    exact hf h1
+  · rintro ⟨h, hn⟩ hA
+    exact hn ((a2_iff _).2 hA)
+
+theorem A2_for_seven_fails_locked : paper_claim_novac :=
+  (intended_correspondence_novac).mp
+    @EllipticCurve_y2_x3_x2_12.A2Follow.A2_for_seven_fails
+
+def formal_claim_notA2 : Prop := PerfectPolyInverter → ¬ A2_faithful
 
 theorem intended_correspondence_notA2 : formal_claim_notA2 ↔ paper_claim_notA2 := by
   unfold formal_claim_notA2 paper_claim_notA2
@@ -420,22 +351,6 @@ theorem intended_correspondence_notA2 : formal_claim_notA2 ↔ paper_claim_notA2
 theorem not_A2_of_perfect_poly_inverter_locked : paper_claim_notA2 :=
   (intended_correspondence_notA2).mp
     @EllipticCurve_y2_x3_x2_12.A2Follow.not_A2_of_perfect_poly_inverter
-
-/-- Repository statement of `A2_faithful_implies_PneNP`. -/
-def formal_claim_bridge : Prop :=
-  Hyp_PeqNP_implies_perfect_dlog → A2_faithful → PneNP
-
-theorem intended_correspondence_bridge : formal_claim_bridge ↔ paper_claim_bridge := by
-  unfold formal_claim_bridge paper_claim_bridge
-  constructor
-  · intro h hh ho
-    exact (pne_iff).2 (h ((hyp_iff).1 hh) ((open_iff).1 ho))
-  · intro h hh ho
-    exact (pne_iff).1 (h ((hyp_iff).2 hh) ((open_iff).2 ho))
-
-theorem A2_faithful_implies_PneNP_locked : paper_claim_bridge :=
-  (intended_correspondence_bridge).mp
-    @EllipticCurve_y2_x3_x2_12.A2Follow.A2_faithful_implies_PneNP
 
 end
 

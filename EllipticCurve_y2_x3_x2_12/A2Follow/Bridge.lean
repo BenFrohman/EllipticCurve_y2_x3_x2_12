@@ -6,52 +6,49 @@ Authors: Benjamin Stanley Frohman
 
 import EllipticCurve_y2_x3_x2_12.A2Follow.Complexity
 import EllipticCurve_y2_x3_x2_12.LiuPass.A2
+import EllipticCurve_y2_x3_x2_12.LiuPass.A2Audit
+import EllipticCurve_y2_x3_x2_12.A2Follow.TM2Hyp
 
 /-!
-# The bridge `(A2) ⇒ P ≠ NP`, with the Turing-machine constructions as named hypotheses
+# Logical core toward `(A2) ⇒ P ≠ NP`, with machine facts as separate open Props
 
-## What is asymptotic (A2)
+## Asymptotic (A2)
 
 `A2_faithful` (from `LiuPass/A2.lean`) is already a statement about a **family**
-`I : ℕ → CurveInstance` of curve instances, indexed by a security parameter, against
-polynomial-time `FinTM2` adversaries. It is not a single-group claim. A single fixed
-`(p, P)` would make discrete log a constant-size table lookup and would imply nothing about
-`P` versus `NP`. This file uses that existing asymptotic definition unchanged.
+`I : ℕ → CurveInstance`, indexed by a security parameter, against polynomial-time
+`FinTM2` adversaries. It is not a single-group claim. This file uses that definition
+unchanged.
+
+## Non-vacuity (already in the repository)
+
+* `not_oneWay_allAdv` / `not_A2_for_of_bounded` / `not_A2_for_seven`: without an efficiency
+  restriction, or on any bounded-order family, (A2) fails. So `A2_faithful` is not a
+  vacuous `True`, and a single fixed `(p, P)` cannot witness it.
+* `polyClass_nonempty`: the adversary class is inhabited.
 
 ## What this file proves unconditionally
 
-* `PerfectPolyInverter`: every samplable family admits a polynomial-time adversary with
-  inversion success identically `1`.
-* `not_A2_of_perfect_poly_inverter`: a perfect poly-time inverter on every samplable family
-  refutes `A2_faithful` (because success `1` is not negligible).
-* `invSucc_const_one_not_negligible`: the constant-`1` success sequence is not negligible.
+* `PerfectPolyInverter` and `not_A2_of_perfect_poly_inverter`: a perfect poly-time inverter
+  on every samplable family refutes `A2_faithful`.
 
-## What remains a named hypothesis
+## What is **not** proved here (separate named open Props)
 
-* `Hyp_PeqNP_implies_perfect_dlog`: if `P = NP`, then `PerfectPolyInverter`.
-  This packages the classical argument (DL verification by double-and-add is in P; the
-  bit-by-bit NP-search self-reduction yields a poly-time finder under `P = NP`; the finder
-  is realizable as a `FinTM2`). None of those machine constructions is proved in this
-  repository or in Mathlib at the pinned revision (composition of poly-time `FinTM2`s is
-  itself only a `proof_wanted` there). The hypothesis is an ordinary `Prop`, never an
-  `axiom` and never discharged by `sorry`.
+Mathlib at `v4.22.0` has `proof_wanted TM2ComputableInPolyTime.comp` and no elliptic-curve
+arithmetic as a `FinTM2`. The following are ordinary `Prop`s, never axioms, never `sorry`:
 
-## The conditional bridge
+* `Hyp_DL_bit_decision_in_NP`: the bit-decision discrete-log language is in `InNP`
+  (requires a polynomial-time `FinTM2` verifier for double-and-add). **Must be proved,
+  not assumed, before any public claim that A2 ⇒ P≠NP is a faithful theorem.**
+* `Hyp_PolyTimeComp`: composition of poly-time `FinTM2`s (`PolyTimeComp` from `TM2Hyp`).
+* `Hyp_NP_search_self_reduces`: under `PeqNP`, NP-search self-reduces to a poly-time finder.
 
-* `A2_faithful_implies_PneNP`: under `Hyp_PeqNP_implies_perfect_dlog`,
-  `A2_faithful → PneNP`.
-
-## What this file does NOT prove
-
-* It does not prove `A2_faithful`.
-* It does not prove `PneNP`.
-* It does not prove that the Shoup generic-group bound implies `A2_faithful` (it does not:
-  generic algorithms are a subclass of all algorithms).
+Until `Hyp_DL_bit_decision_in_NP` is a theorem, this repository does **not** claim a
+kernel-checked implication `A2_faithful → PneNP`.
 -/
 
 namespace EllipticCurve_y2_x3_x2_12.A2Follow
 
-open LiuPass
+open Computability Turing LiuPass
 open scoped Classical
 
 /-- Every polynomial-time samplable family admits a polynomial-time adversary that inverts
@@ -76,34 +73,75 @@ theorem not_A2_of_perfect_poly_inverter (h : PerfectPolyInverter) : ¬ A2_faithf
   rw [hfun] at hOw
   exact not_negligible_one hOw
 
-/-- **Named hypothesis (unproved).** If \(\mathrm{P} = \mathrm{NP}\), then every samplable
-family on `E : y² = x³ + x² − 12` admits a perfect polynomial-time discrete-log inverter,
-realized as a `FinTM2`.
+/-- **Sanity: (A2) is not a vacuous single-group claim.** The constant family at `p = 7`,
+`P = (2, 0)` does not satisfy `A2_for`, so a single fixed curve instance cannot witness
+`A2_faithful`. -/
+theorem A2_for_seven_fails : ¬ A2_for (fun _ => instanceSeven) :=
+  not_A2_for_seven
 
-This is the classical complexity-theoretic step: (i) the relation
-“`k • P = Q` with `|k|` polynomial in the input length” is in \(\mathrm{NP}\), via
-double-and-add verification; (ii) under \(\mathrm{P} = \mathrm{NP}\), NP-search
-self-reduces to NP-decision by bit-by-bit extension of the witness; (iii) the resulting
-finder is a polynomial-time `FinTM2`. Items (i)–(iii) are **not** proved here: Mathlib has
-no elliptic-curve arithmetic as a `FinTM2`, and composition of polynomial-time `FinTM2`
-machines is only a `proof_wanted` at the pinned revision. -/
-def Hyp_PeqNP_implies_perfect_dlog : Prop :=
-  PeqNP → PerfectPolyInverter
+/-- **Sanity: unbounded adversaries are not one-way.** Hardness must come from the
+efficiency class. -/
+theorem A2_requires_efficiency (I : ℕ → CurveInstance) :
+    ¬ OneWay (allAdv (curveFamily I)) :=
+  not_oneWay_allAdv_curve I
 
-/-- **Conditional bridge.** Under the named hypothesis `Hyp_PeqNP_implies_perfect_dlog`,
-the asymptotic conjecture `A2_faithful` implies \(\mathrm{P} \neq \mathrm{NP}\).
+/-! ### Open machine facts (not proved; size estimates in `docs/A2_BRIDGE_PLAN.md`) -/
 
-Direction: A2 is the stronger statement. The contrapositive is the classical one: if
-`P = NP`, then discrete log falls to a poly-time `FinTM2` (the hypothesis), so A2 fails.
-This theorem does **not** prove `A2_faithful` and does **not** prove `PneNP`. -/
-theorem A2_faithful_implies_PneNP (h : Hyp_PeqNP_implies_perfect_dlog) :
+/-- **Open (must be proved for a faithful bridge).** The bit-decision discrete-log language
+— inputs encoding `(1ⁿ, p, P, Q)` for which the discrete log exists with a poly-bounded
+witness — is in `InNP`, via a polynomial-time `FinTM2` verifier implementing double-and-add
+on `E(𝔽_p)`.
+
+This is **not** discharged. Mathlib has no EC arithmetic as a `FinTM2`. -/
+def Hyp_DL_bit_decision_in_NP : Prop :=
+  ∃ L : Lang, InNP L ∧
+    ∀ (I : ℕ → CurveInstance), Samplable I →
+      ∀ n (Q : (curveFamily I).G n),
+        (∃ k, k < (curveFamily I).ord n ∧ (curveFamily I).gen n k = Q) →
+          advInput I n Q ∈ L
+
+/-- **Open.** Sequential composition of polynomial-time `FinTM2` machines
+(Mathlib `proof_wanted TM2ComputableInPolyTime.comp`). -/
+def Hyp_PolyTimeComp : Prop := PolyTimeComp
+
+/-- **Open.** Under `PeqNP`, every language in `InNP` has a polynomial-time witness finder
+(search-to-decision / bit-by-bit self-reduction), realized as a `FinTM2`. Needs
+`Hyp_PolyTimeComp` and polynomially many composed calls.
+
+Concrete form: a finder `f` such that whenever `x ∈ L`, the string `f x` is a witness
+accepted by some fixed poly-time verifier for `L` (the same shape as `InNP`). -/
+def Hyp_NP_search_self_reduces : Prop :=
+  PeqNP →
+    ∀ L : Lang, InNP L →
+      ∃ f : List Bool → List Bool,
+        Nonempty (TM2ComputableInPolyTime finEncodingListBool finEncodingListBool f) ∧
+        ∀ x, x ∈ L →
+          ∃ V : List Bool → Bool,
+            Nonempty (TM2ComputableInPolyTime finEncodingListBool finEncodingBoolBool V) ∧
+            ∃ c : ℕ, V (pairBits x (f x)) = true ∧ (f x).length ≤ (x.length + 1) ^ c
+
+/-- **Open packaging (not a substitute for proving the pieces).** If the three open machine
+facts above are theorems, then `PeqNP` yields a perfect poly-time discrete-log inverter.
+
+This Prop is the classical complexity argument stated as a single implication. It is
+**not** proved; proving it is exactly the remaining FinTM2 work. -/
+def Hyp_machine_bridge : Prop :=
+  Hyp_DL_bit_decision_in_NP → Hyp_PolyTimeComp → Hyp_NP_search_self_reduces →
+    (PeqNP → PerfectPolyInverter)
+
+/-- Under the full machine bridge (itself unproved), `A2_faithful` implies `PneNP`.
+
+**Status:** the logical step `PerfectPolyInverter → ¬A2_faithful` is proved
+(`not_A2_of_perfect_poly_inverter`). The hypothesis `Hyp_machine_bridge` is **not** proved
+and in particular assumes nothing is smuggled: `Hyp_DL_bit_decision_in_NP` must become a
+real theorem before this is a faithful public result. -/
+theorem A2_faithful_implies_PneNP_of_machine_bridge
+    (hBridge : Hyp_machine_bridge)
+    (hNP : Hyp_DL_bit_decision_in_NP)
+    (hComp : Hyp_PolyTimeComp)
+    (hSearch : Hyp_NP_search_self_reduces) :
     A2_faithful → PneNP := by
   intro hA2 hPeq
-  exact not_A2_of_perfect_poly_inverter (h hPeq) hA2
-
-/-- Equivalent form: under the same hypothesis, `PeqNP` refutes `A2_faithful`. -/
-theorem not_A2_of_PeqNP (h : Hyp_PeqNP_implies_perfect_dlog) (hPeq : PeqNP) :
-    ¬ A2_faithful :=
-  fun hA2 => A2_faithful_implies_PneNP h hA2 hPeq
+  exact not_A2_of_perfect_poly_inverter (hBridge hNP hComp hSearch hPeq) hA2
 
 end EllipticCurve_y2_x3_x2_12.A2Follow
