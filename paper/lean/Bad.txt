@@ -1,0 +1,2 @@
+def Bad {M : Type} (A : RandGenericAlg p M) : Set ((List M × ZMod p) × ZMod p) :=
+  {z | ∃ u ∈ (simTab A z.1.1).1, ∃ w ∈ (simTab A z.1.1).1, u ≠ w ∧ ev z.2 u = ev z.2 w}

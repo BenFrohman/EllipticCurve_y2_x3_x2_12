@@ -1,0 +1,4 @@
+theorem real_ideal_advantage_le {M : Type} (A : RandGenericAlg p M) (q : ℕ)
+    (E : Set ((List M × ZMod p) × ZMod p)) :
+    |((realGame A q).toOuterMeasure E).toReal - ((idealGame A q).toOuterMeasure E).toReal| ≤
+      ((q : ℝ) + 2) ^ 2 / (2 * p)

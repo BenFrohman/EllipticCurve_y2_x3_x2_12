@@ -1,0 +1,3 @@
+def realTab {M : Type} (A : RandGenericAlg p M) (x : ZMod p) (ms : List M) :
+    List (ZMod p) × List (List Bool) :=
+  tab A.query (fun a b u v => a * u + b * v) 0 1 x ms

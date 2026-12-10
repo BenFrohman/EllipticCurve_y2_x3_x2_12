@@ -196,8 +196,6 @@ theorem prob_finsetCollision_le (S : Finset (ZMod p × ZMod p)) :
   gcongr
   exact_mod_cast card_finsetCollisionSecrets_le S
 
-instance : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
-
 /-- (e), general form: `ω` drawn from any `μ`, a transcript `S ω` of at most `q + 2` forms on the
 support of `μ`, and an independent uniform secret. -/
 theorem prob_collision_pmf_le_of_support {Ω : Type*} (μ : PMF Ω)

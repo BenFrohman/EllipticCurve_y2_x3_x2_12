@@ -14,11 +14,11 @@
   ],
   "paper": {
     "path": "paper/a2-formalization.tex",
-    "sha256": "547beb6d8487663f65f6d241cbcc3465871c1ed596f97d16f1e1ceb32987202a",
+    "sha256": "f070550de812100959ad46771e297a35cb410d6e165d4b9ba17824ef2c7ae181",
     "section": "Sections 3-6 (equivalence and reduction, audit theorems, follow-up modules; see each entry's @section)"
   },
   "openHypothesis": "A2_faithful is an open hypothesis: it appears only as Paper.open_hypothesis and is not proved",
-  "transcriptionRegionSha256": "8214c749e15168296657367aa2e84ca2d21dc4750d5230c31e44b10717236d21",
+  "transcriptionRegionSha256": "e6ef826ea4c6966d1ecd33e229030c5678b949e4094d7035172d3f1e4e2c86b5",
   "entries": [
     {
       "id": "iffpoly",
@@ -429,6 +429,74 @@
       "formalClaimSha256": "764d6798a90d2d1eb1d39428611bae3f3391876b7ba92d1b2fda9b555302268b",
       "correspondenceSha256": "ea6816e5317c5b24359cf90b2cbeb96161c8c494107423329a51f8fca946b2c6",
       "publicTheoremSha256": "20c8342809af036240eae20c05416ea1ceb1355b4c0d5fdbb59eaba3031d1817",
+      "approval": "PENDING AUTHOR APPROVAL"
+    },
+    {
+      "id": "shouppmf",
+      "leanTheorem": "EllipticCurve_y2_x3_x2_12.A2Follow.Shoup.prob_collision_pmf_le",
+      "publicTheorem": "EllipticCurve_y2_x3_x2_12.A2Semantics.prob_collision_pmf_le_locked",
+      "quotes": [
+        "Let $p$ be prime and $q\\in\\mathbb{N}$. Let $\\mu$ be any probability distribution on finite sets of linear polynomials over $\\mathbb{F}_p$ whose support consists of sets of at most $q+2$ polynomials. If $T$ is drawn from $\\mu$ and $x$ is uniform on $\\mathbb{F}_p$ and independent of $T$, the probability that two distinct members of $T$ agree at $x$ is at most $\\binom{q+2}{2}/p$."
+      ],
+      "paperClaimSha256": "6652fd8c4cbf3306f11f0adbf833f456e68f6dc77e9eb2cfaaa7cffba2d86564",
+      "formalClaimSha256": "5fb58db0904d604ad1ea2077f91d0d6239064b62da860c0900b937202a8d5d3e",
+      "correspondenceSha256": "58cda59ce96290c6a6ac0fc2e3e02e687fa6a4273d8bf47725d3fe8aec864ffb",
+      "publicTheoremSha256": "9964bc122ffd750fc0d99578a879358b6e3965b9075898dc73b572d287fbd784",
+      "approval": "PENDING AUTHOR APPROVAL"
+    },
+    {
+      "id": "shouppmfsq",
+      "leanTheorem": "EllipticCurve_y2_x3_x2_12.A2Follow.Shoup.prob_collision_pmf_le_sq",
+      "publicTheorem": "EllipticCurve_y2_x3_x2_12.A2Semantics.prob_collision_pmf_le_sq_locked",
+      "quotes": [
+        "Let $p$ be prime and $q\\in\\mathbb{N}$. Let $\\mu$ be any probability distribution on finite sets of linear polynomials over $\\mathbb{F}_p$ whose support consists of sets of at most $q+2$ polynomials. If $T$ is drawn from $\\mu$ and $x$ is uniform on $\\mathbb{F}_p$ and independent of $T$, the probability that two distinct members of $T$ agree at $x$ is at most $(q+2)^2/(2p)$."
+      ],
+      "paperClaimSha256": "e8842ee2bcad4d9e07b9bc61734edb4dcefe82f1caa8a29f8847bcbc57967fc5",
+      "formalClaimSha256": "a9e29ed0f6c480846707e9b8d40c338fe3cf8e7d4459fb1d1f71d878a7d7f1ea",
+      "correspondenceSha256": "ed775efddfeb59df3c5aa12da52574d647b522bfc1b6e5cd3b29d56ab92a9c5a",
+      "publicTheoremSha256": "b16b23652268d70c03d69ff7c508f363eda9dbb0530065449a2b7cae1e29d579",
+      "approval": "PENDING AUTHOR APPROVAL"
+    },
+    {
+      "id": "shoupdist",
+      "leanTheorem": "EllipticCurve_y2_x3_x2_12.A2Follow.Shoup.real_ideal_dist_le_bad",
+      "publicTheorem": "EllipticCurve_y2_x3_x2_12.A2Semantics.real_ideal_dist_le_bad_locked",
+      "quotes": [
+        "Let $p$ be prime. For every randomized generic algorithm making $q$ queries and every event $E$ on the moves, the guess and the secret, the probabilities of $E$ in the real and in the ideal game differ by at most the probability, in the ideal game, that two distinct polynomials of the simulated table agree at $x$.",
+        "A randomized generic algorithm with moves in a set $M$ consists of a kernel that, from its own past moves and all oracle replies so far, gives a probability distribution over its next move; a map assigning to each move a query $(i,j,a,b)$; and a kernel that, from all moves and replies, gives a probability distribution over its final guess in $\\mathbb{F}_p$. In the real game the secret $x$ is uniform on $\\mathbb{F}_p$, the oracle table starts as $(1,x)$, each move's query appends $aT_i+bT_j$ (an out-of-range handle reads $0$) and the algorithm is told, for every earlier entry, whether it equals the new one; the game returns the moves, the guess and $x$. In the ideal game the same algorithm runs against the table of linear polynomials, starting from $(1,X)$, and the secret $x$ is drawn uniformly and independently of the run."
+      ],
+      "paperClaimSha256": "bc47fe0aa502014c341eff868830c18f9e1eb7e560dc8e440398d6a90eb1ef69",
+      "formalClaimSha256": "3ca0e58c34e290cad41d3281551093e44c78b305c49a234851a42b085a8d2c3a",
+      "correspondenceSha256": "e07d655287ffc33d0db8c4c620f1917de83129abcb4a019971d549f90fd6bb44",
+      "publicTheoremSha256": "4d69af6a5e9ff501062b7c753de10651342644a9902f31dca04cf5a795159d79",
+      "approval": "PENDING AUTHOR APPROVAL"
+    },
+    {
+      "id": "shoupadv",
+      "leanTheorem": "EllipticCurve_y2_x3_x2_12.A2Follow.Shoup.real_ideal_advantage_le",
+      "publicTheorem": "EllipticCurve_y2_x3_x2_12.A2Semantics.real_ideal_advantage_le_locked",
+      "quotes": [
+        "Let $p$ be prime. For every randomized generic algorithm making $q$ queries and every event $E$ on the moves, the guess and the secret, the probabilities of $E$ in the real and in the ideal game differ by at most $(q+2)^2/(2p)$.",
+        "A randomized generic algorithm with moves in a set $M$ consists of a kernel that, from its own past moves and all oracle replies so far, gives a probability distribution over its next move; a map assigning to each move a query $(i,j,a,b)$; and a kernel that, from all moves and replies, gives a probability distribution over its final guess in $\\mathbb{F}_p$. In the real game the secret $x$ is uniform on $\\mathbb{F}_p$, the oracle table starts as $(1,x)$, each move's query appends $aT_i+bT_j$ (an out-of-range handle reads $0$) and the algorithm is told, for every earlier entry, whether it equals the new one; the game returns the moves, the guess and $x$. In the ideal game the same algorithm runs against the table of linear polynomials, starting from $(1,X)$, and the secret $x$ is drawn uniformly and independently of the run."
+      ],
+      "paperClaimSha256": "eb0795a2f9c329880abc4e075bb215bae016a6dd16960b4815ba726517c1ceff",
+      "formalClaimSha256": "3f52c97c4d498f364de30acae2a8adf2ae12361bd5b43295d05b8e783fd0c348",
+      "correspondenceSha256": "5cecadfcc14268e13e2aabbe52a457882c19a10397bb4861d8d5de8b0c3052f6",
+      "publicTheoremSha256": "cabfe4173cce22d888540d9d3f69d3da473e10ea71571bf4fc83e6993bb33dc7",
+      "approval": "PENDING AUTHOR APPROVAL"
+    },
+    {
+      "id": "shouprsq",
+      "leanTheorem": "EllipticCurve_y2_x3_x2_12.A2Follow.Shoup.prob_rand_dlog_success_le_sq",
+      "publicTheorem": "EllipticCurve_y2_x3_x2_12.A2Semantics.prob_rand_dlog_success_le_sq_locked",
+      "quotes": [
+        "Let $p$ be prime. For every randomized generic algorithm making $q$ queries, the probability in the real game that its guess equals the secret $x$ is at most $(q+2)^2/(2p)$.",
+        "A randomized generic algorithm with moves in a set $M$ consists of a kernel that, from its own past moves and all oracle replies so far, gives a probability distribution over its next move; a map assigning to each move a query $(i,j,a,b)$; and a kernel that, from all moves and replies, gives a probability distribution over its final guess in $\\mathbb{F}_p$. In the real game the secret $x$ is uniform on $\\mathbb{F}_p$, the oracle table starts as $(1,x)$, each move's query appends $aT_i+bT_j$ (an out-of-range handle reads $0$) and the algorithm is told, for every earlier entry, whether it equals the new one; the game returns the moves, the guess and $x$. In the ideal game the same algorithm runs against the table of linear polynomials, starting from $(1,X)$, and the secret $x$ is drawn uniformly and independently of the run."
+      ],
+      "paperClaimSha256": "7b95526683f2552e4d21831196a562238c4630dc3e51b2fb63ec6467e7ba103d",
+      "formalClaimSha256": "3f5f97aa0353563b996549c03375415e9efcae5a38af693fca944bf2e4bc133e",
+      "correspondenceSha256": "d23dd3ea7e0cc91b109f2cba590bdfee33e661569a916d6aa74ebf517b6343c0",
+      "publicTheoremSha256": "9cdf64a3bc6b561c7d0f5639d800d794f755d497b3b45f3dd433808f4bcc15a6",
       "approval": "PENDING AUTHOR APPROVAL"
     }
   ]

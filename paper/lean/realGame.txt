@@ -1,0 +1,4 @@
+noncomputable def realGame {M : Type} (A : RandGenericAlg p M) (q : ℕ) :
+    PMF ((List M × ZMod p) × ZMod p) :=
+  (PMF.uniformOfFintype (ZMod p)).bind fun x =>
+    (outcome A (fun ms => (realTab A x ms).2) q).bind fun o => PMF.pure (o, x)

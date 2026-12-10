@@ -1,0 +1,5 @@
+noncomputable def play {M : Type} (A : RandGenericAlg p M) (view : List M → List (List Bool)) :
+    ℕ → PMF (List M)
+  | 0 => PMF.pure []
+  | k + 1 => (play A view k).bind fun ms =>
+      (A.step ms (view ms)).bind fun m => PMF.pure (m :: ms)

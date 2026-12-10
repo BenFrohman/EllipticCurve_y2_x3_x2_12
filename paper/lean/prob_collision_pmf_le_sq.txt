@@ -1,0 +1,5 @@
+theorem prob_collision_pmf_le_sq (μ : PMF (Finset (ZMod p × ZMod p))) (q : ℕ)
+    (hμ : ∀ T ∈ μ.support, T.card ≤ q + 2) :
+    ((withSecret μ).toOuterMeasure
+        {z | ∃ u ∈ z.1, ∃ w ∈ z.1, u ≠ w ∧ ev z.2 u = ev z.2 w}).toReal ≤
+      ((q : ℝ) + 2) ^ 2 / (2 * p)
