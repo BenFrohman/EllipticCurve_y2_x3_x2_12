@@ -119,3 +119,14 @@ open EllipticCurve_y2_x3_x2_12.LiuPass
 #print axioms EllipticCurve_y2_x3_x2_12.A2Follow.Shoup.card_dlog_success_le
 #print axioms EllipticCurve_y2_x3_x2_12.A2Follow.Shoup.prob_dlog_success_le
 #print axioms EllipticCurve_y2_x3_x2_12.A2Follow.Shoup.prob_dlog_success_le_sq
+#print axioms EllipticCurve_y2_x3_x2_12.A2Follow.Shoup.prob_collision_pmf_le
+#print axioms EllipticCurve_y2_x3_x2_12.A2Follow.Shoup.prob_collision_pmf_le_sq
+#print axioms EllipticCurve_y2_x3_x2_12.A2Follow.Shoup.play_eq_of_good
+#print axioms EllipticCurve_y2_x3_x2_12.A2Follow.Shoup.outcome_eq_of_good
+#print axioms EllipticCurve_y2_x3_x2_12.A2Follow.Shoup.realGame_le_idealGame_add
+#print axioms EllipticCurve_y2_x3_x2_12.A2Follow.Shoup.prob_bad_le
+#print axioms EllipticCurve_y2_x3_x2_12.A2Follow.Shoup.real_ideal_dist_le_bad
+#print axioms EllipticCurve_y2_x3_x2_12.A2Follow.Shoup.real_ideal_advantage_le
+#print axioms EllipticCurve_y2_x3_x2_12.A2Follow.Shoup.ideal_success_le
+#print axioms EllipticCurve_y2_x3_x2_12.A2Follow.Shoup.prob_rand_dlog_success_le
+#print axioms EllipticCurve_y2_x3_x2_12.A2Follow.Shoup.prob_rand_dlog_success_le_sq

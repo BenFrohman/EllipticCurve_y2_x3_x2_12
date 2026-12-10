@@ -28,3 +28,4 @@ import EllipticCurve_y2_x3_x2_12.A2Follow.TM2Hyp
 import EllipticCurve_y2_x3_x2_12.A2Follow.Blinding
 import EllipticCurve_y2_x3_x2_12.A2Follow.GGMCounting
 import EllipticCurve_y2_x3_x2_12.A2Follow.ShoupGGM
+import EllipticCurve_y2_x3_x2_12.A2Follow.ShoupPMF
