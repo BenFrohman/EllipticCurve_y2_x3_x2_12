@@ -101,6 +101,10 @@ if not re.search(r"^def open_hypothesis : Prop :=", region, re.M): die("open_hyp
 print("static checks: PASS (%d entries; %d theorems stated in the paper, all locked; A2_faithful unproved)"
       % (len(lock["entries"]), len(set(claimed))))
 print("approval status: " + lock["approval"]["status"])
+pend = [e["id"] for e in lock["entries"] if e.get("approval", "PENDING AUTHOR APPROVAL") != "APPROVED"]
+appr = [e["id"] for e in lock["entries"] if e.get("approval") == "APPROVED"]
+print("per-entry approval: %d APPROVED (%s); %d PENDING AUTHOR APPROVAL (%s)" % (len(appr), ", ".join(appr) or "-", len(pend), ", ".join(pend) or "-"))
+print("per-entry approval is reported, not enforced: the kernel checks equivalence of statements, not the author's sign-off")
 PY
 
 stage "scan: sorry / admit / native_decide / axiom / unsafe / opaque / implemented_by (every tracked .lean file, no exemptions)"

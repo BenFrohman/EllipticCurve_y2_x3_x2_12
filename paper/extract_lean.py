@@ -69,7 +69,7 @@ SPEC = {
  'play': (SP, None),
  'outcome': (SP, None), 'realGame': (SP, None), 'idealGame': (SP, None), 'Bad': (SP, None),
  'prob_collision_pmf_le': (SP, None), 'prob_collision_pmf_le_sq': (SP, None),
- 'real_ideal_dist_le_bad': (SP, None), 'real_ideal_advantage_le': (SP, None),
+ 'real_ideal_dist_le_bad': (SP, None), 'real_ideal_advantage_le': (SP, None), 'sqrt_le_of_rand_dlog_success_ge': (SP, None),
  'prob_rand_dlog_success_le_sq': (SP, None),
 }
 KW = r'(?:noncomputable\s+)?(?:private\s+)?(?:theorem|lemma|def|abbrev|structure|instance)'

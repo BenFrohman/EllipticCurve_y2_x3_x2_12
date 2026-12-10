@@ -27,6 +27,8 @@ generic algorithms, with all randomness expressed in Mathlib's `PMF` monad. For 
   collision at `x` (an induction over the `q` steps); from it,
   `real_ideal_dist_le_bad`: for every event `E`, `|Pr_real[E] − Pr_ideal[E]| ≤ Pr_ideal[Bad]`,
   and `real_ideal_advantage_le`: `|Pr_real[E] − Pr_ideal[E]| ≤ (q + 2)² / (2 p)`.
+* (h) `sqrt_le_of_rand_dlog_success_ge`, `le_queries_of_rand_dlog_success_ge`: the square-root
+  barrier, `√(2 p ε) ≤ q + 2`, so success probability `ε` needs `Ω(√p)` queries.
 * (g) `prob_rand_dlog_success_le`, `prob_rand_dlog_success_le_sq`: a randomized generic
   algorithm making `q` queries outputs the uniform secret with probability at most
   `((q + 2).choose 2 + 1) / p ≤ (q + 2)² / (2 p)`.
@@ -568,6 +570,27 @@ theorem prob_rand_dlog_success_le {M : Type} (A : RandGenericAlg p M) (q : ℕ) 
 theorem prob_rand_dlog_success_le_sq {M : Type} (A : RandGenericAlg p M) (q : ℕ) :
     ((realGame A q).toOuterMeasure {z | z.1.2 = z.2}).toReal ≤ ((q : ℝ) + 2) ^ 2 / (2 * p) :=
   toReal_le_sq_of_le q (prob_rand_dlog_success_le A q)
+
+/-! ### (h) Square-root barrier -/
+
+/-- (h) **Square-root barrier.** If a randomized generic algorithm making `q` queries recovers the
+uniform secret with probability at least `ε ≥ 0`, then `√(2 p ε) ≤ q + 2`. -/
+theorem sqrt_le_of_rand_dlog_success_ge {M : Type} (A : RandGenericAlg p M) (q : ℕ) (ε : ℝ)
+    (hε : ε ≤ ((realGame A q).toOuterMeasure {z | z.1.2 = z.2}).toReal) :
+    Real.sqrt (2 * p * ε) ≤ (q : ℝ) + 2 := by
+  have hp : (0 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).pos
+  have h := hε.trans (prob_rand_dlog_success_le_sq A q)
+  rw [le_div_iff₀ (by positivity)] at h
+  calc Real.sqrt (2 * p * ε) = Real.sqrt (ε * (2 * p)) := by ring_nf
+    _ ≤ Real.sqrt (((q : ℝ) + 2) ^ 2) := Real.sqrt_le_sqrt (by linarith)
+    _ = (q : ℝ) + 2 := Real.sqrt_sq (by positivity)
+
+/-- (h) Equivalently, `√(2 p ε) − 2 ≤ q`. -/
+theorem le_queries_of_rand_dlog_success_ge {M : Type} (A : RandGenericAlg p M) (q : ℕ) (ε : ℝ)
+    (hε : ε ≤ ((realGame A q).toOuterMeasure {z | z.1.2 = z.2}).toReal) :
+    Real.sqrt (2 * p * ε) - 2 ≤ (q : ℝ) := by
+  have := sqrt_le_of_rand_dlog_success_ge A q ε hε
+  linarith
 
 end Shoup
 

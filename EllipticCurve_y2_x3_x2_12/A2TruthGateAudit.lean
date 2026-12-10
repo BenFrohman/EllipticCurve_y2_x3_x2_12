@@ -82,3 +82,6 @@ Every locked repository theorem and every public `_locked` theorem is printed; t
 #print axioms EllipticCurve_y2_x3_x2_12.A2Semantics.real_ideal_advantage_le_locked
 #print axioms EllipticCurve_y2_x3_x2_12.A2Follow.Shoup.prob_rand_dlog_success_le_sq
 #print axioms EllipticCurve_y2_x3_x2_12.A2Semantics.prob_rand_dlog_success_le_sq_locked
+#print axioms EllipticCurve_y2_x3_x2_12.A2Follow.Shoup.sqrt_le_of_rand_dlog_success_ge
+#print axioms EllipticCurve_y2_x3_x2_12.A2Follow.Shoup.le_queries_of_rand_dlog_success_ge
+#print axioms EllipticCurve_y2_x3_x2_12.A2Semantics.sqrt_le_of_rand_dlog_success_ge_locked

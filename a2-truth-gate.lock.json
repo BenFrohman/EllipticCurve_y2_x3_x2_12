@@ -14,11 +14,11 @@
   ],
   "paper": {
     "path": "paper/a2-formalization.tex",
-    "sha256": "f070550de812100959ad46771e297a35cb410d6e165d4b9ba17824ef2c7ae181",
+    "sha256": "b591c530840a12eb7694128d88956220b2a9c2d77b407f7c83e70e3d9c65aa23",
     "section": "Sections 3-6 (equivalence and reduction, audit theorems, follow-up modules; see each entry's @section)"
   },
   "openHypothesis": "A2_faithful is an open hypothesis: it appears only as Paper.open_hypothesis and is not proved",
-  "transcriptionRegionSha256": "e6ef826ea4c6966d1ecd33e229030c5678b949e4094d7035172d3f1e4e2c86b5",
+  "transcriptionRegionSha256": "17029894a89a4157325da2fdddb7e602bb41529775ef11d9bc51c39445145dcc",
   "entries": [
     {
       "id": "iffpoly",
@@ -497,6 +497,20 @@
       "formalClaimSha256": "3f5f97aa0353563b996549c03375415e9efcae5a38af693fca944bf2e4bc133e",
       "correspondenceSha256": "d23dd3ea7e0cc91b109f2cba590bdfee33e661569a916d6aa74ebf517b6343c0",
       "publicTheoremSha256": "9cdf64a3bc6b561c7d0f5639d800d794f755d497b3b45f3dd433808f4bcc15a6",
+      "approval": "PENDING AUTHOR APPROVAL"
+    },
+    {
+      "id": "shoupsqrt",
+      "leanTheorem": "EllipticCurve_y2_x3_x2_12.A2Follow.Shoup.sqrt_le_of_rand_dlog_success_ge",
+      "publicTheorem": "EllipticCurve_y2_x3_x2_12.A2Semantics.sqrt_le_of_rand_dlog_success_ge_locked",
+      "quotes": [
+        "Let $p$ be prime. For every randomized generic algorithm making $q$ queries, if the probability in the real game that its guess equals the secret $x$ is at least $\\varepsilon\\ge0$, then $\\sqrt{2p\\varepsilon}\\le q+2$.",
+        "A randomized generic algorithm with moves in a set $M$ consists of a kernel that, from its own past moves and all oracle replies so far, gives a probability distribution over its next move; a map assigning to each move a query $(i,j,a,b)$; and a kernel that, from all moves and replies, gives a probability distribution over its final guess in $\\mathbb{F}_p$. In the real game the secret $x$ is uniform on $\\mathbb{F}_p$, the oracle table starts as $(1,x)$, each move's query appends $aT_i+bT_j$ (an out-of-range handle reads $0$) and the algorithm is told, for every earlier entry, whether it equals the new one; the game returns the moves, the guess and $x$. In the ideal game the same algorithm runs against the table of linear polynomials, starting from $(1,X)$, and the secret $x$ is drawn uniformly and independently of the run."
+      ],
+      "paperClaimSha256": "b7c4daa4f5cddc49d3fd27a085cbcffec2c2cbe3e464f58df966238ac655782f",
+      "formalClaimSha256": "f2bea1b484dc8ca7d44de8151de1f2f423f0bf4bb708fcf1bedc2a8e1e07c221",
+      "correspondenceSha256": "a8d0ab54f87ae21c885e1b1d4c59d4488d704281244afb6ed1c941e94b0fd9df",
+      "publicTheoremSha256": "47b691f18ff4a0b2cd2aaf6d938f47fc2e9b9019a720c0933ab4ad18ac2d3eaf",
       "approval": "PENDING AUTHOR APPROVAL"
     }
   ]
