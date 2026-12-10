@@ -13,3 +13,9 @@
   workflow runs it with the real `axioms.txt`; the Paper PDF workflow runs it with `--no-axioms`.
 * `python3 paper/extract_lean.py .` re-extracts the displays in `lean/`.
 * Paper: CC BY 4.0. Lean code: Apache-2.0. The `\paperdoi` macro carries the Zenodo DOI reserved for this paper, 10.5281/zenodo.25012253 (concept DOI 10.5281/zenodo.25012252).
+
+## Follow-up paper
+
+* `a2-followup.tex`: the full chain (Shoup bound → √p barrier → open Conjecture A2 → conditional A2 ⇒ P≠NP).
+* Truth Gate: `scripts/a2-followup-verify-lock.sh`, lock `a2-followup-truth-gate.lock.json`.
+* CI builds the PDF (artifact `a2-followup-paper-pdf`).

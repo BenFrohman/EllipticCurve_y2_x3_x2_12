@@ -1,0 +1,145 @@
+% Author: Benjamin Stanley Frohman
+% SPDX-License-Identifier: CC-BY-4.0
+% Copyright (c) 2026 Benjamin Stanley Frohman. Paper: CC BY 4.0. Lean code: Apache-2.0.
+% (AI assistance: Grok AI assisted with drafting and review; it is not a co-author.)
+\documentclass[11pt]{article}
+\usepackage{frohman-paper}
+\usepackage{fancyvrb}
+\usepackage{etoolbox}
+
+\fancyfoot[C]{}\fancyfoot[L]{\thepage}
+\fancyfoot[R]{\footnotesize\copyright\ 2026 B.\,S.~Frohman $\cdot$ Paper CC~BY~4.0 $\cdot$ Code Apache-2.0}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[L]{\thepage}\fancyfoot[R]{\footnotesize\copyright\ 2026 B.\,S.~Frohman $\cdot$ Paper CC~BY~4.0 $\cdot$ Code Apache-2.0}}
+
+\renewcommand{\shorttitle}{A2 implies P$\neq$NP (conditional bridge) and the generic $\sqrt{p}$ barrier}
+\renewcommand{\papersubtitle}{We prove unconditionally that no generic algorithm beats $\sqrt{p}$, and we prove that A2 would imply $\mathrm{P}\neq\mathrm{NP}$. Conjecture A2 and $\mathrm{P}\neq\mathrm{NP}$ remain open.}
+\renewcommand{\paperdate}{10 December 2026}
+\renewcommand{\paperdoi}{}% no Zenodo deposit from this PR
+\fancyhead[L]{\footnotesize\scshape B.\,S.~Frohman}
+\renewcommand{\frohmantitle}[1]{%
+  \thispagestyle{plain}%
+  \begin{center}
+  {\small\scshape\color{blue!50!black} Follow-up --- Conjecture A2 is \emph{not} proved; this is not a proof of $\mathrm{P}\neq\mathrm{NP}$\par}\vspace{10pt}
+  {\LARGE\bfseries #1\par}\vspace{6pt}
+  \ifx\papersubtitle\empty\else{\large\itshape\papersubtitle\par}\vspace{6pt}\fi
+  \vspace{6pt}{\large\scshape Benjamin Stanley Frohman\par}\vspace{2pt}
+  {\small ORCID \href{https://orcid.org/0009-0006-7068-3718}{0009-0006-7068-3718}\quad$\cdot$\quad Independent Researcher, Texas, United States\par}\vspace{2pt}
+  {\small\paperdate\par}
+  \end{center}\vspace{4pt}}
+
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\Pclass}{\mathrm{P}}
+\newcommand{\NPclass}{\mathrm{NP}}
+\newcommand{\mlean}[1]{\lean{#1}}
+\newcommand{\Neg}{\operatorname{Negl}}
+\newcommand{\invS}{\operatorname{invSucc}}
+
+\begin{document}
+\hypersetup{pdftitle={A2 implies P != NP (conditional) and the generic sqrt(p) barrier},pdfauthor={Benjamin Stanley Frohman}}
+\frohmantitle{(A2)\,$\Rightarrow\mathrm{P}\neq\mathrm{NP}$ under a Named Turing-Machine Hypothesis, and the Unconditional Generic $\sqrt{p}$ Barrier}
+
+\begin{scopebox}
+\textbf{In one sentence.} We prove unconditionally that every randomized generic algorithm making $q$ group-oracle queries succeeds at discrete log with probability at most $(q+2)^2/(2p)$, hence needs $\Omega(\sqrt{p})$ queries for constant success; we prove, under one named and unproved Turing-machine hypothesis, that the asymptotic conjecture $\mathsf{A2}_{\mathrm{faithful}}$ implies $\Pclass\neq\NPclass$; and we state plainly that the only gap between the generic barrier and $\Pclass\neq\NPclass$ is the open step from generic algorithms to all polynomial-time Turing machines (Conjecture A2).
+
+\textbf{What is not claimed.} Conjecture A2 is \textbf{not} proved. $\Pclass\neq\NPclass$ is \textbf{not} proved. The Shoup bound does \textbf{not} imply A2. This paper does not claim a first formalization of the generic-group model (CertiCrypt, EasyCrypt and others have prior mechanizations).
+\end{scopebox}
+
+\begin{abstract}
+On the elliptic curve $E\colon y^2=x^3+x^2-12$, the repository already states Conjecture~A2 ($\mathsf{A2}_{\mathrm{faithful}}$) as an asymptotic hardness assumption against Mathlib's polynomial-time \mlean{FinTM2} adversaries, indexed by a security parameter, and proves Shoup's generic-group bound for randomized adaptive algorithms in the equality-pattern handle model. This follow-up does three things, each matched to a Lean theorem.
+
+(1)~It records the unconditional Shoup bound $\Pr[\mathrm{success}]\le(q+2)^2/(2p)$ (\lean{prob\_rand\_dlog\_success\_le\_sq}) and derives the square-root query barrier: success probability $\ge\varepsilon>0$ forces $q+2\ge\sqrt{2p\varepsilon}$ (\lean{queries\_ge\_of\_rand\_dlog\_success}).
+
+(2)~It defines $\Pclass$ and $\NPclass$ faithfully over the same \mlean{FinTM2} model (Mathlib has no such definitions at the pinned revision) and proves the logical core of the bridge: a perfect polynomial-time discrete-log inverter on every samplable family refutes $\mathsf{A2}_{\mathrm{faithful}}$ (\lean{not\_A2\_of\_perfect\_poly\_inverter}).
+
+(3)~Under the named, unproved hypothesis \lean{Hyp\_PeqNP\_implies\_perfect\_dlog} (if $\Pclass=\NPclass$ then such a perfect inverter exists as a \mlean{FinTM2}), it proves $\mathsf{A2}_{\mathrm{faithful}}\Rightarrow\Pclass\neq\NPclass$ (\lean{A2\_faithful\_implies\_PneNP}).
+
+The only gap between the proved generic $\sqrt{p}$ barrier and a proof of $\Pclass\neq\NPclass$ is Conjecture~A2 itself: extending the barrier from generic oracle algorithms to every polynomial-time Turing machine. That step is open. All Lean results use only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, with no \texttt{sorry}.
+\end{abstract}
+\begin{mscblock}
+\textit{2020 Mathematics Subject Classification.} 68Q17, 94A60; 11G20, 68V20.\par
+\textit{Keywords.} discrete logarithm; one-way functions; $\Pclass$ versus $\NPclass$; generic-group model; Shoup bound; Lean~4; Mathlib; Turing machines.
+\end{mscblock}
+
+\section{Introduction}\label{sec:intro}
+The companion paper~\cite{FrohmanA2Framework2026} formalizes Conjecture~A2 on $E\colon y^2=x^3+x^2-12$ and proves Shoup's bound for generic algorithms. Ben's programme asks for a follow-up that (i)~keeps A2 as a named conjecture, (ii)~proves the implication $\mathrm{A2}\Rightarrow\Pclass\neq\NPclass$ at full strength under a faithful complexity model, and (iii)~ties the chain together step by step. This note is that follow-up.
+
+\paragraph{Asymptotic A2.} The repository's $\mathsf{A2}_{\mathrm{faithful}}$ is already asymptotic: it asks for a family $I\colon\mathbb{N}\to\mathsf{CurveInstance}$ of good primes and base points, samplable in polynomial time from $1^n$, such that every polynomial-time \mlean{FinTM2} adversary has negligible inversion success. A single fixed $(p,P)$ would make discrete log a constant-size lookup and would imply nothing about $\Pclass$ versus $\NPclass$. We do not redefine A2.
+
+\paragraph{Faithful $\Pclass$/$\NPclass$.} Mathlib at Lean~4.22.0 has \mlean{TM2ComputableInPolyTime} but no definition of $\Pclass$ or $\NPclass$. We define both over bit-string languages decided or verified by polynomial-time \mlean{FinTM2} machines (\lean{InP}, \lean{InNP}, \lean{PeqNP}, \lean{PneNP}). The definitions are not vacuously true or false.
+
+\section{The full chain}\label{sec:chain}
+Four steps. Only step~3 is open.
+
+\subsection*{(1) Shoup's bound $(q+2)^2/(2p)$ --- proved}
+In Maurer's handle model the oracle reveals the equality pattern of the table (which earlier entries equal the new one). For a randomized adaptive generic algorithm making $q$ queries on a group of prime order $p$:
+\begin{itemize}
+\item collision probability under any transcript distribution supported on at most $q+2$ linear forms is $\le\binom{q+2}{2}/p$ (\lean{prob\_collision\_pmf\_le});
+\item the real and ideal games agree on every history with no collision at the secret (\lean{play\_eq\_of\_good}), so for every event $|{\Pr}_{\mathrm{real}}-\Pr_{\mathrm{ideal}}|\le\Pr_{\mathrm{ideal}}[\mathrm{Bad}]$ (\lean{real\_ideal\_dist\_le\_bad});
+\item therefore $|{\Pr}_{\mathrm{real}}-\Pr_{\mathrm{ideal}}|\le(q+2)^2/(2p)$ (\lean{real\_ideal\_advantage\_le});
+\item and discrete-log success in the real game is $\le(q+2)^2/(2p)$ (\lean{prob\_rand\_dlog\_success\_le\_sq}).
+\end{itemize}
+No hypotheses. Standard axioms only. The bound limits \emph{generic} algorithms only.
+
+\subsection*{(2) The $\sqrt{p}$ barrier --- proved}
+\begin{theorem}[\lean{queries_ge_of_rand_dlog_success}]\label{thm:sqrt}
+Let $p$ be prime. For every randomized generic algorithm making $q$ queries, if the real-game probability that its guess equals the secret is at least $\varepsilon>0$, then $q+2\ge\sqrt{2p\varepsilon}$. In particular, success $\ge1/2$ forces $q+2\ge\sqrt{p}$ (\lean{queries\_ge\_sqrt\_p\_of\_half}).
+\end{theorem}
+Classically, baby-step giant-step and Pollard rho match $\Theta(\sqrt{p})$; that matching upper bound is cited, not formalized. ``Tight'' is therefore a classical remark, not a kernel claim.
+
+\subsection*{(3) Generic $\Rightarrow$ all algorithms --- open (Conjecture A2)}
+\begin{conjecture}[A2, asymptotic]\label{conj:a2}
+There exists a polynomial-time samplable family $I\colon\mathbb{N}\to\mathsf{CurveInstance}$ of good reduction primes and base points on $E\colon y^2=x^3+x^2-12$ such that every polynomial-time \mlean{FinTM2} adversary has negligible inversion success on $k\mapsto kP_n$. In Lean: $\mathsf{A2}_{\mathrm{faithful}}$.
+\end{conjecture}
+\textbf{This conjecture is unproved.} The Shoup bound does not imply it: a Turing machine may read the bit encoding of curve points (index calculus does exactly that in other groups). No theorem of this repository derives $\mathsf{A2}_{\mathrm{faithful}}$ from the generic bound. Step~3 is the only gap in the chain.
+
+\subsection*{(4) A2 $\Rightarrow$ $\Pclass\neq\NPclass$ --- proved under a named hypothesis}
+\begin{theorem}[\lean{not_A2_of_perfect_poly_inverter}]\label{thm:notA2}
+If every samplable family admits a polynomial-time adversary with inversion success identically $1$, then $\mathsf{A2}_{\mathrm{faithful}}$ is false.
+\end{theorem}
+\begin{theorem}[\lean{A2_faithful_implies_PneNP}]\label{thm:bridge}
+Under the named hypothesis \lean{Hyp\_PeqNP\_implies\_perfect\_dlog} (if $\Pclass=\NPclass$, then every samplable family admits a perfect polynomial-time discrete-log inverter as a \mlean{FinTM2}), one has $\mathsf{A2}_{\mathrm{faithful}}\Rightarrow\Pclass\neq\NPclass$.
+\end{theorem}
+Direction: A2 is the stronger statement. Contrapositive: if $\Pclass=\NPclass$, bit-by-bit NP-search solves discrete log in polynomial time, so A2 fails. The hypothesis packages the machine constructions (double-and-add verification in $\NPclass$; search-to-decision self-reduction; realization as \mlean{FinTM2}) that Mathlib does not yet provide---composition of polynomial-time \mlean{FinTM2}s is itself only a \texttt{proof\_wanted} at the pinned revision. The hypothesis is an ordinary \lean{Prop}, never an axiom and never discharged by \texttt{sorry}.
+
+\section{What the kernel certifies, and what it does not}\label{sec:status}
+\begin{center}
+\begin{tabular}{@{}llp{6.2cm}@{}}
+\toprule
+Claim & Status & Lean \\
+\midrule
+Shoup bound $(q+2)^2/(2p)$ & proved & \lean{prob_rand_dlog_success_le_sq} \\
+$\sqrt{p}$ query barrier & proved & \lean{queries_ge_of_rand_dlog_success} \\
+Faithful $\Pclass$/$\NPclass$ over \mlean{FinTM2} & defined & \lean{InP}, \lean{InNP}, \lean{PneNP} \\
+Perfect inverter $\Rightarrow\neg$A2 & proved & \lean{not_A2_of_perfect_poly_inverter} \\
+A2 $\Rightarrow\Pclass\neq\NPclass$ & proved under \lean{Hyp_PeqNP_implies_perfect_dlog} & \lean{A2_faithful_implies_PneNP} \\
+Conjecture A2 & \textbf{unproved} & $\mathsf{A2}_{\mathrm{faithful}}$ (open) \\
+$\Pclass\neq\NPclass$ & \textbf{unproved} & --- \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{One plain sentence.} Neither Conjecture A2 nor $\Pclass\neq\NPclass$ is kernel-proved.
+
+\section{Reproducibility}\label{sec:repro}
+Toolchain: Lean~4.22.0, Mathlib~v4.22.0. Modules: \texttt{A2Follow/Complexity.lean}, \texttt{A2Follow/Bridge.lean}, \texttt{A2Follow/SqrtBarrier.lean}, built through the lake manifest with the rest of the repository. Truth Gate: per-theorem locks for every theorem this paper states as Lean-checked, each \texttt{PENDING AUTHOR APPROVAL}. Standard axioms only; zero \texttt{sorry}.
+
+\section*{Licence and citation}
+This paper is licensed under CC BY 4.0. The Lean~4 code is licensed under Apache-2.0 and ships with a \file{NOTICE} file. Affiliation: Independent Researcher, Texas, United States. ORCID: 0009-0006-7068-3718.
+
+\section*{Acknowledgements}
+Grok AI assisted with drafting and review; it is not a co-author. The author is responsible for the content.
+
+\begin{thebibliography}{9}
+\bibitem{FrohmanA2Framework2026}
+Benjamin Stanley Frohman.
+\newblock A conditional Lean~4 framework toward (A2)\,$\Rightarrow\mathrm{P}\neq\mathrm{NP}$.
+\newblock Zenodo, 2026.
+\newblock DOI \doi{10.5281/zenodo.25012253}.
+
+\bibitem{Shoup1997}
+Victor Shoup.
+\newblock Lower bounds for discrete logarithms and related problems.
+\newblock In {\em EUROCRYPT '97}, LNCS 1233, pages 256--266. Springer, 1997.
+\end{thebibliography}
+
+\end{document}

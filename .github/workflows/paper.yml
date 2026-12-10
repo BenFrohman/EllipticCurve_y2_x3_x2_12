@@ -111,3 +111,58 @@ jobs:
         with:
           name: a2-paper-pdf
           path: a2-paper-out/
+
+  a2-followup-pdf:
+    name: A2 follow-up paper PDF (Tectonic)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SOURCE_DATE_EPOCH: "1796860800"
+      TECTONIC_VERSION: "0.15.0"
+      TECTONIC_SHA256: "dfb82876f2986862996e564fa507a9e576e0c1e3bee63c2c1bd677c2543e6407"
+    steps:
+      - uses: actions/checkout@v4
+      - name: tex sha256 must equal the sha256 pinned in the follow-up Truth Gate lock
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, sys
+          lock = json.load(open("a2-followup-truth-gate.lock.json", encoding="utf-8"))
+          path, want = lock["paper"]["path"], lock["paper"]["sha256"]
+          got = hashlib.sha256(open(path, "rb").read()).hexdigest()
+          print("lock:", path, want)
+          print("file:", path, got)
+          if got != want:
+              print("FAIL: tex sha256 does not match the lock")
+              sys.exit(1)
+          print("OK: tex sha256 matches the lock")
+          PY
+      - name: Install Tectonic (pinned release, sha256-verified)
+        run: |
+          set -euo pipefail
+          curl -sSfL -o tectonic.tar.gz "https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%40${TECTONIC_VERSION}/tectonic-${TECTONIC_VERSION}-x86_64-unknown-linux-musl.tar.gz"
+          echo "${TECTONIC_SHA256}  tectonic.tar.gz" | sha256sum -c -
+          mkdir -p "$HOME/.local/bin"
+          tar -xzf tectonic.tar.gz -C "$HOME/.local/bin"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Build the follow-up PDF (Tectonic)
+        working-directory: paper
+        run: |
+          set -euo pipefail
+          tectonic -X compile --keep-logs a2-followup.tex
+          if grep -E "(Reference|Citation) .* undefined|LaTeX Error|Emergency stop" a2-followup.log; then
+            echo "FAIL: undefined reference or citation, or a TeX error"
+            exit 1
+          fi
+          echo "OK: no undefined reference or citation"
+      - name: sha256 of tex and pdf
+        run: |
+          set -euo pipefail
+          mkdir -p a2-followup-paper-out
+          cp paper/a2-followup.pdf paper/a2-followup.tex a2-followup-paper-out/
+          (cd a2-followup-paper-out && sha256sum a2-followup.tex a2-followup.pdf | tee SHA256SUMS)
+          echo "SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH}" > a2-followup-paper-out/BUILD.txt
+          echo "commit $(git rev-parse HEAD)" >> a2-followup-paper-out/BUILD.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: a2-followup-paper-pdf
+          path: a2-followup-paper-out/

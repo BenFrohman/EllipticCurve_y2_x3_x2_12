@@ -1,0 +1,63 @@
+{
+  "schema": 2,
+  "repo": "BenFrohman/EllipticCurve_y2_x3_x2_12",
+  "toolchain": "leanprover/lean4:v4.22.0",
+  "semantics": "EllipticCurve_y2_x3_x2_12/A2FollowupSemantics.lean",
+  "approval": {
+    "status": "PENDING AUTHOR APPROVAL for every new follow-up entry",
+    "note": "The kernel certifies equivalence of repository theorems to independently transcribed statements of paper/a2-followup.tex. It does not prove A2_faithful or P != NP."
+  },
+  "standard_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "paper": {
+    "path": "paper/a2-followup.tex",
+    "sha256": "11a38a5f70995b4991ca1b8f108c9d58d04a02ee7cb750dee8298fb00d6eca91",
+    "section": "The full chain (see each entry's @section)"
+  },
+  "openHypothesis": "A2_faithful / Paper.open_hypothesis is open; PneNP is not proved",
+  "transcriptionRegionSha256": "411b5e5620aeaf656a8b6c58b82b13f93f119e1fa133825749ffd091bf8e1193",
+  "entries": [
+    {
+      "id": "sqrt",
+      "leanTheorem": "EllipticCurve_y2_x3_x2_12.A2Follow.Shoup.queries_ge_of_rand_dlog_success",
+      "publicTheorem": "EllipticCurve_y2_x3_x2_12.A2FollowupSemantics.queries_ge_of_rand_dlog_success_locked",
+      "quotes": [
+        "Let $p$ be prime. For every randomized generic algorithm making $q$ queries, if the real-game probability that its guess equals the secret is at least $\\varepsilon>0$, then $q+2\\ge\\sqrt{2p\\varepsilon}$. In particular, success $\\ge1/2$ forces $q+2\\ge\\sqrt{p}$ (\\lean{queries\\_ge\\_sqrt\\_p\\_of\\_half})."
+      ],
+      "paperClaimSha256": "c5ba04e06ca60874fb97d769bb409f18d9db00132f860816b453b84024381971",
+      "formalClaimSha256": "c3066b0a98b6abf742061edc9b08dfe4805b7531328da892f875498cb498a48f",
+      "correspondenceSha256": "b99a7ba34159294ee09022ad70a54a27d79f6bf975d41767fbee7e187fb03993",
+      "publicTheoremSha256": "326486208d8a8c0a53debe748d4ceb21dc2218be1f575b54d90965b3bd355e8c",
+      "approval": "PENDING AUTHOR APPROVAL"
+    },
+    {
+      "id": "notA2",
+      "leanTheorem": "EllipticCurve_y2_x3_x2_12.A2Follow.not_A2_of_perfect_poly_inverter",
+      "publicTheorem": "EllipticCurve_y2_x3_x2_12.A2FollowupSemantics.not_A2_of_perfect_poly_inverter_locked",
+      "quotes": [
+        "If every samplable family admits a polynomial-time adversary with inversion success identically $1$, then $\\mathsf{A2}_{\\mathrm{faithful}}$ is false."
+      ],
+      "paperClaimSha256": "fdac5d4d053482558531334c83e73660be4c7e6f130d3563acb2b45de66a7c35",
+      "formalClaimSha256": "110dd5ff2da28b1ff4bfbda8b4dbed486fd7a6c8f2e13cfd82c9e43f8109f695",
+      "correspondenceSha256": "52d595b80781d02448cefa0ad39a4c67c1cf519b2fdfa4c48698968024f3f857",
+      "publicTheoremSha256": "df6d09be0b21089a18ef5286760b4281dfb2c512e22847bedd65d7df584e26ca",
+      "approval": "PENDING AUTHOR APPROVAL"
+    },
+    {
+      "id": "bridge",
+      "leanTheorem": "EllipticCurve_y2_x3_x2_12.A2Follow.A2_faithful_implies_PneNP",
+      "publicTheorem": "EllipticCurve_y2_x3_x2_12.A2FollowupSemantics.A2_faithful_implies_PneNP_locked",
+      "quotes": [
+        "Under the named hypothesis \\lean{Hyp\\_PeqNP\\_implies\\_perfect\\_dlog} (if $\\Pclass=\\NPclass$, then every samplable family admits a perfect polynomial-time discrete-log inverter as a \\mlean{FinTM2}), one has $\\mathsf{A2}_{\\mathrm{faithful}}\\Rightarrow\\Pclass\\neq\\NPclass$."
+      ],
+      "paperClaimSha256": "77c56f348385d91be29246bc031b6248898d9dba1ac32b64432ead01b47c1794",
+      "formalClaimSha256": "a1c281938c0a7ef3f50e56237e54ffb02b660d447024dceb6bf78ac5f89fa3ba",
+      "correspondenceSha256": "3002b7ce956405be714f512987c6aeceff29cd15cafdb0bdd8b964a39ca55f52",
+      "publicTheoremSha256": "f26f9432729a2de21d082eb7a30cb776288105a9a79ee20637ec25d437e18872",
+      "approval": "PENDING AUTHOR APPROVAL"
+    }
+  ]
+}
