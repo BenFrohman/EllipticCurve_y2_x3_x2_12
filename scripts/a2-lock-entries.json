@@ -331,5 +331,15 @@
    "A randomized generic algorithm with moves in a set $M$ consists of a kernel that, from its own past moves and all oracle replies so far, gives a probability distribution over its next move; a map assigning to each move a query $(i,j,a,b)$; and a kernel that, from all moves and replies, gives a probability distribution over its final guess in $\\mathbb{F}_p$. In the real game the secret $x$ is uniform on $\\mathbb{F}_p$, the oracle table starts as $(1,x)$, each move's query appends $aT_i+bT_j$ (an out-of-range handle reads $0$) and the algorithm is told, for every earlier entry, whether it equals the new one; the game returns the moves, the guess and $x$. In the ideal game the same algorithm runs against the table of linear polynomials, starting from $(1,X)$, and the secret $x$ is drawn uniformly and independently of the run."
   ],
   "approval": "PENDING AUTHOR APPROVAL"
+ },
+ {
+  "id": "shoupsqrt",
+  "name": "sqrt_le_of_rand_dlog_success_ge",
+  "lean": "EllipticCurve_y2_x3_x2_12.A2Follow.Shoup.sqrt_le_of_rand_dlog_success_ge",
+  "quotes": [
+   "Let $p$ be prime. For every randomized generic algorithm making $q$ queries, if the probability in the real game that its guess equals the secret $x$ is at least $\\varepsilon\\ge0$, then $\\sqrt{2p\\varepsilon}\\le q+2$.",
+   "A randomized generic algorithm with moves in a set $M$ consists of a kernel that, from its own past moves and all oracle replies so far, gives a probability distribution over its next move; a map assigning to each move a query $(i,j,a,b)$; and a kernel that, from all moves and replies, gives a probability distribution over its final guess in $\\mathbb{F}_p$. In the real game the secret $x$ is uniform on $\\mathbb{F}_p$, the oracle table starts as $(1,x)$, each move's query appends $aT_i+bT_j$ (an out-of-range handle reads $0$) and the algorithm is told, for every earlier entry, whether it equals the new one; the game returns the moves, the guess and $x$. In the ideal game the same algorithm runs against the table of linear polynomials, starting from $(1,X)$, and the secret $x$ is drawn uniformly and independently of the run."
+  ],
+  "approval": "PENDING AUTHOR APPROVAL"
  }
 ]
