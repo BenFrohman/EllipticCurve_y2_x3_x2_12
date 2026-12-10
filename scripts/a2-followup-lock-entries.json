@@ -1,0 +1,29 @@
+[
+  {
+    "id": "sqrt",
+    "name": "queries_ge_of_rand_dlog_success",
+    "lean": "EllipticCurve_y2_x3_x2_12.A2Follow.Shoup.queries_ge_of_rand_dlog_success",
+    "quotes": [
+      "Let $p$ be prime. For every randomized generic algorithm making $q$ queries, if the real-game probability that its guess equals the secret is at least $\\varepsilon>0$, then $q+2\\ge\\sqrt{2p\\varepsilon}$. In particular, success $\\ge1/2$ forces $q+2\\ge\\sqrt{p}$ (\\lean{queries\\_ge\\_sqrt\\_p\\_of\\_half})."
+    ],
+    "approval": "PENDING AUTHOR APPROVAL"
+  },
+  {
+    "id": "novac",
+    "name": "A2_for_seven_fails",
+    "lean": "EllipticCurve_y2_x3_x2_12.A2Follow.A2_for_seven_fails",
+    "quotes": [
+      "The constant family at $p=7$, $P=(2,0)$ does not satisfy $\\mathsf{A2}_I$, so a single fixed instance cannot witness $\\mathsf{A2}_{\\mathrm{faithful}}$."
+    ],
+    "approval": "PENDING AUTHOR APPROVAL"
+  },
+  {
+    "id": "notA2",
+    "name": "not_A2_of_perfect_poly_inverter",
+    "lean": "EllipticCurve_y2_x3_x2_12.A2Follow.not_A2_of_perfect_poly_inverter",
+    "quotes": [
+      "If every samplable family admits a polynomial-time adversary with inversion success identically $1$, then $\\mathsf{A2}_{\\mathrm{faithful}}$ is false."
+    ],
+    "approval": "PENDING AUTHOR APPROVAL"
+  }
+]
