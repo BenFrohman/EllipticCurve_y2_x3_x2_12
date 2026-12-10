@@ -35,7 +35,7 @@ equivalent to the statements of the Lean theorems, and CI fails if the paper and
 
 ## What is NOT proved
 
-* **(A2) for an efficient adversary class** is an open, named hypothesis of the bridge, never an
+* **Conjecture A2** ((A2) for an efficient adversary class) is an open, named conjecture of the bridge, never an
   axiom. For the specific family of this repository it says exactly that `k ↦ k • Pₙ` on
   `E(𝔽_{pₙ})` is one-way against deterministic uniform polynomial-time adversaries (see the
   section on (A2) below). That (A2) would imply P ≠ NP is only a sketch (paper
@@ -45,9 +45,9 @@ equivalent to the statements of the Lean theorems, and CI fails if the paper and
   passage from the congruences of Thm 7 to local insolubility, the descent identity and the Selmer
   orders (hypotheses of Thm 8), and the rank of E(ℚ). No unconditional rank statement is claimed.
 
-## Assumption (A2): stated, audited, and reduced (not proved)
+## Conjecture A2: stated, audited, and reduced (not proved)
 
-`LiuPass/A2.lean` states assumption (A2) of this repository's framework over deterministic,
+`LiuPass/A2.lean` states Conjecture A2 (formerly labeled assumption (A2)) of this repository's framework as a plain `Prop`, not an axiom, over deterministic,
 uniform polynomial-time Turing machines in Mathlib's model (`FinTM2`, `TM2ComputableInPolyTime`).
 **(A2) is not proved here, and is open.** Precisely, (A2) for a family of base points says that
 the point generator `k ↦ k • Pₙ` on `E(𝔽_{pₙ})` is one-way against those adversaries. It is a
@@ -81,7 +81,7 @@ What these files prove, and what they do **not**:
 * `GGMCounting`: linear-trace collision counting and arithmetic corollaries only; **not** the adaptive generic-group model.
 * `ShoupGGM`: Shoup's generic-group bound for discrete logarithms in Maurer's handle model. A deterministic generic algorithm that makes `q` adaptive queries (each appends `a·Tᵢ + b·Tⱼ` to a hidden table over `ZMod p` and reveals the equality pattern) outputs a uniform secret `x` with probability at most `((q+2).choose 2 + 1)/p ≤ (q+2)²/(2p)` (`prob_dlog_success_le`, `prob_dlog_success_le_sq`), together with the collision lemmas (a)–(c) (`linear_forms_agree_le_one`, `card_collisionSecrets_le`, `prob_collision_le_sq`). This bounds **generic** algorithms only: it says nothing about algorithms that read point coordinates on the curve, does not prove (A2) or any concrete discrete-log hardness, and says nothing about P vs NP. Randomized generic algorithms (averages of deterministic ones) are not formalized. Truth Gate lock entries `shoupa`–`shoupdsq` are **PENDING AUTHOR APPROVAL**.
 
-(A2) remains an open `Prop` hypothesis; nothing here proves A2 or A2 ⇒ P ≠ NP unconditionally. Axiom output for every declaration is produced by CI (`AxiomAudit.lean`).
+(A2) is Conjecture A2, an open `Prop` in Lean (not an axiom); nothing here proves A2 or A2 ⇒ P ≠ NP unconditionally. Axiom output for every declaration is produced by CI (`AxiomAudit.lean`).
 
 ## Truth Gate for (A2)
 
