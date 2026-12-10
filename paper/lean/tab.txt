@@ -1,0 +1,8 @@
+def tab {M α : Type*} [DecidableEq α] (query : M → ℕ × ℕ × ZMod p × ZMod p)
+    (comb : ZMod p → ZMod p → α → α → α) (d g h : α) : List M → List α × List (List Bool)
+  | [] => push (push ([], []) g) h
+  | m :: ms =>
+    push (tab query comb d g h ms)
+      (comb (query m).2.2.1 (query m).2.2.2
+        ((tab query comb d g h ms).1.getD (query m).1 d)
+        ((tab query comb d g h ms).1.getD (query m).2.1 d))

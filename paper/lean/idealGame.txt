@@ -1,0 +1,3 @@
+noncomputable def idealGame {M : Type} (A : RandGenericAlg p M) (q : ℕ) :
+    PMF ((List M × ZMod p) × ZMod p) :=
+  withSecret (outcome A (fun ms => (simTab A ms).2) q)

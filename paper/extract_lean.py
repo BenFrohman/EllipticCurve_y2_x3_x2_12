@@ -15,6 +15,7 @@ ASM = 'LiuPass/Assumptions.lean'
 SC, BA, TH, TB = 'A2Follow/SanityChecks.lean', 'A2Follow/BitAdequacy.lean', 'A2Follow/TM2Hyp.lean', 'A2Follow/TM2Bounds.lean'
 BL, GG = 'A2Follow/Blinding.lean', 'A2Follow/GGMCounting.lean'
 SH = 'A2Follow/ShoupGGM.lean'
+SP = 'A2Follow/ShoupPMF.lean'
 ZM = 'LiuPass/ZeroMachine.lean'
 # name -> (file relative to EllipticCurve_y2_x3_x2_12/, cut-marker or None)
 SPEC = {
@@ -64,6 +65,12 @@ SPEC = {
  'linear_forms_agree_le_one': (SH, None), 'card_collisionSecrets_le': (SH, None),
  'prob_collision_le_sq': (SH, None), 'prob_dlog_success_le': (SH, None),
  'prob_dlog_success_le_sq': (SH, None),
+ 'withSecret': (SP, None), 'RandGenericAlg': (SP, None), 'tab': (SP, None), 'realTab': (SP, None), 'simTab': (SP, None),
+ 'play': (SP, None),
+ 'outcome': (SP, None), 'realGame': (SP, None), 'idealGame': (SP, None), 'Bad': (SP, None),
+ 'prob_collision_pmf_le': (SP, None), 'prob_collision_pmf_le_sq': (SP, None),
+ 'real_ideal_dist_le_bad': (SP, None), 'real_ideal_advantage_le': (SP, None),
+ 'prob_rand_dlog_success_le_sq': (SP, None),
 }
 KW = r'(?:noncomputable\s+)?(?:private\s+)?(?:theorem|lemma|def|abbrev|structure|instance)'
 

@@ -1,0 +1,7 @@
+structure RandGenericAlg (p : ℕ) (M : Type) where
+  /-- distribution of the next move, from the past moves (newest first) and the replies so far -/
+  step : List M → List (List Bool) → PMF M
+  /-- the query `(i, j, a, b)` made by a move: append `a · Tᵢ + b · Tⱼ` -/
+  query : M → ℕ × ℕ × ZMod p × ZMod p
+  /-- distribution of the final guess, from all moves and all replies -/
+  guess : List M → List (List Bool) → PMF (ZMod p)

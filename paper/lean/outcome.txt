@@ -1,0 +1,3 @@
+noncomputable def outcome {M : Type} (A : RandGenericAlg p M)
+    (view : List M → List (List Bool)) (k : ℕ) : PMF (List M × ZMod p) :=
+  (play A view k).bind fun ms => (A.guess ms (view ms)).bind fun g => PMF.pure (ms, g)

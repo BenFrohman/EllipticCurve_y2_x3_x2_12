@@ -16,12 +16,13 @@ import EllipticCurve_y2_x3_x2_12.A2Follow.TM2Hyp
 import EllipticCurve_y2_x3_x2_12.A2Follow.Blinding
 import EllipticCurve_y2_x3_x2_12.A2Follow.GGMCounting
 import EllipticCurve_y2_x3_x2_12.A2Follow.ShoupGGM
+import EllipticCurve_y2_x3_x2_12.A2Follow.ShoupPMF
 import Mathlib.Probability.Distributions.Uniform
 
 /-!
 # Truth Gate lock for the (A2) paper (see `A2_TRUTH_GATE.md`)
 
-For every theorem that `paper/a2-formalization.tex` states as Lean-checked (ten entries) there is
+For every theorem that `paper/a2-formalization.tex` states as Lean-checked (one entry each; see `A2_TRUTH_GATE.md`) there is
 
 * `paper_claim_<id>`: an independent transcription of the paper's quoted statement, written only in
   Mathlib vocabulary and in the `PAPER TRANSCRIPTION` region below (`Paper.*`); it never mentions
@@ -186,7 +187,7 @@ end Paper
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 547beb6d8487663f65f6d241cbcc3465871c1ed596f97d16f1e1ceb32987202a
+@sha256: f070550de812100959ad46771e297a35cb410d6e165d4b9ba17824ef2c7ae181
 @section: Equivalence and reduction
 @quote: "For every $I$: $\mathsf{A2}_I$ if and only if every polynomial-time adversary $A$ (not closed under \lean{reduce}) has negligible inversion success $\invS(A)$."
 @quote: "For a family $I\colon\mathbb{N}\to\mathsf{CurveInstance}$: \emph{every $B\in\mathrm{polyClass}(I)$ has negligible description success}, $\mathsf{A2}_I:=\mathsf{MinDescHard}(\mathrm{polyClass}(I))$, i.e.\ $\forall B\in\mathrm{polyClass}(I)$, $\forall c$, $\exists N$, $\forall n\ge N$, $\descS(B)(n)\le (n+1)^{-c}$."
@@ -201,7 +202,7 @@ def paper_claim_iffpoly : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 547beb6d8487663f65f6d241cbcc3465871c1ed596f97d16f1e1ceb32987202a
+@sha256: f070550de812100959ad46771e297a35cb410d6e165d4b9ba17824ef2c7ae181
 @section: Equivalence and reduction
 @quote: "For every $I$: $\mathsf{A2}_I\iff\mathsf{OW}_I$, i.e.\ (A2) is exactly one-wayness of $k\mapsto kP_n$ against the class $\mathrm{polyClass}(I)$."
 @quote: "For a family $I\colon\mathbb{N}\to\mathsf{CurveInstance}$: \emph{every $B\in\mathrm{polyClass}(I)$ has negligible description success}, $\mathsf{A2}_I:=\mathsf{MinDescHard}(\mathrm{polyClass}(I))$, i.e.\ $\forall B\in\mathrm{polyClass}(I)$, $\forall c$, $\exists N$, $\forall n\ge N$, $\descS(B)(n)\le (n+1)^{-c}$."
@@ -215,7 +216,7 @@ def paper_claim_iffow : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 547beb6d8487663f65f6d241cbcc3465871c1ed596f97d16f1e1ceb32987202a
+@sha256: f070550de812100959ad46771e297a35cb410d6e165d4b9ba17824ef2c7ae181
 @section: Equivalence and reduction
 @quote: "$\mathsf{A2}_{\mathrm{faithful}}\iff\mathsf{Core}$: some polynomial-time samplable family satisfies (A2) if and only if some polynomial-time samplable family has the property that \emph{every} polynomial-time Turing machine inverts it with negligible probability."
 @quote: "For a family $I\colon\mathbb{N}\to\mathsf{CurveInstance}$: \emph{every $B\in\mathrm{polyClass}(I)$ has negligible description success}, $\mathsf{A2}_I:=\mathsf{MinDescHard}(\mathrm{polyClass}(I))$, i.e.\ $\forall B\in\mathrm{polyClass}(I)$, $\forall c$, $\exists N$, $\forall n\ge N$, $\descS(B)(n)\le (n+1)^{-c}$."
@@ -230,7 +231,7 @@ def paper_claim_iffcore : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 547beb6d8487663f65f6d241cbcc3465871c1ed596f97d16f1e1ceb32987202a
+@sha256: f070550de812100959ad46771e297a35cb410d6e165d4b9ba17824ef2c7ae181
 @section: Equivalence and reduction
 @quote: "If $\mathsf{A2}_{\mathrm{faithful}}$, then there is a polynomial-time samplable family $I$ such that $k\mapsto kP_n$ is one-way against $\mathrm{polyClass}(I)$."
 @quote: "For a family $I\colon\mathbb{N}\to\mathsf{CurveInstance}$: \emph{every $B\in\mathrm{polyClass}(I)$ has negligible description success}, $\mathsf{A2}_I:=\mathsf{MinDescHard}(\mathrm{polyClass}(I))$, i.e.\ $\forall B\in\mathrm{polyClass}(I)$, $\forall c$, $\exists N$, $\forall n\ge N$, $\descS(B)(n)\le (n+1)^{-c}$."
@@ -244,7 +245,7 @@ def paper_claim_owfaith : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 547beb6d8487663f65f6d241cbcc3465871c1ed596f97d16f1e1ceb32987202a
+@sha256: f070550de812100959ad46771e297a35cb410d6e165d4b9ba17824ef2c7ae181
 @section: The audit theorems
 @quote: "For every $I$, the constant adversary $(n,Q)\mapsto0$ belongs to $\mathrm{polyClass}(I)$."
 @quote: "\lean{polyClass}$\,I$ is the least class that contains the polynomial-time adversaries and is closed under reducing outputs modulo $\ord_n$ (assumption (A1)): $B$ is a member iff $B=A$ or $B=\red A$ for some polynomial-time $A$."
@@ -255,7 +256,7 @@ def paper_claim_zeromem : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 547beb6d8487663f65f6d241cbcc3465871c1ed596f97d16f1e1ceb32987202a
+@sha256: f070550de812100959ad46771e297a35cb410d6e165d4b9ba17824ef2c7ae181
 @section: The audit theorems
 @quote: "For every $I$, $\mathrm{polyClass}(I)$ is non-empty."
 @quote: "\lean{polyClass}$\,I$ is the least class that contains the polynomial-time adversaries and is closed under reducing outputs modulo $\ord_n$ (assumption (A1)): $B$ is a member iff $B=A$ or $B=\red A$ for some polynomial-time $A$."
@@ -266,7 +267,7 @@ def paper_claim_nonempty : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 547beb6d8487663f65f6d241cbcc3465871c1ed596f97d16f1e1ceb32987202a
+@sha256: f070550de812100959ad46771e297a35cb410d6e165d4b9ba17824ef2c7ae181
 @section: The audit theorems
 @quote: "For every generation family $F$ and every $n$, the constant adversary succeeds at computing the minimal description with probability exactly $1/\ord_n$: $\descS(0)(n)=1/\ord_n$."
 @quote: "$\ord_n:=\operatorname{addOrderOf}(P_n)$, $\gen_n(k):=k\cdot P_n$ and $\minDesc_n(Q):=\min\{k\in\mathbb{N}:kP_n=Q\}$ (and $0$ if there is no such $k$)."
@@ -280,7 +281,7 @@ def paper_claim_descz : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 547beb6d8487663f65f6d241cbcc3465871c1ed596f97d16f1e1ceb32987202a
+@sha256: f070550de812100959ad46771e297a35cb410d6e165d4b9ba17824ef2c7ae181
 @section: The audit theorems
 @quote: "If $\mathsf{A2}_I$, then $n\mapsto1/\ord_n$ is negligible."
 @quote: "For a family $I\colon\mathbb{N}\to\mathsf{CurveInstance}$: \emph{every $B\in\mathrm{polyClass}(I)$ has negligible description success}, $\mathsf{A2}_I:=\mathsf{MinDescHard}(\mathrm{polyClass}(I))$, i.e.\ $\forall B\in\mathrm{polyClass}(I)$, $\forall c$, $\exists N$, $\forall n\ge N$, $\descS(B)(n)\le (n+1)^{-c}$."
@@ -292,7 +293,7 @@ def paper_claim_negl : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 547beb6d8487663f65f6d241cbcc3465871c1ed596f97d16f1e1ceb32987202a
+@sha256: f070550de812100959ad46771e297a35cb410d6e165d4b9ba17824ef2c7ae181
 @section: The audit theorems
 @quote: "If $\mathsf{Bdd}(I,M)$ for some $M$, then $\neg\,\mathsf{A2}_I$: (A2) fails for every family of bounded order."
 @quote: "For a family $I\colon\mathbb{N}\to\mathsf{CurveInstance}$: \emph{every $B\in\mathrm{polyClass}(I)$ has negligible description success}, $\mathsf{A2}_I:=\mathsf{MinDescHard}(\mathrm{polyClass}(I))$, i.e.\ $\forall B\in\mathrm{polyClass}(I)$, $\forall c$, $\exists N$, $\forall n\ge N$, $\descS(B)(n)\le (n+1)^{-c}$."
@@ -304,7 +305,7 @@ def paper_claim_bounded : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 547beb6d8487663f65f6d241cbcc3465871c1ed596f97d16f1e1ceb32987202a
+@sha256: f070550de812100959ad46771e297a35cb410d6e165d4b9ba17824ef2c7ae181
 @section: The audit theorems
 @quote: "For the constant family $I_n=(p,P)=(7,(2,0))$, $\neg\,\mathsf{A2}_I$."
 @quote: "For a family $I\colon\mathbb{N}\to\mathsf{CurveInstance}$: \emph{every $B\in\mathrm{polyClass}(I)$ has negligible description success}, $\mathsf{A2}_I:=\mathsf{MinDescHard}(\mathrm{polyClass}(I))$, i.e.\ $\forall B\in\mathrm{polyClass}(I)$, $\forall c$, $\exists N$, $\forall n\ge N$, $\descS(B)(n)\le (n+1)^{-c}$."
@@ -316,7 +317,7 @@ def paper_claim_seven : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 547beb6d8487663f65f6d241cbcc3465871c1ed596f97d16f1e1ceb32987202a
+@sha256: f070550de812100959ad46771e297a35cb410d6e165d4b9ba17824ef2c7ae181
 @section: Counting facts
 @quote: "Write $\mathsf{Bits}\,n=\mathrm{Fin}(2^n)$."
 @quote: "For every $M\colon\mathsf{Bits}\,s\to\mathsf{Bits}\,m$ the image of $M$ has at most $2^s$ elements."
@@ -326,7 +327,7 @@ def paper_claim_pigeon : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 547beb6d8487663f65f6d241cbcc3465871c1ed596f97d16f1e1ceb32987202a
+@sha256: f070550de812100959ad46771e297a35cb410d6e165d4b9ba17824ef2c7ae181
 @section: Counting facts
 @quote: "Write $\mathsf{Bits}\,n=\mathrm{Fin}(2^n)$."
 @quote: "For all $G\colon\mathsf{Bits}\,n\to\mathsf{Bits}\,m$ and all $f\colon\mathsf{Bits}\,m\to\mathsf{Bits}\,n$,"
@@ -339,7 +340,7 @@ def paper_claim_unifbound : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 547beb6d8487663f65f6d241cbcc3465871c1ed596f97d16f1e1ceb32987202a
+@sha256: f070550de812100959ad46771e297a35cb410d6e165d4b9ba17824ef2c7ae181
 @section: Counting facts
 @quote: "Write $\mathsf{Bits}\,n=\mathrm{Fin}(2^n)$."
 @quote: "Let $G\colon\mathsf{Bits}\,n\to\mathsf{Bits}\,m$, $f\colon\mathsf{Bits}\,m\to\mathsf{Bits}\,n$, and let $D(y):=[\,G(f(y))=y\,]$. If $\varepsilon\le\Pr_x[G(f(G(x)))=G(x)]$ with $x$ uniform on $\mathsf{Bits}\,n$, then"
@@ -355,7 +356,7 @@ def paper_claim_advantage : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 547beb6d8487663f65f6d241cbcc3465871c1ed596f97d16f1e1ceb32987202a
+@sha256: f070550de812100959ad46771e297a35cb410d6e165d4b9ba17824ef2c7ae181
 @section: Tape-level adequacy and the conditional reduction
 @quote: "Write $\mathsf{Bits}\,n=\mathrm{Fin}(2^n)$."
 @quote: "To speak about Turing machines one needs a link between maps on $\mathsf{Bits}\,n$ and functions on bit lists. A fixed-length codec and the notion ``\emph{the machine implements the bit map on codewords}'' are"
@@ -371,7 +372,7 @@ def paper_claim_adequacy : Prop :=
 open Computability Turing in
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 547beb6d8487663f65f6d241cbcc3465871c1ed596f97d16f1e1ceb32987202a
+@sha256: f070550de812100959ad46771e297a35cb410d6e165d4b9ba17824ef2c7ae181
 @section: Tape-level adequacy and the conditional reduction
 @quote: "Sequential composition of polynomial-time machines: if $f\colon\alpha\to\beta$ and $g\colon\beta\to\gamma$ are computed by polynomial-time \mlean{FinTM2} machines (for the given finite encodings), so is $g\circ f$."
 @quote: "The duplicate-and-compare gadget: if $h$ is computed by a polynomial-time machine, so is $w\mapsto[\,h(w)=w\,]$."
@@ -388,7 +389,7 @@ def paper_claim_distpoly : Prop :=
 open Computability Turing in
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 547beb6d8487663f65f6d241cbcc3465871c1ed596f97d16f1e1ceb32987202a
+@sha256: f070550de812100959ad46771e297a35cb410d6e165d4b9ba17824ef2c7ae181
 @section: Tape-level adequacy and the conditional reduction
 @quote: "Write $\mathsf{Bits}\,n=\mathrm{Fin}(2^n)$."
 @quote: "To speak about Turing machines one needs a link between maps on $\mathsf{Bits}\,n$ and functions on bit lists. A fixed-length codec and the notion ``\emph{the machine implements the bit map on codewords}'' are"
@@ -416,7 +417,7 @@ def paper_claim_fullred : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 547beb6d8487663f65f6d241cbcc3465871c1ed596f97d16f1e1ceb32987202a
+@sha256: f070550de812100959ad46771e297a35cb410d6e165d4b9ba17824ef2c7ae181
 @section: Blinding
 @quote: "For $y\in\langle P\rangle$ the map $r\mapsto y+rP$ from $\mathbb{Z}/N$ ($N=\operatorname{ord}P$) to $\langle P\rangle$ is a bijection, so a uniform blinding scalar $r$ yields a uniform element of $\langle P\rangle$ whose discrete logarithm is shifted by $r$."
 @quote: "For every instance $I$ and every $y\in\langle I.P\rangle\le\EC(\mathbb{F}_{p})$, the blinding map $r\mapsto y+rP$ is a bijection from $\mathbb{Z}/\operatorname{ord}P$ onto $\langle P\rangle$."
@@ -431,7 +432,7 @@ def paper_claim_blindbij : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 547beb6d8487663f65f6d241cbcc3465871c1ed596f97d16f1e1ceb32987202a
+@sha256: f070550de812100959ad46771e297a35cb410d6e165d4b9ba17824ef2c7ae181
 @section: Blinding
 @quote: "For $y\in\langle P\rangle$ the map $r\mapsto y+rP$ from $\mathbb{Z}/N$ ($N=\operatorname{ord}P$) to $\langle P\rangle$ is a bijection, so a uniform blinding scalar $r$ yields a uniform element of $\langle P\rangle$ whose discrete logarithm is shifted by $r$."
 @quote: "For every instance $I$ and all $y,z\in\langle I.P\rangle$ there is exactly one $r\in\mathbb{Z}/\operatorname{ord}P$ with $y+rP=z$."
@@ -444,7 +445,7 @@ def paper_claim_blinduni : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 547beb6d8487663f65f6d241cbcc3465871c1ed596f97d16f1e1ceb32987202a
+@sha256: f070550de812100959ad46771e297a35cb410d6e165d4b9ba17824ef2c7ae181
 @section: Generic-group collision counting only
 @quote: "Let $p$ be prime and $u\neq v$ in $\mathbb{F}_p\times\mathbb{F}_p$. Then $|\{s\in\mathbb{F}_p: u_1s+u_2=v_1s+v_2\}|\le1$."
 -/
@@ -454,7 +455,7 @@ def paper_claim_collpair : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 547beb6d8487663f65f6d241cbcc3465871c1ed596f97d16f1e1ceb32987202a
+@sha256: f070550de812100959ad46771e297a35cb410d6e165d4b9ba17824ef2c7ae181
 @section: Generic-group collision counting only
 @quote: "For every list $L$ of $q$ linear forms, the set of secrets on which two distinct forms of $L$ collide has at most $q(q-1)$ elements."
 -/
@@ -465,7 +466,7 @@ def paper_claim_badsec : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 547beb6d8487663f65f6d241cbcc3465871c1ed596f97d16f1e1ceb32987202a
+@sha256: f070550de812100959ad46771e297a35cb410d6e165d4b9ba17824ef2c7ae181
 @section: Generic-group collision counting only
 @quote: "If $0<p$ and $\tfrac12\le q(q-1)/p$ (as a real number), then $\sqrt{p/2}\le q$."
 -/
@@ -475,7 +476,7 @@ def paper_claim_sqrtq : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 547beb6d8487663f65f6d241cbcc3465871c1ed596f97d16f1e1ceb32987202a
+@sha256: f070550de812100959ad46771e297a35cb410d6e165d4b9ba17824ef2c7ae181
 @section: Generic-group collision counting only
 @quote: "If $0<p$, $2^n\le p$ and $\tfrac12\le q(q-1)/p$, then $2^{\lfloor n/2\rfloor-1}\le q$ (natural-number subtraction and division)."
 -/
@@ -485,7 +486,7 @@ def paper_claim_expq : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 547beb6d8487663f65f6d241cbcc3465871c1ed596f97d16f1e1ceb32987202a
+@sha256: f070550de812100959ad46771e297a35cb410d6e165d4b9ba17824ef2c7ae181
 @section: (A2) for blind adversaries
 @quote: "A sequence $\varepsilon\colon\mathbb{N}\to\mathbb{Q}$ is \emph{negligible} if for every $c\in\mathbb{N}$ there is $N$ with $\varepsilon(n)\le (n+1)^{-c}$ for all $n\ge N$."
 @quote: "Here \lean{OneWay C} says that every member of the class $C$ inverts the generator with negligible probability, and \lean{MinDescHard C} says that every member computes the minimal description with negligible probability. The abstract bridge (no machine model yet) is"
@@ -500,7 +501,7 @@ def paper_claim_blindhard : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 547beb6d8487663f65f6d241cbcc3465871c1ed596f97d16f1e1ceb32987202a
+@sha256: f070550de812100959ad46771e297a35cb410d6e165d4b9ba17824ef2c7ae181
 @section: (A2) for blind adversaries
 @quote: "Besides the audit of Section~\ref{sec:audit} (which shows (A2) is not trivially true), the file \file{Assumptions.lean} shows that (A2)-style hardness is satisfiable for a trivial class. The \emph{blind} adversaries are those whose output does not depend on the input point; \lean{SuperPoly} says the base-point orders grow faster than every polynomial."
 @quote: "The family \lean{cyclicFamily}, with $G_n=\mathbb{Z}/(n+1)^n$ and $P_n=1$, satisfies $\mathrm{SuperPoly}$."
@@ -528,7 +529,7 @@ end Paper
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 547beb6d8487663f65f6d241cbcc3465871c1ed596f97d16f1e1ceb32987202a
+@sha256: f070550de812100959ad46771e297a35cb410d6e165d4b9ba17824ef2c7ae181
 @section: Shoup's generic-group bound in Maurer's handle model
 @quote: "Let $p$ be prime and let $aX+b$ and $cX+d$ be distinct linear polynomials over $\mathbb{F}_p$, i.e.\ $(a,b)\neq(c,d)$. Then they agree at most at one point: if $ax+b=cx+d$ and $ay+b=cy+d$, then $x=y$."
 -/
@@ -538,7 +539,7 @@ def paper_claim_shoupa : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 547beb6d8487663f65f6d241cbcc3465871c1ed596f97d16f1e1ceb32987202a
+@sha256: f070550de812100959ad46771e297a35cb410d6e165d4b9ba17824ef2c7ae181
 @section: Shoup's generic-group bound in Maurer's handle model
 @quote: "Let $p$ be prime and let $L_1,\dots,L_m$ be linear polynomials over $\mathbb{F}_p$, not necessarily distinct. The set of $x\in\mathbb{F}_p$ with $L_i(x)=L_j(x)$ for some $i<j$ such that $L_i\neq L_j$ has at most $\binom m2$ elements."
 -/
@@ -549,7 +550,7 @@ def paper_claim_shoupb : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 547beb6d8487663f65f6d241cbcc3465871c1ed596f97d16f1e1ceb32987202a
+@sha256: f070550de812100959ad46771e297a35cb410d6e165d4b9ba17824ef2c7ae181
 @section: Shoup's generic-group bound in Maurer's handle model
 @quote: "Let $p$ be prime, $q\in\mathbb{N}$, and $L_1,\dots,L_{q+2}$ linear polynomials over $\mathbb{F}_p$. For $x$ uniform on $\mathbb{F}_p$, the probability that $L_i(x)=L_j(x)$ for some $i<j$ such that $L_i\neq L_j$ is at most $(q+2)^2/(2p)$."
 -/
@@ -560,7 +561,7 @@ def paper_claim_shoupc : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 547beb6d8487663f65f6d241cbcc3465871c1ed596f97d16f1e1ceb32987202a
+@sha256: f070550de812100959ad46771e297a35cb410d6e165d4b9ba17824ef2c7ae181
 @section: Shoup's generic-group bound in Maurer's handle model
 @quote: "Let $p$ be prime. For every deterministic generic algorithm that makes $q$ queries, and $x$ uniform on $\mathbb{F}_p$, the probability that the algorithm outputs $x$ is at most $\bigl(\binom{q+2}{2}+1\bigr)/p$."
 @quote: "The oracle keeps a table of elements of the additive group $\mathbb{F}_p$, initially $(1,x)$ for a secret $x$, and the algorithm is told whether $x=1$. A deterministic generic algorithm never sees table entries. At each of its $q$ steps it chooses, from the replies it has seen so far, handles $i,j$ and scalars $a,b$; the oracle appends $aT_i+bT_j$ (an out-of-range handle reads $0$) and replies, for every earlier entry, whether it equals the new one. At the end the algorithm outputs a guess computed from all the replies."
@@ -573,7 +574,7 @@ def paper_claim_shoupd : Prop :=
 
 /--
 @paper: paper/a2-formalization.tex
-@sha256: 547beb6d8487663f65f6d241cbcc3465871c1ed596f97d16f1e1ceb32987202a
+@sha256: f070550de812100959ad46771e297a35cb410d6e165d4b9ba17824ef2c7ae181
 @section: Shoup's generic-group bound in Maurer's handle model
 @quote: "Let $p$ be prime. For every deterministic generic algorithm that makes $q$ queries, and $x$ uniform on $\mathbb{F}_p$, the probability that the algorithm outputs $x$ is at most $(q+2)^2/(2p)$."
 @quote: "The oracle keeps a table of elements of the additive group $\mathbb{F}_p$, initially $(1,x)$ for a secret $x$, and the algorithm is told whether $x=1$. A deterministic generic algorithm never sees table entries. At each of its $q$ steps it chooses, from the replies it has seen so far, handles $i,j$ and scalars $a,b$; the oracle appends $aT_i+bT_j$ (an out-of-range handle reads $0$) and replies, for every earlier entry, whether it equals the new one. At the end the algorithm outputs a guess computed from all the replies."
@@ -582,6 +583,127 @@ def paper_claim_shoupdsq : Prop :=
   ∀ (p : ℕ) [Fact p.Prime] (Q : List (List Bool) → ℕ × ℕ × ZMod p × ZMod p)
     (G : List (List Bool) → ZMod p) (q : ℕ),
     ({x : ZMod p | G (Paper.ggmRun Q x q).2 = x}.ncard : ℝ) / p ≤ ((q : ℝ) + 2) ^ 2 / (2 * p)
+
+namespace Paper
+
+/-- The real table of the randomized game on secret `x` after the moves `ms` (newest first). -/
+def rgReal {p : ℕ} {M : Type} (Qm : M → ℕ × ℕ × ZMod p × ZMod p) (x : ZMod p) :
+    List M → List (ZMod p) × List (List Bool)
+  | [] => ([1, x], [[], [decide (1 = x)]])
+  | m :: ms =>
+    let s := rgReal Qm x ms
+    let c := Qm m
+    let v := c.2.2.1 * s.1.getD c.1 0 + c.2.2.2 * s.1.getD c.2.1 0
+    (s.1 ++ [v], s.2 ++ [s.1.map (fun u => decide (u = v))])
+
+/-- The simulated table of linear polynomials `(a, b) = aX + b`, starting from `1 = (0, 1)` and
+`X = (1, 0)`, after the moves `ms` (newest first). -/
+def rgSim {p : ℕ} {M : Type} (Qm : M → ℕ × ℕ × ZMod p × ZMod p) :
+    List M → List (ZMod p × ZMod p) × List (List Bool)
+  | [] => ([(0, 1), (1, 0)], [[], [decide (((0 : ZMod p), (1 : ZMod p)) = (1, 0))]])
+  | m :: ms =>
+    let s := rgSim Qm ms
+    let c := Qm m
+    let u := s.1.getD c.1 (0, 0)
+    let w := s.1.getD c.2.1 (0, 0)
+    let v := (c.2.2.1 * u.1 + c.2.2.2 * w.1, c.2.2.1 * u.2 + c.2.2.2 * w.2)
+    (s.1 ++ [v], s.2 ++ [s.1.map (fun t => decide (t = v))])
+
+/-- `k` moves, each drawn from `St` given the past moves and the replies `view` shows. -/
+noncomputable def rgPlay {p : ℕ} {M : Type} (St : List M → List (List Bool) → PMF M)
+    (view : List M → List (List Bool)) : ℕ → PMF (List M)
+  | 0 => PMF.pure []
+  | k + 1 => (rgPlay (p := p) St view k).bind fun ms =>
+      (St ms (view ms)).bind fun m => PMF.pure (m :: ms)
+
+/-- The real game: uniform secret, `q` moves against the real table, final guess. -/
+noncomputable def realG {p : ℕ} [Fact p.Prime] {M : Type} (St : List M → List (List Bool) → PMF M)
+    (Qm : M → ℕ × ℕ × ZMod p × ZMod p) (Gs : List M → List (List Bool) → PMF (ZMod p)) (q : ℕ) :
+    PMF ((List M × ZMod p) × ZMod p) :=
+  (PMF.uniformOfFintype (ZMod p)).bind fun x =>
+    (rgPlay (p := p) St (fun ms => (rgReal Qm x ms).2) q).bind fun ms =>
+      (Gs ms (rgReal Qm x ms).2).bind fun g => PMF.pure ((ms, g), x)
+
+/-- The ideal game: `q` moves against the simulated table, final guess, then an independent
+uniform secret. -/
+noncomputable def idealG {p : ℕ} [Fact p.Prime] {M : Type} (St : List M → List (List Bool) → PMF M)
+    (Qm : M → ℕ × ℕ × ZMod p × ZMod p) (Gs : List M → List (List Bool) → PMF (ZMod p)) (q : ℕ) :
+    PMF ((List M × ZMod p) × ZMod p) :=
+  (rgPlay (p := p) St (fun ms => (rgSim Qm ms).2) q).bind fun ms =>
+    (Gs ms (rgSim Qm ms).2).bind fun g =>
+      (PMF.uniformOfFintype (ZMod p)).bind fun x => PMF.pure ((ms, g), x)
+
+end Paper
+
+/--
+@paper: paper/a2-formalization.tex
+@sha256: f070550de812100959ad46771e297a35cb410d6e165d4b9ba17824ef2c7ae181
+@section: Randomized adaptive generic algorithms in the PMF monad
+@quote: "Let $p$ be prime and $q\in\mathbb{N}$. Let $\mu$ be any probability distribution on finite sets of linear polynomials over $\mathbb{F}_p$ whose support consists of sets of at most $q+2$ polynomials. If $T$ is drawn from $\mu$ and $x$ is uniform on $\mathbb{F}_p$ and independent of $T$, the probability that two distinct members of $T$ agree at $x$ is at most $\binom{q+2}{2}/p$."
+-/
+def paper_claim_shouppmf : Prop :=
+  ∀ (p : ℕ) [Fact p.Prime] (μ : PMF (Finset (ZMod p × ZMod p))) (q : ℕ),
+    (∀ T ∈ μ.support, T.card ≤ q + 2) →
+    ((μ.bind fun T => (PMF.uniformOfFintype (ZMod p)).bind fun x => PMF.pure (T, x)).toOuterMeasure
+      {z | ∃ u ∈ z.1, ∃ w ∈ z.1, u ≠ w ∧ u.1 * z.2 + u.2 = w.1 * z.2 + w.2}).toReal ≤
+      ((q + 2).choose 2 : ℝ) / p
+
+/--
+@paper: paper/a2-formalization.tex
+@sha256: f070550de812100959ad46771e297a35cb410d6e165d4b9ba17824ef2c7ae181
+@section: Randomized adaptive generic algorithms in the PMF monad
+@quote: "Let $p$ be prime and $q\in\mathbb{N}$. Let $\mu$ be any probability distribution on finite sets of linear polynomials over $\mathbb{F}_p$ whose support consists of sets of at most $q+2$ polynomials. If $T$ is drawn from $\mu$ and $x$ is uniform on $\mathbb{F}_p$ and independent of $T$, the probability that two distinct members of $T$ agree at $x$ is at most $(q+2)^2/(2p)$."
+-/
+def paper_claim_shouppmfsq : Prop :=
+  ∀ (p : ℕ) [Fact p.Prime] (μ : PMF (Finset (ZMod p × ZMod p))) (q : ℕ),
+    (∀ T ∈ μ.support, T.card ≤ q + 2) →
+    ((μ.bind fun T => (PMF.uniformOfFintype (ZMod p)).bind fun x => PMF.pure (T, x)).toOuterMeasure
+      {z | ∃ u ∈ z.1, ∃ w ∈ z.1, u ≠ w ∧ u.1 * z.2 + u.2 = w.1 * z.2 + w.2}).toReal ≤
+      ((q : ℝ) + 2) ^ 2 / (2 * p)
+
+/--
+@paper: paper/a2-formalization.tex
+@sha256: f070550de812100959ad46771e297a35cb410d6e165d4b9ba17824ef2c7ae181
+@section: Randomized adaptive generic algorithms in the PMF monad
+@quote: "Let $p$ be prime. For every randomized generic algorithm making $q$ queries and every event $E$ on the moves, the guess and the secret, the probabilities of $E$ in the real and in the ideal game differ by at most the probability, in the ideal game, that two distinct polynomials of the simulated table agree at $x$."
+@quote: "A randomized generic algorithm with moves in a set $M$ consists of a kernel that, from its own past moves and all oracle replies so far, gives a probability distribution over its next move; a map assigning to each move a query $(i,j,a,b)$; and a kernel that, from all moves and replies, gives a probability distribution over its final guess in $\mathbb{F}_p$. In the real game the secret $x$ is uniform on $\mathbb{F}_p$, the oracle table starts as $(1,x)$, each move's query appends $aT_i+bT_j$ (an out-of-range handle reads $0$) and the algorithm is told, for every earlier entry, whether it equals the new one; the game returns the moves, the guess and $x$. In the ideal game the same algorithm runs against the table of linear polynomials, starting from $(1,X)$, and the secret $x$ is drawn uniformly and independently of the run."
+-/
+def paper_claim_shoupdist : Prop :=
+  ∀ (p : ℕ) [Fact p.Prime] (M : Type) (St : List M → List (List Bool) → PMF M)
+    (Qm : M → ℕ × ℕ × ZMod p × ZMod p) (Gs : List M → List (List Bool) → PMF (ZMod p)) (q : ℕ)
+    (E : Set ((List M × ZMod p) × ZMod p)),
+    |((Paper.realG St Qm Gs q).toOuterMeasure E).toReal -
+        ((Paper.idealG St Qm Gs q).toOuterMeasure E).toReal| ≤
+      ((Paper.idealG St Qm Gs q).toOuterMeasure
+        {z | ∃ u ∈ (Paper.rgSim Qm z.1.1).1, ∃ w ∈ (Paper.rgSim Qm z.1.1).1,
+          u ≠ w ∧ u.1 * z.2 + u.2 = w.1 * z.2 + w.2}).toReal
+
+/--
+@paper: paper/a2-formalization.tex
+@sha256: f070550de812100959ad46771e297a35cb410d6e165d4b9ba17824ef2c7ae181
+@section: Randomized adaptive generic algorithms in the PMF monad
+@quote: "Let $p$ be prime. For every randomized generic algorithm making $q$ queries and every event $E$ on the moves, the guess and the secret, the probabilities of $E$ in the real and in the ideal game differ by at most $(q+2)^2/(2p)$."
+@quote: "A randomized generic algorithm with moves in a set $M$ consists of a kernel that, from its own past moves and all oracle replies so far, gives a probability distribution over its next move; a map assigning to each move a query $(i,j,a,b)$; and a kernel that, from all moves and replies, gives a probability distribution over its final guess in $\mathbb{F}_p$. In the real game the secret $x$ is uniform on $\mathbb{F}_p$, the oracle table starts as $(1,x)$, each move's query appends $aT_i+bT_j$ (an out-of-range handle reads $0$) and the algorithm is told, for every earlier entry, whether it equals the new one; the game returns the moves, the guess and $x$. In the ideal game the same algorithm runs against the table of linear polynomials, starting from $(1,X)$, and the secret $x$ is drawn uniformly and independently of the run."
+-/
+def paper_claim_shoupadv : Prop :=
+  ∀ (p : ℕ) [Fact p.Prime] (M : Type) (St : List M → List (List Bool) → PMF M)
+    (Qm : M → ℕ × ℕ × ZMod p × ZMod p) (Gs : List M → List (List Bool) → PMF (ZMod p)) (q : ℕ)
+    (E : Set ((List M × ZMod p) × ZMod p)),
+    |((Paper.realG St Qm Gs q).toOuterMeasure E).toReal -
+        ((Paper.idealG St Qm Gs q).toOuterMeasure E).toReal| ≤ ((q : ℝ) + 2) ^ 2 / (2 * p)
+
+/--
+@paper: paper/a2-formalization.tex
+@sha256: f070550de812100959ad46771e297a35cb410d6e165d4b9ba17824ef2c7ae181
+@section: Randomized adaptive generic algorithms in the PMF monad
+@quote: "Let $p$ be prime. For every randomized generic algorithm making $q$ queries, the probability in the real game that its guess equals the secret $x$ is at most $(q+2)^2/(2p)$."
+@quote: "A randomized generic algorithm with moves in a set $M$ consists of a kernel that, from its own past moves and all oracle replies so far, gives a probability distribution over its next move; a map assigning to each move a query $(i,j,a,b)$; and a kernel that, from all moves and replies, gives a probability distribution over its final guess in $\mathbb{F}_p$. In the real game the secret $x$ is uniform on $\mathbb{F}_p$, the oracle table starts as $(1,x)$, each move's query appends $aT_i+bT_j$ (an out-of-range handle reads $0$) and the algorithm is told, for every earlier entry, whether it equals the new one; the game returns the moves, the guess and $x$. In the ideal game the same algorithm runs against the table of linear polynomials, starting from $(1,X)$, and the secret $x$ is drawn uniformly and independently of the run."
+-/
+def paper_claim_shouprsq : Prop :=
+  ∀ (p : ℕ) [Fact p.Prime] (M : Type) (St : List M → List (List Bool) → PMF M)
+    (Qm : M → ℕ × ℕ × ZMod p × ZMod p) (Gs : List M → List (List Bool) → PMF (ZMod p)) (q : ℕ),
+    ((Paper.realG St Qm Gs q).toOuterMeasure {z | z.1.2 = z.2}).toReal ≤
+      ((q : ℝ) + 2) ^ 2 / (2 * p)
 
 -- END PAPER TRANSCRIPTION
 
@@ -1530,6 +1652,168 @@ theorem prob_dlog_success_le_sq_locked : paper_claim_shoupdsq :=
   (intended_correspondence_shoupdsq).mp @EllipticCurve_y2_x3_x2_12.A2Follow.Shoup.prob_dlog_success_le_sq
 
 end Shoup
+
+section ShoupPMF
+
+open EllipticCurve_y2_x3_x2_12.A2Follow EllipticCurve_y2_x3_x2_12.A2Follow.Shoup
+
+/-- Bridge: the repository's real table is the paper's. -/
+theorem shoup_rgReal_eq (p : ℕ) [Fact p.Prime] {M : Type} (A : Shoup.RandGenericAlg p M) (x : ZMod p)
+    (ms : List M) : Shoup.realTab A x ms = Paper.rgReal A.query x ms := by
+  induction ms with
+  | nil => simp [Shoup.realTab, Shoup.tab, Shoup.push, Shoup.answer, Paper.rgReal]
+  | cons m ms ih =>
+    simp only [Shoup.realTab] at ih ⊢
+    simp only [Shoup.tab, Shoup.push, Shoup.answer, Paper.rgReal, ih]
+
+/-- Bridge: the repository's simulated table is the paper's. -/
+theorem shoup_rgSim_eq (p : ℕ) [Fact p.Prime] {M : Type} (A : Shoup.RandGenericAlg p M) (ms : List M) :
+    Shoup.simTab A ms = Paper.rgSim A.query ms := by
+  induction ms with
+  | nil => simp [Shoup.simTab, Shoup.tab, Shoup.push, Shoup.answer, Paper.rgSim]
+  | cons m ms ih =>
+    simp only [Shoup.simTab] at ih ⊢
+    simp only [Shoup.tab, Shoup.push, Shoup.answer, Paper.rgSim, ih]
+
+theorem shoup_play_eq (p : ℕ) [Fact p.Prime] {M : Type} (A : Shoup.RandGenericAlg p M)
+    (view : List M → List (List Bool)) (k : ℕ) :
+    Shoup.play A view k = Paper.rgPlay (p := p) A.step view k := by
+  induction k with
+  | zero => rfl
+  | succ k ih => simp only [Shoup.play, Paper.rgPlay, ih]
+
+/-- Bridge: the repository's real game is the paper's. -/
+theorem shoup_realGame_eq (p : ℕ) [Fact p.Prime] {M : Type} (A : Shoup.RandGenericAlg p M)
+    (q : ℕ) : Shoup.realGame A q = Paper.realG A.step A.query A.guess q := by
+  simp only [Shoup.realGame, Shoup.outcome, Paper.realG, shoup_play_eq, shoup_rgReal_eq,
+    PMF.bind_bind, PMF.pure_bind]
+
+/-- Bridge: the repository's ideal game is the paper's. -/
+theorem shoup_idealGame_eq (p : ℕ) [Fact p.Prime] {M : Type} (A : Shoup.RandGenericAlg p M)
+    (q : ℕ) : Shoup.idealGame A q = Paper.idealG A.step A.query A.guess q := by
+  simp only [Shoup.idealGame, Shoup.withSecret, Shoup.outcome, Paper.idealG, shoup_play_eq,
+    shoup_rgSim_eq, PMF.bind_bind, PMF.pure_bind]
+
+theorem shoup_bad_eq (p : ℕ) [Fact p.Prime] {M : Type} (A : Shoup.RandGenericAlg p M) :
+    Shoup.Bad A = {z : (List M × ZMod p) × ZMod p | ∃ u ∈ (Paper.rgSim A.query z.1.1).1,
+      ∃ w ∈ (Paper.rgSim A.query z.1.1).1, u ≠ w ∧ u.1 * z.2 + u.2 = w.1 * z.2 + w.2} := by
+  ext z
+  simp only [Shoup.Bad, Set.mem_setOf_eq, shoup_rgSim_eq, Shoup.ev]
+
+theorem shoup_pmf_set_eq (p : ℕ) [Fact p.Prime] :
+    {z : Finset (ZMod p × ZMod p) × ZMod p | ∃ u ∈ z.1, ∃ w ∈ z.1, u ≠ w ∧
+      Shoup.ev z.2 u = Shoup.ev z.2 w} =
+    {z | ∃ u ∈ z.1, ∃ w ∈ z.1, u ≠ w ∧ u.1 * z.2 + u.2 = w.1 * z.2 + w.2} := by
+  ext z
+  simp only [Set.mem_setOf_eq, Shoup.ev]
+
+theorem shoup_withSecret_eq (p : ℕ) [Fact p.Prime] (μ : PMF (Finset (ZMod p × ZMod p))) :
+    (Shoup.withSecret μ : PMF (Finset (ZMod p × ZMod p) × ZMod p)) =
+      μ.bind fun T => (PMF.uniformOfFintype (ZMod p)).bind fun x => PMF.pure (T, x) := by
+  simp only [Shoup.withSecret]
+
+/-- Repository statement of `prob_collision_pmf_le`. -/
+def formal_claim_shouppmf : Prop :=
+  ∀ (p : ℕ) [Fact p.Prime] (μ : PMF (Finset (ZMod p × ZMod p))) (q : ℕ),
+    (∀ T ∈ μ.support, T.card ≤ q + 2) →
+    ((Shoup.withSecret μ).toOuterMeasure
+      {z | ∃ u ∈ z.1, ∃ w ∈ z.1, u ≠ w ∧ Shoup.ev z.2 u = Shoup.ev z.2 w}).toReal ≤
+      ((q + 2).choose 2 : ℝ) / p
+
+theorem intended_correspondence_shouppmf : formal_claim_shouppmf ↔ paper_claim_shouppmf := by
+  unfold formal_claim_shouppmf paper_claim_shouppmf
+  constructor
+  · intro h p _ μ q hμ
+    have := h p μ q hμ
+    rwa [shoup_pmf_set_eq, shoup_withSecret_eq] at this
+  · intro h p _ μ q hμ
+    rw [shoup_pmf_set_eq, shoup_withSecret_eq]
+    exact h p μ q hμ
+
+theorem prob_collision_pmf_le_locked : paper_claim_shouppmf :=
+  (intended_correspondence_shouppmf).mp @EllipticCurve_y2_x3_x2_12.A2Follow.Shoup.prob_collision_pmf_le
+
+/-- Repository statement of `prob_collision_pmf_le_sq`. -/
+def formal_claim_shouppmfsq : Prop :=
+  ∀ (p : ℕ) [Fact p.Prime] (μ : PMF (Finset (ZMod p × ZMod p))) (q : ℕ),
+    (∀ T ∈ μ.support, T.card ≤ q + 2) →
+    ((Shoup.withSecret μ).toOuterMeasure
+      {z | ∃ u ∈ z.1, ∃ w ∈ z.1, u ≠ w ∧ Shoup.ev z.2 u = Shoup.ev z.2 w}).toReal ≤
+      ((q : ℝ) + 2) ^ 2 / (2 * p)
+
+theorem intended_correspondence_shouppmfsq : formal_claim_shouppmfsq ↔ paper_claim_shouppmfsq := by
+  unfold formal_claim_shouppmfsq paper_claim_shouppmfsq
+  constructor
+  · intro h p _ μ q hμ
+    have := h p μ q hμ
+    rwa [shoup_pmf_set_eq, shoup_withSecret_eq] at this
+  · intro h p _ μ q hμ
+    rw [shoup_pmf_set_eq, shoup_withSecret_eq]
+    exact h p μ q hμ
+
+theorem prob_collision_pmf_le_sq_locked : paper_claim_shouppmfsq :=
+  (intended_correspondence_shouppmfsq).mp @EllipticCurve_y2_x3_x2_12.A2Follow.Shoup.prob_collision_pmf_le_sq
+
+/-- Repository statement of `real_ideal_dist_le_bad`. -/
+def formal_claim_shoupdist : Prop :=
+  ∀ (p : ℕ) [Fact p.Prime] (M : Type) (A : Shoup.RandGenericAlg p M) (q : ℕ)
+    (E : Set ((List M × ZMod p) × ZMod p)),
+    |((Shoup.realGame A q).toOuterMeasure E).toReal -
+        ((Shoup.idealGame A q).toOuterMeasure E).toReal| ≤
+      ((Shoup.idealGame A q).toOuterMeasure (Shoup.Bad A)).toReal
+
+theorem intended_correspondence_shoupdist : formal_claim_shoupdist ↔ paper_claim_shoupdist := by
+  unfold formal_claim_shoupdist paper_claim_shoupdist
+  constructor
+  · intro h p _ M St Qm Gs q E
+    have := h p M ⟨St, Qm, Gs⟩ q E
+    rwa [shoup_realGame_eq, shoup_idealGame_eq, shoup_bad_eq] at this
+  · intro h p _ M A q E
+    rw [shoup_realGame_eq, shoup_idealGame_eq, shoup_bad_eq]
+    exact h p M A.step A.query A.guess q E
+
+theorem real_ideal_dist_le_bad_locked : paper_claim_shoupdist :=
+  (intended_correspondence_shoupdist).mp @EllipticCurve_y2_x3_x2_12.A2Follow.Shoup.real_ideal_dist_le_bad
+
+/-- Repository statement of `real_ideal_advantage_le`. -/
+def formal_claim_shoupadv : Prop :=
+  ∀ (p : ℕ) [Fact p.Prime] (M : Type) (A : Shoup.RandGenericAlg p M) (q : ℕ)
+    (E : Set ((List M × ZMod p) × ZMod p)),
+    |((Shoup.realGame A q).toOuterMeasure E).toReal -
+        ((Shoup.idealGame A q).toOuterMeasure E).toReal| ≤ ((q : ℝ) + 2) ^ 2 / (2 * p)
+
+theorem intended_correspondence_shoupadv : formal_claim_shoupadv ↔ paper_claim_shoupadv := by
+  unfold formal_claim_shoupadv paper_claim_shoupadv
+  constructor
+  · intro h p _ M St Qm Gs q E
+    have := h p M ⟨St, Qm, Gs⟩ q E
+    rwa [shoup_realGame_eq, shoup_idealGame_eq] at this
+  · intro h p _ M A q E
+    rw [shoup_realGame_eq, shoup_idealGame_eq]
+    exact h p M A.step A.query A.guess q E
+
+theorem real_ideal_advantage_le_locked : paper_claim_shoupadv :=
+  (intended_correspondence_shoupadv).mp @EllipticCurve_y2_x3_x2_12.A2Follow.Shoup.real_ideal_advantage_le
+
+/-- Repository statement of `prob_rand_dlog_success_le_sq`. -/
+def formal_claim_shouprsq : Prop :=
+  ∀ (p : ℕ) [Fact p.Prime] (M : Type) (A : Shoup.RandGenericAlg p M) (q : ℕ),
+    ((Shoup.realGame A q).toOuterMeasure {z | z.1.2 = z.2}).toReal ≤ ((q : ℝ) + 2) ^ 2 / (2 * p)
+
+theorem intended_correspondence_shouprsq : formal_claim_shouprsq ↔ paper_claim_shouprsq := by
+  unfold formal_claim_shouprsq paper_claim_shouprsq
+  constructor
+  · intro h p _ M St Qm Gs q
+    have := h p M ⟨St, Qm, Gs⟩ q
+    rwa [shoup_realGame_eq] at this
+  · intro h p _ M A q
+    rw [shoup_realGame_eq]
+    exact h p M A.step A.query A.guess q
+
+theorem prob_rand_dlog_success_le_sq_locked : paper_claim_shouprsq :=
+  (intended_correspondence_shouprsq).mp @EllipticCurve_y2_x3_x2_12.A2Follow.Shoup.prob_rand_dlog_success_le_sq
+
+end ShoupPMF
 
 /-- Repository statement of `minDescHard_blindAdv`. -/
 def formal_claim_blindhard : Prop :=

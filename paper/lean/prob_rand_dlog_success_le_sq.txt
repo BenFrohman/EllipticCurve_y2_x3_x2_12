@@ -1,0 +1,2 @@
+theorem prob_rand_dlog_success_le_sq {M : Type} (A : RandGenericAlg p M) (q : ℕ) :
+    ((realGame A q).toOuterMeasure {z | z.1.2 = z.2}).toReal ≤ ((q : ℝ) + 2) ^ 2 / (2 * p)
