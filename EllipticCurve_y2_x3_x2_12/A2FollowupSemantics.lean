@@ -144,7 +144,7 @@ end Paper
 
 /--
 @paper: paper/a2-followup.tex
-@sha256: 11a38a5f70995b4991ca1b8f108c9d58d04a02ee7cb750dee8298fb00d6eca91
+@sha256: c178020cdc35d6decf00670d99bee118241af278dbfc06ce443ddf5a3e89f513
 @section: The full chain
 @quote: "Let $p$ be prime. For every randomized generic algorithm making $q$ queries, if the real-game probability that its guess equals the secret is at least $\varepsilon>0$, then $q+2\ge\sqrt{2p\varepsilon}$. In particular, success $\ge1/2$ forces $q+2\ge\sqrt{p}$ (\lean{queries\_ge\_sqrt\_p\_of\_half})."
 -/
@@ -157,7 +157,7 @@ def paper_claim_sqrt : Prop :=
 
 /--
 @paper: paper/a2-followup.tex
-@sha256: 11a38a5f70995b4991ca1b8f108c9d58d04a02ee7cb750dee8298fb00d6eca91
+@sha256: c178020cdc35d6decf00670d99bee118241af278dbfc06ce443ddf5a3e89f513
 @section: The full chain
 @quote: "If every samplable family admits a polynomial-time adversary with inversion success identically $1$, then $\mathsf{A2}_{\mathrm{faithful}}$ is false."
 -/
@@ -166,7 +166,7 @@ def paper_claim_notA2 : Prop :=
 
 /--
 @paper: paper/a2-followup.tex
-@sha256: 11a38a5f70995b4991ca1b8f108c9d58d04a02ee7cb750dee8298fb00d6eca91
+@sha256: c178020cdc35d6decf00670d99bee118241af278dbfc06ce443ddf5a3e89f513
 @section: The full chain
 @quote: "Under the named hypothesis \lean{Hyp\_PeqNP\_implies\_perfect\_dlog} (if $\Pclass=\NPclass$, then every samplable family admits a perfect polynomial-time discrete-log inverter as a \mlean{FinTM2}), one has $\mathsf{A2}_{\mathrm{faithful}}\Rightarrow\Pclass\neq\NPclass$."
 -/

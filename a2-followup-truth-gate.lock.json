@@ -14,11 +14,11 @@
   ],
   "paper": {
     "path": "paper/a2-followup.tex",
-    "sha256": "11a38a5f70995b4991ca1b8f108c9d58d04a02ee7cb750dee8298fb00d6eca91",
+    "sha256": "c178020cdc35d6decf00670d99bee118241af278dbfc06ce443ddf5a3e89f513",
     "section": "The full chain (see each entry's @section)"
   },
   "openHypothesis": "A2_faithful / Paper.open_hypothesis is open; PneNP is not proved",
-  "transcriptionRegionSha256": "411b5e5620aeaf656a8b6c58b82b13f93f119e1fa133825749ffd091bf8e1193",
+  "transcriptionRegionSha256": "7df337ce96c931fd07c4134d2151c176fcf8b942a6b198c26ff247e78f60eecc",
   "entries": [
     {
       "id": "sqrt",

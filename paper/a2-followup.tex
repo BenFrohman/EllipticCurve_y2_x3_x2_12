@@ -87,9 +87,9 @@ Let $p$ be prime. For every randomized generic algorithm making $q$ queries, if 
 Classically, baby-step giant-step and Pollard rho match $\Theta(\sqrt{p})$; that matching upper bound is cited, not formalized. ``Tight'' is therefore a classical remark, not a kernel claim.
 
 \subsection*{(3) Generic $\Rightarrow$ all algorithms --- open (Conjecture A2)}
-\begin{conjecture}[A2, asymptotic]\label{conj:a2}
+\begin{conj}[A2, asymptotic]\label{conj:a2}
 There exists a polynomial-time samplable family $I\colon\mathbb{N}\to\mathsf{CurveInstance}$ of good reduction primes and base points on $E\colon y^2=x^3+x^2-12$ such that every polynomial-time \mlean{FinTM2} adversary has negligible inversion success on $k\mapsto kP_n$. In Lean: $\mathsf{A2}_{\mathrm{faithful}}$.
-\end{conjecture}
+\end{conj}
 \textbf{This conjecture is unproved.} The Shoup bound does not imply it: a Turing machine may read the bit encoding of curve points (index calculus does exactly that in other groups). No theorem of this repository derives $\mathsf{A2}_{\mathrm{faithful}}$ from the generic bound. Step~3 is the only gap in the chain.
 
 \subsection*{(4) A2 $\Rightarrow$ $\Pclass\neq\NPclass$ --- proved under a named hypothesis}
