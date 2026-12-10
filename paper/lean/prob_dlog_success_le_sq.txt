@@ -1,0 +1,3 @@
+theorem prob_dlog_success_le_sq (A : GenericAlg p) (q : ℕ) :
+    ((PMF.uniformOfFintype (ZMod p)).toOuterMeasure {x | output A x q = x}).toReal ≤
+      ((q : ℝ) + 2) ^ 2 / (2 * p)

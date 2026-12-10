@@ -1,0 +1,8 @@
+def run {α : Type*} [DecidableEq α] (A : GenericAlg p) (comb : ZMod p → ZMod p → α → α → α)
+    (d g h : α) : ℕ → List α × List (List Bool)
+  | 0 => push (push ([], []) g) h
+  | k + 1 =>
+    push (run A comb d g h k)
+      (comb (A.query (run A comb d g h k).2).2.2.1 (A.query (run A comb d g h k).2).2.2.2
+        ((run A comb d g h k).1.getD (A.query (run A comb d g h k).2).1 d)
+        ((run A comb d g h k).1.getD (A.query (run A comb d g h k).2).2.1 d))

@@ -62,3 +62,13 @@ Every locked repository theorem and every public `_locked` theorem is printed; t
 #print axioms EllipticCurve_y2_x3_x2_12.A2Semantics.minDescHard_blindAdv_locked
 #print axioms EllipticCurve_y2_x3_x2_12.LiuPass.superPoly_cyclicFamily
 #print axioms EllipticCurve_y2_x3_x2_12.A2Semantics.superPoly_cyclicFamily_locked
+#print axioms EllipticCurve_y2_x3_x2_12.A2Follow.Shoup.linear_forms_agree_le_one
+#print axioms EllipticCurve_y2_x3_x2_12.A2Semantics.linear_forms_agree_le_one_locked
+#print axioms EllipticCurve_y2_x3_x2_12.A2Follow.Shoup.card_collisionSecrets_le
+#print axioms EllipticCurve_y2_x3_x2_12.A2Semantics.card_collisionSecrets_le_locked
+#print axioms EllipticCurve_y2_x3_x2_12.A2Follow.Shoup.prob_collision_le_sq
+#print axioms EllipticCurve_y2_x3_x2_12.A2Semantics.prob_collision_le_sq_locked
+#print axioms EllipticCurve_y2_x3_x2_12.A2Follow.Shoup.prob_dlog_success_le
+#print axioms EllipticCurve_y2_x3_x2_12.A2Semantics.prob_dlog_success_le_locked
+#print axioms EllipticCurve_y2_x3_x2_12.A2Follow.Shoup.prob_dlog_success_le_sq
+#print axioms EllipticCurve_y2_x3_x2_12.A2Semantics.prob_dlog_success_le_sq_locked

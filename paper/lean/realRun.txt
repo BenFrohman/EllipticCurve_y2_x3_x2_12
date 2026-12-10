@@ -1,0 +1,2 @@
+def realRun (A : GenericAlg p) (x : ZMod p) (q : ℕ) : List (ZMod p) × List (List Bool) :=
+  run A (fun a b u v => a * u + b * v) 0 1 x q

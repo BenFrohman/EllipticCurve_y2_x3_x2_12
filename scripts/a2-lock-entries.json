@@ -236,5 +236,52 @@
    "Besides the audit of Section~\\ref{sec:audit} (which shows (A2) is not trivially true), the file \\file{Assumptions.lean} shows that (A2)-style hardness is satisfiable for a trivial class. The \\emph{blind} adversaries are those whose output does not depend on the input point; \\lean{SuperPoly} says the base-point orders grow faster than every polynomial.",
    "The family \\lean{cyclicFamily}, with $G_n=\\mathbb{Z}/(n+1)^n$ and $P_n=1$, satisfies $\\mathrm{SuperPoly}$."
   ]
+ },
+ {
+  "id": "shoupa",
+  "name": "linear_forms_agree_le_one",
+  "lean": "EllipticCurve_y2_x3_x2_12.A2Follow.Shoup.linear_forms_agree_le_one",
+  "quotes": [
+   "Let $p$ be prime and let $aX+b$ and $cX+d$ be distinct linear polynomials over $\\mathbb{F}_p$, i.e.\\ $(a,b)\\neq(c,d)$. Then they agree at most at one point: if $ax+b=cx+d$ and $ay+b=cy+d$, then $x=y$."
+  ],
+  "approval": "PENDING AUTHOR APPROVAL"
+ },
+ {
+  "id": "shoupb",
+  "name": "card_collisionSecrets_le",
+  "lean": "EllipticCurve_y2_x3_x2_12.A2Follow.Shoup.card_collisionSecrets_le",
+  "quotes": [
+   "Let $p$ be prime and let $L_1,\\dots,L_m$ be linear polynomials over $\\mathbb{F}_p$, not necessarily distinct. The set of $x\\in\\mathbb{F}_p$ with $L_i(x)=L_j(x)$ for some $i<j$ such that $L_i\\neq L_j$ has at most $\\binom m2$ elements."
+  ],
+  "approval": "PENDING AUTHOR APPROVAL"
+ },
+ {
+  "id": "shoupc",
+  "name": "prob_collision_le_sq",
+  "lean": "EllipticCurve_y2_x3_x2_12.A2Follow.Shoup.prob_collision_le_sq",
+  "quotes": [
+   "Let $p$ be prime, $q\\in\\mathbb{N}$, and $L_1,\\dots,L_{q+2}$ linear polynomials over $\\mathbb{F}_p$. For $x$ uniform on $\\mathbb{F}_p$, the probability that $L_i(x)=L_j(x)$ for some $i<j$ such that $L_i\\neq L_j$ is at most $(q+2)^2/(2p)$."
+  ],
+  "approval": "PENDING AUTHOR APPROVAL"
+ },
+ {
+  "id": "shoupd",
+  "name": "prob_dlog_success_le",
+  "lean": "EllipticCurve_y2_x3_x2_12.A2Follow.Shoup.prob_dlog_success_le",
+  "quotes": [
+   "Let $p$ be prime. For every deterministic generic algorithm that makes $q$ queries, and $x$ uniform on $\\mathbb{F}_p$, the probability that the algorithm outputs $x$ is at most $\\bigl(\\binom{q+2}{2}+1\\bigr)/p$.",
+   "The oracle keeps a table of elements of the additive group $\\mathbb{F}_p$, initially $(1,x)$ for a secret $x$, and the algorithm is told whether $x=1$. A deterministic generic algorithm never sees table entries. At each of its $q$ steps it chooses, from the replies it has seen so far, handles $i,j$ and scalars $a,b$; the oracle appends $aT_i+bT_j$ (an out-of-range handle reads $0$) and replies, for every earlier entry, whether it equals the new one. At the end the algorithm outputs a guess computed from all the replies."
+  ],
+  "approval": "PENDING AUTHOR APPROVAL"
+ },
+ {
+  "id": "shoupdsq",
+  "name": "prob_dlog_success_le_sq",
+  "lean": "EllipticCurve_y2_x3_x2_12.A2Follow.Shoup.prob_dlog_success_le_sq",
+  "quotes": [
+   "Let $p$ be prime. For every deterministic generic algorithm that makes $q$ queries, and $x$ uniform on $\\mathbb{F}_p$, the probability that the algorithm outputs $x$ is at most $(q+2)^2/(2p)$.",
+   "The oracle keeps a table of elements of the additive group $\\mathbb{F}_p$, initially $(1,x)$ for a secret $x$, and the algorithm is told whether $x=1$. A deterministic generic algorithm never sees table entries. At each of its $q$ steps it chooses, from the replies it has seen so far, handles $i,j$ and scalars $a,b$; the oracle appends $aT_i+bT_j$ (an out-of-range handle reads $0$) and replies, for every earlier entry, whether it equals the new one. At the end the algorithm outputs a guess computed from all the replies."
+  ],
+  "approval": "PENDING AUTHOR APPROVAL"
  }
 ]

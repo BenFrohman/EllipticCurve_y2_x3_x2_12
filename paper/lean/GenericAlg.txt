@@ -1,0 +1,5 @@
+structure GenericAlg (p : ℕ) where
+  /-- next query `(i, j, a, b)` as a function of the view -/
+  query : List (List Bool) → ℕ × ℕ × ZMod p × ZMod p
+  /-- final output as a function of the view -/
+  guess : List (List Bool) → ZMod p

@@ -22,7 +22,8 @@ theorem:
   `√(p/2) ≤ q` (`sqrt_query_bound`), and if moreover `2 ^ n ≤ p` then `2 ^ (n / 2 - 1) ≤ q`
   (`exp_query_bound`).
 
-NOT proved here: the adaptive generic-group model with opaque handles and the simulation argument.
+NOT proved here: the adaptive generic-group model with opaque handles and the simulation argument
+(they are proved in `A2Follow/ShoupGGM.lean`, for Maurer's handle model).
 The corollaries are about the counting hypothesis `1/2 ≤ q (q - 1) / p` only.
 -/
 

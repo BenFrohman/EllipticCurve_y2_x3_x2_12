@@ -1,0 +1,4 @@
+theorem prob_collision_le_sq (q : ℕ) (L : Fin (q + 2) → ZMod p × ZMod p) :
+    ((PMF.uniformOfFintype (ZMod p)).toOuterMeasure
+        {x | ∃ i j : Fin (q + 2), i < j ∧ L i ≠ L j ∧ ev x (L i) = ev x (L j)}).toReal ≤
+      ((q : ℝ) + 2) ^ 2 / (2 * p)

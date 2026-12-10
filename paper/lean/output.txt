@@ -1,0 +1,1 @@
+def output (A : GenericAlg p) (x : ZMod p) (q : ℕ) : ZMod p := A.guess (realRun A x q).2

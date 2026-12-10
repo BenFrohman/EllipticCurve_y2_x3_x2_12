@@ -14,11 +14,11 @@
   ],
   "paper": {
     "path": "paper/a2-formalization.tex",
-    "sha256": "a180c0dc3247fcac50df2c0646354116237fad023383290bbb0a9a75dcbe3eb8",
+    "sha256": "547beb6d8487663f65f6d241cbcc3465871c1ed596f97d16f1e1ceb32987202a",
     "section": "Sections 3-6 (equivalence and reduction, audit theorems, follow-up modules; see each entry's @section)"
   },
   "openHypothesis": "A2_faithful is an open hypothesis: it appears only as Paper.open_hypothesis and is not proved",
-  "transcriptionRegionSha256": "524053adb6f0e486b7b49b912cb342cafdf225df9cf55393b68926d78445431b",
+  "transcriptionRegionSha256": "8214c749e15168296657367aa2e84ca2d21dc4750d5230c31e44b10717236d21",
   "entries": [
     {
       "id": "iffpoly",
@@ -363,6 +363,73 @@
       "formalClaimSha256": "b68edecc9a488e4191d3fa11e5eddc82f8469817b5c50cda843f5b22e6aa0683",
       "correspondenceSha256": "6ec51c51efbc05e06c09748822c8be3a594e35035b213a3321208952dd5cf38a",
       "publicTheoremSha256": "9649bcdb2b2ea8a9695e108b7f90ffe9e162692e510a870b45ad741b74094061"
+    },
+    {
+      "id": "shoupa",
+      "leanTheorem": "EllipticCurve_y2_x3_x2_12.A2Follow.Shoup.linear_forms_agree_le_one",
+      "publicTheorem": "EllipticCurve_y2_x3_x2_12.A2Semantics.linear_forms_agree_le_one_locked",
+      "quotes": [
+        "Let $p$ be prime and let $aX+b$ and $cX+d$ be distinct linear polynomials over $\\mathbb{F}_p$, i.e.\\ $(a,b)\\neq(c,d)$. Then they agree at most at one point: if $ax+b=cx+d$ and $ay+b=cy+d$, then $x=y$."
+      ],
+      "paperClaimSha256": "990ffe883be2c25e9f32dc7912ac4b79b659cf60ce69bf22be7f11b5a5fe3596",
+      "formalClaimSha256": "a22010a71a32995f684c74d2c33d7f071752913655fb355850e3a86994dbf62a",
+      "correspondenceSha256": "826e0fe306077e3b27ed695e927fb9445f9d9a390a51661bc0d8ebd029a640a8",
+      "publicTheoremSha256": "c4de62a92177f6cbd467e7bd1092509c3c15dbf93c9996aff5a7fa9bf6b9632f",
+      "approval": "PENDING AUTHOR APPROVAL"
+    },
+    {
+      "id": "shoupb",
+      "leanTheorem": "EllipticCurve_y2_x3_x2_12.A2Follow.Shoup.card_collisionSecrets_le",
+      "publicTheorem": "EllipticCurve_y2_x3_x2_12.A2Semantics.card_collisionSecrets_le_locked",
+      "quotes": [
+        "Let $p$ be prime and let $L_1,\\dots,L_m$ be linear polynomials over $\\mathbb{F}_p$, not necessarily distinct. The set of $x\\in\\mathbb{F}_p$ with $L_i(x)=L_j(x)$ for some $i<j$ such that $L_i\\neq L_j$ has at most $\\binom m2$ elements."
+      ],
+      "paperClaimSha256": "cf61334480f5e8cf2d18bb01077fd092ba36c008670d75e121dde0288e851e3e",
+      "formalClaimSha256": "a3c4fdfba778f1ef9b6e0c1d857029a06dd8f0ebac21beb64601ae27f76e3549",
+      "correspondenceSha256": "7896d5c4e0534ba12df8855016c535946679b8f12633b708bf14bfba20fa73df",
+      "publicTheoremSha256": "6b6e15d915fc05dcc9a2adb64de5b193cafc286c99315056a286b7f12ee96744",
+      "approval": "PENDING AUTHOR APPROVAL"
+    },
+    {
+      "id": "shoupc",
+      "leanTheorem": "EllipticCurve_y2_x3_x2_12.A2Follow.Shoup.prob_collision_le_sq",
+      "publicTheorem": "EllipticCurve_y2_x3_x2_12.A2Semantics.prob_collision_le_sq_locked",
+      "quotes": [
+        "Let $p$ be prime, $q\\in\\mathbb{N}$, and $L_1,\\dots,L_{q+2}$ linear polynomials over $\\mathbb{F}_p$. For $x$ uniform on $\\mathbb{F}_p$, the probability that $L_i(x)=L_j(x)$ for some $i<j$ such that $L_i\\neq L_j$ is at most $(q+2)^2/(2p)$."
+      ],
+      "paperClaimSha256": "76de9329d46efc120029e11b263215662698c6f5ebb3eb28aaf1acb396513bad",
+      "formalClaimSha256": "adf7a6ad06b9c59e6e7cb26e6fdca12f48c2e6e6fda2da2e5d3787113ef8b5b3",
+      "correspondenceSha256": "2bb1d1b3164c07d44f02fb6a35ecfded77ef3acf93bc0a88de1431c3bcf88b45",
+      "publicTheoremSha256": "36a50d741c61435904d3ed381ab89b79f34a93a108f7e6d9eaf23ca6fa914796",
+      "approval": "PENDING AUTHOR APPROVAL"
+    },
+    {
+      "id": "shoupd",
+      "leanTheorem": "EllipticCurve_y2_x3_x2_12.A2Follow.Shoup.prob_dlog_success_le",
+      "publicTheorem": "EllipticCurve_y2_x3_x2_12.A2Semantics.prob_dlog_success_le_locked",
+      "quotes": [
+        "Let $p$ be prime. For every deterministic generic algorithm that makes $q$ queries, and $x$ uniform on $\\mathbb{F}_p$, the probability that the algorithm outputs $x$ is at most $\\bigl(\\binom{q+2}{2}+1\\bigr)/p$.",
+        "The oracle keeps a table of elements of the additive group $\\mathbb{F}_p$, initially $(1,x)$ for a secret $x$, and the algorithm is told whether $x=1$. A deterministic generic algorithm never sees table entries. At each of its $q$ steps it chooses, from the replies it has seen so far, handles $i,j$ and scalars $a,b$; the oracle appends $aT_i+bT_j$ (an out-of-range handle reads $0$) and replies, for every earlier entry, whether it equals the new one. At the end the algorithm outputs a guess computed from all the replies."
+      ],
+      "paperClaimSha256": "1ae1488531783a43686242fe8b22ae3433c2b7fa3270692fec8ffd0701445337",
+      "formalClaimSha256": "6894874e4e988c507d3139c2f57292a0ef454d9e385a618e013fe7b7032c5cfb",
+      "correspondenceSha256": "6a1e6ccdfb35550746a0e2f8a47137de28eb98de90070c4a5c6c637b7108c82d",
+      "publicTheoremSha256": "6075405fa947cb867142a7c7dadcb173e86b5d3b28e7bddec8f402d97921bd78",
+      "approval": "PENDING AUTHOR APPROVAL"
+    },
+    {
+      "id": "shoupdsq",
+      "leanTheorem": "EllipticCurve_y2_x3_x2_12.A2Follow.Shoup.prob_dlog_success_le_sq",
+      "publicTheorem": "EllipticCurve_y2_x3_x2_12.A2Semantics.prob_dlog_success_le_sq_locked",
+      "quotes": [
+        "Let $p$ be prime. For every deterministic generic algorithm that makes $q$ queries, and $x$ uniform on $\\mathbb{F}_p$, the probability that the algorithm outputs $x$ is at most $(q+2)^2/(2p)$.",
+        "The oracle keeps a table of elements of the additive group $\\mathbb{F}_p$, initially $(1,x)$ for a secret $x$, and the algorithm is told whether $x=1$. A deterministic generic algorithm never sees table entries. At each of its $q$ steps it chooses, from the replies it has seen so far, handles $i,j$ and scalars $a,b$; the oracle appends $aT_i+bT_j$ (an out-of-range handle reads $0$) and replies, for every earlier entry, whether it equals the new one. At the end the algorithm outputs a guess computed from all the replies."
+      ],
+      "paperClaimSha256": "48e828debe08d8ce8f376f586b08b49a239ebbff5a5c055db56d618cc898f9d8",
+      "formalClaimSha256": "764d6798a90d2d1eb1d39428611bae3f3391876b7ba92d1b2fda9b555302268b",
+      "correspondenceSha256": "ea6816e5317c5b24359cf90b2cbeb96161c8c494107423329a51f8fca946b2c6",
+      "publicTheoremSha256": "20c8342809af036240eae20c05416ea1ceb1355b4c0d5fdbb59eaba3031d1817",
+      "approval": "PENDING AUTHOR APPROVAL"
     }
   ]
 }
