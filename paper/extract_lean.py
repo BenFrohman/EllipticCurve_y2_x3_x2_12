@@ -14,6 +14,7 @@ L, F, A, C = 'LiuPass/Framework.lean', 'LiuPass/Curve.lean', 'LiuPass/A2.lean', 
 ASM = 'LiuPass/Assumptions.lean'
 SC, BA, TH, TB = 'A2Follow/SanityChecks.lean', 'A2Follow/BitAdequacy.lean', 'A2Follow/TM2Hyp.lean', 'A2Follow/TM2Bounds.lean'
 BL, GG = 'A2Follow/Blinding.lean', 'A2Follow/GGMCounting.lean'
+SH = 'A2Follow/ShoupGGM.lean'
 ZM = 'LiuPass/ZeroMachine.lean'
 # name -> (file relative to EllipticCurve_y2_x3_x2_12/, cut-marker or None)
 SPEC = {
@@ -59,6 +60,10 @@ SPEC = {
  'blindMap': (BL, None),
  'card_collisions_pair_le_one': (GG, None), 'BadSecrets': (GG, None), 'card_BadSecrets_le': (GG, None),
  'sqrt_query_bound': (GG, None), 'exp_query_bound': (GG, None),
+ 'GenericAlg': (SH, None), 'run': (SH, None), 'realRun': (SH, None), 'output': (SH, None),
+ 'linear_forms_agree_le_one': (SH, None), 'card_collisionSecrets_le': (SH, None),
+ 'prob_collision_le_sq': (SH, None), 'prob_dlog_success_le': (SH, None),
+ 'prob_dlog_success_le_sq': (SH, None),
 }
 KW = r'(?:noncomputable\s+)?(?:private\s+)?(?:theorem|lemma|def|abbrev|structure|instance)'
 

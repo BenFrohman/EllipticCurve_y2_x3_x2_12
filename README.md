@@ -54,7 +54,7 @@ the point generator `k ↦ k • Pₙ` on `E(𝔽_{pₙ})` is one-way against th
 statement about this specific family and adversary class, not the existence of one-way functions
 in general.
 
-What is kernel-checked (the ten core theorems below, plus 14 more in the follow-up modules described in the next section; all 24 have their own Truth Gate lock; paper `paper/a2-formalization.tex`, built by CI as the artifact `a2-paper-pdf`):
+What is kernel-checked (the ten core theorems below, plus 19 more in the follow-up modules described in the next section; all 29 have their own Truth Gate lock, and the 5 `ShoupGGM` entries are PENDING AUTHOR APPROVAL; paper `paper/a2-formalization.tex`, built by CI as the artifact `a2-paper-pdf`):
 
 - `A2_for_iff_oneWay_poly`, `A2_for_iff_oneWay`: for each family, (A2) is exactly one-wayness
   against polynomial-time adversaries.
@@ -79,6 +79,7 @@ What these files prove, and what they do **not**:
 * `TM2Hyp`: `PolyTimeComp` and `PolyTimeSelfEq` are **named `Prop` hypotheses, not proved** (Mathlib has `TM2ComputableInPolyTime.comp` only as `proof_wanted`). `distinguisher_is_polytime` and `full_prg_distinguisher_reduction` are therefore conditional on them.
 * `Blinding`: random self-reducibility on the cyclic subgroup `⟨P⟩` (bijectivity / unique blinding scalar), including the curve instantiation. Efficiency of the blinding wrapper is not formalized.
 * `GGMCounting`: linear-trace collision counting and arithmetic corollaries only; **not** the adaptive generic-group model.
+* `ShoupGGM`: Shoup's generic-group bound for discrete logarithms in Maurer's handle model. A deterministic generic algorithm that makes `q` adaptive queries (each appends `a·Tᵢ + b·Tⱼ` to a hidden table over `ZMod p` and reveals the equality pattern) outputs a uniform secret `x` with probability at most `((q+2).choose 2 + 1)/p ≤ (q+2)²/(2p)` (`prob_dlog_success_le`, `prob_dlog_success_le_sq`), together with the collision lemmas (a)–(c) (`linear_forms_agree_le_one`, `card_collisionSecrets_le`, `prob_collision_le_sq`). This bounds **generic** algorithms only: it says nothing about algorithms that read point coordinates on the curve, does not prove (A2) or any concrete discrete-log hardness, and says nothing about P vs NP. Randomized generic algorithms (averages of deterministic ones) are not formalized. Truth Gate lock entries `shoupa`–`shoupdsq` are **PENDING AUTHOR APPROVAL**.
 
 (A2) remains an open `Prop` hypothesis; nothing here proves A2 or A2 ⇒ P ≠ NP unconditionally. Axiom output for every declaration is produced by CI (`AxiomAudit.lean`).
 

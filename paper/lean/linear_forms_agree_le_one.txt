@@ -1,0 +1,2 @@
+theorem linear_forms_agree_le_one (u v : ZMod p × ZMod p) (h : u ≠ v) :
+    (univ.filter (fun x : ZMod p => ev x u = ev x v)).card ≤ 1

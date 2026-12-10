@@ -53,6 +53,8 @@ for e in entries:
         "correspondenceSha256": sha(block("theorem", "intended_correspondence_" + i).encode()),
         "publicTheoremSha256": sha(block("theorem", n + "_locked").encode()),
     })
+    if "approval" in e:
+        lock["entries"][-1]["approval"] = e["approval"]
 json.dump(lock, open("a2-truth-gate.lock.json", "w"), indent=2, ensure_ascii=False)
 open("a2-truth-gate.lock.json", "a").write("\n")
 print("wrote a2-truth-gate.lock.json with %d entries" % len(lock["entries"]))
