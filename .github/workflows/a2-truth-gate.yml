@@ -30,4 +30,4 @@ jobs:
       - name: Get Mathlib cache
         run: lake exe cache get
       - name: Verify lock
-        run: bash scripts/a2-verify-lock.sh
+        run: bash scripts/a2-verify-lock.sh --require-approval
