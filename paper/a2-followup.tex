@@ -37,7 +37,7 @@
 \frohmantitle{The Unconditional Generic $\sqrt{p}$ Barrier, and an Honest Plan for (A2)\,$\Rightarrow\mathrm{P}\neq\mathrm{NP}$}
 
 \begin{scopebox}
-\textbf{In one sentence.} We prove unconditionally that every randomized generic algorithm making $q$ group-oracle queries succeeds at discrete log with probability at most $(q+2)^2/(2p)$, hence needs $\Omega(\sqrt{p})$ queries for constant success; we prove the logical core that a perfect polynomial-time discrete-log inverter refutes Conjecture~A2; and we state plainly that a faithful Lean proof of $\mathrm{A2}\Rightarrow\Pclass\neq\NPclass$ still requires proving that discrete-log bit-decision is in $\NPclass$ as a \mlean{FinTM2} verifier, together with composition of polynomial-time machines (a Mathlib \texttt{proof\_wanted}) and NP-search self-reduction.
+\textbf{In one sentence.} We prove unconditionally, in Maurer's equality-pattern handle model, that every randomized generic algorithm making $q$ group-oracle queries succeeds at discrete log with probability at most $(q+2)^2/(2p)$, hence needs $\Omega(\sqrt{p})$ queries for constant success; we prove the logical core that a perfect polynomial-time discrete-log inverter refutes Conjecture~A2; and we state plainly that a faithful Lean proof of $\mathrm{A2}\Rightarrow\Pclass\neq\NPclass$ still requires proving that discrete-log bit-decision is in $\NPclass$ as a \mlean{FinTM2} verifier, together with composition of polynomial-time machines (a Mathlib \texttt{proof\_wanted}) and NP-search self-reduction.
 
 \textbf{What is not claimed.} Conjecture A2 is \textbf{not} proved. $\Pclass\neq\NPclass$ is \textbf{not} proved. The Shoup bound does \textbf{not} imply A2. NP membership of the bit-decision language is \textbf{not} assumed as a hypothesis in any public theorem of this note. No ``first formalization'' claim (CertiCrypt, EasyCrypt and others have prior generic-group mechanizations).
 \end{scopebox}
@@ -123,7 +123,7 @@ $\Pclass\neq\NPclass$ & \textbf{unproved} & --- \\
 
 \section{Reproducibility}\label{sec:repro}
 Toolchain: Lean~4.22.0, Mathlib~v4.22.0. Modules built through the lake manifest.
-Truth Gate locks for theorems this paper states as Lean-checked: \texttt{PENDING AUTHOR APPROVAL}.
+Each theorem this paper states as Lean-checked has a Truth Gate lock.
 
 \section*{Licence}
 CC BY 4.0 (paper); Apache-2.0 (code) with \file{NOTICE}. Affiliation: Independent Researcher, Texas, United States. ORCID: 0009-0006-7068-3718.
@@ -135,7 +135,7 @@ Grok AI assisted with drafting and review; it is not a co-author.
 \bibitem{FrohmanA2Framework2026}
 Benjamin Stanley Frohman.
 \newblock A conditional Lean~4 framework toward (A2)\,$\Rightarrow\mathrm{P}\neq\mathrm{NP}$.
-\newblock Zenodo, 2026. DOI \doi{10.5281/zenodo.25012253}.
+\newblock Zenodo, 2026. DOI \doi{10.5281/zenodo.25018501}.
 \bibitem{Shoup1997}
 Victor Shoup.
 \newblock Lower bounds for discrete logarithms and related problems.
