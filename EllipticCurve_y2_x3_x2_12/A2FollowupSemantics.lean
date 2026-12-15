@@ -126,7 +126,7 @@ end Paper
 
 /--
 @paper: paper/a2-followup.tex
-@sha256: 57548fec5df81f84e5877431bbf4d0c8e138ca0e00fe7815b5c9c89a22681272
+@sha256: 72864756d9f623c1d4c3e98f3ed46ab3e07a0884bb2da556392803574ce4fcd4
 @section: The full chain
 @quote: "Let $p$ be prime. For every randomized generic algorithm making $q$ queries, if the real-game probability that its guess equals the secret is at least $\varepsilon>0$, then $q+2\ge\sqrt{2p\varepsilon}$. In particular, success $\ge1/2$ forces $q+2\ge\sqrt{p}$ (\lean{queries\_ge\_sqrt\_p\_of\_half})."
 -/
@@ -139,7 +139,7 @@ def paper_claim_sqrt : Prop :=
 
 /--
 @paper: paper/a2-followup.tex
-@sha256: 57548fec5df81f84e5877431bbf4d0c8e138ca0e00fe7815b5c9c89a22681272
+@sha256: 72864756d9f623c1d4c3e98f3ed46ab3e07a0884bb2da556392803574ce4fcd4
 @section: The full chain
 @quote: "The constant family at $p=7$, $P=(2,0)$ does not satisfy $\mathsf{A2}_I$, so a single fixed instance cannot witness $\mathsf{A2}_{\mathrm{faithful}}$."
 -/
@@ -150,7 +150,7 @@ def paper_claim_novac : Prop :=
 
 /--
 @paper: paper/a2-followup.tex
-@sha256: 57548fec5df81f84e5877431bbf4d0c8e138ca0e00fe7815b5c9c89a22681272
+@sha256: 72864756d9f623c1d4c3e98f3ed46ab3e07a0884bb2da556392803574ce4fcd4
 @section: The full chain
 @quote: "If every samplable family admits a polynomial-time adversary with inversion success identically $1$, then $\mathsf{A2}_{\mathrm{faithful}}$ is false."
 -/
