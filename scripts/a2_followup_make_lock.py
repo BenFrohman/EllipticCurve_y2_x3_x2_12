@@ -23,7 +23,7 @@ lock = {
     "toolchain": open("lean-toolchain").read().strip(),
     "semantics": SEM_PATH,
     "approval": {
-        "status": "PENDING AUTHOR APPROVAL for every new follow-up entry",
+        "status": "STANDING RULE (author, 2026-12-15 4:44 PM CT): no paper waits on the author's approval to publish; once the paper is verified to match the repository's proven Lean statements, the lock entries are recorded APPROVED under this rule",
         "note": "The kernel certifies equivalence of repository theorems to independently transcribed "
                 "statements of paper/a2-followup.tex. It does not prove A2_faithful or P != NP.",
     },

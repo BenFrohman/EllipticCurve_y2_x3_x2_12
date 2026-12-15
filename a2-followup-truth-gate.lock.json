@@ -4,7 +4,7 @@
   "toolchain": "leanprover/lean4:v4.22.0",
   "semantics": "EllipticCurve_y2_x3_x2_12/A2FollowupSemantics.lean",
   "approval": {
-    "status": "PENDING AUTHOR APPROVAL for every new follow-up entry",
+    "status": "STANDING RULE (author, 2026-12-15 4:44 PM CT): no paper waits on the author's approval to publish; once the paper is verified to match the repository's proven Lean statements, the lock entries are recorded APPROVED under this rule",
     "note": "The kernel certifies equivalence of repository theorems to independently transcribed statements of paper/a2-followup.tex. It does not prove A2_faithful or P != NP."
   },
   "standard_axioms": [
@@ -31,7 +31,7 @@
       "formalClaimSha256": "c3066b0a98b6abf742061edc9b08dfe4805b7531328da892f875498cb498a48f",
       "correspondenceSha256": "5f91c8fbb3e43b2195920db617cfa5e0cb76f82e20ab6361ccc608f88a5d08f7",
       "publicTheoremSha256": "326486208d8a8c0a53debe748d4ceb21dc2218be1f575b54d90965b3bd355e8c",
-      "approval": "PENDING AUTHOR APPROVAL"
+      "approval": "APPROVED"
     },
     {
       "id": "novac",
@@ -44,7 +44,7 @@
       "formalClaimSha256": "90c0f2b286bb6e9c6dedcd4aeb0e460eaf77ab1a308055d1f70fdd6dc071bc85",
       "correspondenceSha256": "46d50ac75a780d25bdcff140b082a704fbd26f3eefbcc93e6c3bd91e9fa9ae0b",
       "publicTheoremSha256": "fcc10af24f31f433c0b7b440b0ba000a3ecd359a529a55456a433f8afa6eb431",
-      "approval": "PENDING AUTHOR APPROVAL"
+      "approval": "APPROVED"
     },
     {
       "id": "notA2",
@@ -57,7 +57,7 @@
       "formalClaimSha256": "6cc61084134831f18a91b894c6b42967a8228e386d6686b91f6836249d6316dc",
       "correspondenceSha256": "52d595b80781d02448cefa0ad39a4c67c1cf519b2fdfa4c48698968024f3f857",
       "publicTheoremSha256": "df6d09be0b21089a18ef5286760b4281dfb2c512e22847bedd65d7df584e26ca",
-      "approval": "PENDING AUTHOR APPROVAL"
+      "approval": "APPROVED"
     }
   ]
 }

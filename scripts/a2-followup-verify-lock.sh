@@ -2,6 +2,9 @@
 # Copyright (c) 2026 Benjamin Stanley Frohman. Released under Apache 2.0 license.
 set -uo pipefail
 cd "$(dirname "$0")/.."
+REQUIRE_APPROVAL=0
+for a in "$@"; do [ "$a" = "--require-approval" ] && REQUIRE_APPROVAL=1; done
+export REQUIRE_APPROVAL
 reject() { echo "FOLLOWUP TRUTH GATE: REJECT $1"; exit 1; }
 stage() { echo "== $1"; }
 LOCK=a2-followup-truth-gate.lock.json; SEM=EllipticCurve_y2_x3_x2_12/A2FollowupSemantics.lean
@@ -83,6 +86,17 @@ if re.search(r"^\s*(theorem|lemma)\s+\S+[^:]*:\s*PneNP\s*(:=|where|$)", allsrc, 
     die("PneNP-is-proved-unconditionally")
 if not re.search(r"^def open_hypothesis : Prop :=", region, re.M): die("open_hypothesis-not-a-def-Prop")
 print("static checks: PASS (%d entries)" % len(lock["entries"]))
+import os
+_pend = lambda e: "PENDING" in e.get("approval", "")
+_appr = [e["id"] for e in lock["entries"] if not _pend(e)]
+_pend_ids = [e["id"] for e in lock["entries"] if _pend(e)]
+print("per-entry approval: %d approved (%s); %d PENDING AUTHOR APPROVAL (%s)" % (len(_appr), ", ".join(_appr) or "-", len(_pend_ids), ", ".join(_pend_ids) or "-"))
+_pt = [(i + 1, l.strip()[:160]) for i, l in enumerate(tex.splitlines()) if re.search(r"PENDING AUTHOR APPROVAL|approved by the author", l)]
+for _n, _l in _pt: print("WARN paper text line %d still says: %s" % (_n, _l))
+if os.environ.get("REQUIRE_APPROVAL") == "1":
+    if _pend_ids: die("require-approval: entries still PENDING AUTHOR APPROVAL: " + ", ".join(_pend_ids))
+    if "PENDING" in lock["approval"].get("status", ""): die("require-approval: lock-level approval status is still PENDING")
+    print("require-approval: PASS (every entry approved under the lock's standing rules)")
 PY
 
 stage "scan: sorry / admit / native_decide / axiom"

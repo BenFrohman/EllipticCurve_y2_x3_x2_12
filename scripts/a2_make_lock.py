@@ -31,6 +31,7 @@ lock = {
     "approval": {
         "status": "STANDING RULE (author, 2026-11-24): approved if the statements match and the matching "
                   "statement typechecks through the Lean kernel as passing",
+        "standingRule20261215": "STANDING RULE (author, 2026-12-15 4:44 PM CT): no paper waits on the author's approval to publish; once the paper is verified to match the repository's proven Lean statements, the lock entries are recorded APPROVED under this rule",
         "note": "The kernel certifies only that the repository theorems are equivalent (by an explicit bridge) to "
                 "the independently transcribed statements of paper/a2-formalization.tex. It does not prove "
                 "A2_faithful, and nothing here proves P != NP.",
