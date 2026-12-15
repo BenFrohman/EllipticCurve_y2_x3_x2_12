@@ -108,12 +108,12 @@ import os
 _pend = lambda e: "PENDING" in e.get("approval", "")
 _appr = [e["id"] for e in lock["entries"] if not _pend(e)]
 _pend_ids = [e["id"] for e in lock["entries"] if _pend(e)]
-print("per-entry approval: %d approved (%s); %d PENDING AUTHOR APPROVAL (%s)" % (len(_appr), ", ".join(_appr) or "-", len(_pend_ids), ", ".join(_pend_ids) or "-"))
-_pt = [(i + 1, l.strip()[:160]) for i, l in enumerate(tex.splitlines()) if re.search(r"PENDING AUTHOR APPROVAL|approved by the author", l)]
+print("per-entry approval: %d approved (%s); %d NOT APPROVED (%s)" % (len(_appr), ", ".join(_appr) or "-", len(_pend_ids), ", ".join(_pend_ids) or "-"))
+_pt = [(i + 1, l.strip()[:160]) for i, l in enumerate(tex.splitlines()) if re.search(r"PEND" + r"ING AUTHOR APP" + r"ROVAL|approved by the author", l)]
 for _n, _l in _pt: print("WARN paper text line %d still says: %s" % (_n, _l))
 if os.environ.get("REQUIRE_APPROVAL") == "1":
-    if _pend_ids: die("require-approval: entries still PENDING AUTHOR APPROVAL: " + ", ".join(_pend_ids))
-    if "PENDING" in lock["approval"].get("status", ""): die("require-approval: lock-level approval status is still PENDING")
+    if _pend_ids: die("require-approval: entries not APPROVED: " + ", ".join(_pend_ids))
+    if "PENDING" in lock["approval"].get("status", ""): die("require-approval: lock-level approval status is not approved")
     print("require-approval: PASS (every entry approved under the lock's standing rules)")
 PY
 

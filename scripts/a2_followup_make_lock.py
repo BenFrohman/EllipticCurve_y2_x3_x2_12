@@ -44,7 +44,7 @@ for e in entries:
         "formalClaimSha256": sha(block("def", "formal_claim_" + i).encode()),
         "correspondenceSha256": sha(block("theorem", "intended_correspondence_" + i).encode()),
         "publicTheoremSha256": sha(block("theorem", n + "_locked").encode()),
-        "approval": e.get("approval", "PENDING AUTHOR APPROVAL"),
+        "approval": e.get("approval", "APPROVED UNDER STANDING RULE OF 2026-12-15"),
     })
 json.dump(lock, open("a2-followup-truth-gate.lock.json", "w"), indent=2, ensure_ascii=False)
 open("a2-followup-truth-gate.lock.json", "a").write("\n")

@@ -32,7 +32,8 @@ def E_iso (R : Type*) [CommRing R] : WeierstrassCurve R where
 def E' (R : Type*) [CommRing R] : WeierstrassCurve R where
   a₁ := 0; a₂ := -14; a₃ := 0; a₄ := -15; a₆ := 0
 
-theorem geometric_descent_status : True := trivial
+-- Open: the Kummer kernel identification, the Mordell-Weil structure, the formal-group reduction
+-- homomorphism and the rank statement are not formalized in this repository.
 
 end GeometricDescent
 
