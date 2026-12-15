@@ -18,6 +18,7 @@ map is formalized in this repository.
 
 namespace EllipticCurve_y2_x3_x2_12
 
-theorem isogeny_descent_status : True := trivial
+-- Open: no Selmer-group computation or descent map is formalized in this repository, and the
+-- precise rank is not recorded as a kernel-checked Lean term.
 
 end EllipticCurve_y2_x3_x2_12

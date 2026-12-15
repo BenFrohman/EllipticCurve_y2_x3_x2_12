@@ -24,6 +24,7 @@ namespace Curve12
 def E₀ (R : Type*) [CommRing R] : WeierstrassCurve R where
   a₁ := 0; a₂ := 1; a₃ := 0; a₄ := 0; a₆ := -12
 
-theorem status : True := trivial
+-- Open: the parameterized parts listed above (injective reduction at p = 7, Kummer kernel identification,
+-- Mordell-Weil structure, dual Selmer order, rank) are not formalized in this repository.
 
 end Curve12

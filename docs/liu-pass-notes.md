@@ -121,8 +121,8 @@ What separates it from Liu–Pass (FOCS 2020, "On One-way Functions and Kolmogor
 
 ## 4. Truth Gate status
 
-No `Semantics.lean` lock is created. The English `paper_claim` must be approved by the author
-before a lock is written. Proposed quote for approval: "For every sequence of good primes pₙ
+No `Semantics.lean` lock is created. The English `paper_claim` must be an independent transcription of the paper's statement
+before a lock is written. Proposed quote for the transcription: "For every sequence of good primes pₙ
 and base points Pₙ ∈ E(𝔽_{pₙ}), and every adversary class closed under reduction mod ord Pₙ,
 the generator k ↦ k·Pₙ is one-way against the class if and only if the minimal generation
 index is hard on average (negligible success) for the class."

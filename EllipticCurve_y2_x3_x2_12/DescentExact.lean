@@ -28,7 +28,8 @@ variable (φ : E →+ E') (φ_dual : E' →+ E)
 
 def mulTwo : E →+ E := φ_dual.comp φ
 
-theorem two_isogeny_rank_identity_status : True := trivial
+-- Open: the Selmer groups, Sha groups and geometric maps of the 2-isogeny descent are not
+-- instantiated in this repository; no rank identity is claimed as a theorem here.
 
 end DescentExact
 
