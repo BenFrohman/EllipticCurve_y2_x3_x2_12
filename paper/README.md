@@ -2,7 +2,8 @@
 
 * `a2-formalization.tex` is revision 2: a conditional framework. (A2) is an open hypothesis; neither (A2) nor
   the implication (A2) ⇒ P ≠ NP is proved. `a2-formalization-v1.tex` (with `refs-v1.bib`, `lean_old/`) is revision 1,
-  kept unchanged.
+  kept unchanged. **Superseded:** revision 1 is not built by CI and is not deposited; its
+  `Final merge SHA` row stays as it was written. The current paper is `a2-formalization.tex`.
 * The Truth Gate (`scripts/a2-verify-lock.sh`, workflow `a2-truth-gate`) pins the sha256 of `a2-formalization.tex`
   in `a2-truth-gate.lock.json`; any edit of the tex needs a re-pin (`python3 scripts/a2_make_lock.py`).
 * CI builds the PDF with Tectonic (XeLaTeX engine; the Lean excerpts need Unicode): workflow `Paper PDF`,
