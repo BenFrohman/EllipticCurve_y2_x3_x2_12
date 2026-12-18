@@ -48,7 +48,7 @@ a statement different from the one the paper makes.
 ## The lock
 
 * Paper: `paper/elliptic_curve_y2_x3_x2_12.tex`
-* Paper sha256: `585de924290ce6386d6f3668f6d22b58c246d274a7e71de5a5c3dd90e21e33ed`
+* Paper sha256: `d47f2db3f09029d458bb8e661faab512ab6663525e11b4162834e7e41ea0a7c7`
 * Section: Whole paper. Every result the paper claims (its "Scope of claims" paragraph): Theorems thm:disc, thm:counts, thm:twotorsion, thm:half, thm:tors, thm:translate, thm:local, thm:rank, thm:liupass, Propositions prop:nonvacuous, prop:A1, prop:A2
 * Lock region sha256 (text between the `TRUTH-GATE LOCK` markers of `Semantics.lean`): `52000088fbf14a0ac91e75329468f17fa1f904ff598c1f5395dcbe8b1933fbc9`
 * Toolchain: `leanprover/lean4:v4.22.0`, Mathlib `v4.22.0`

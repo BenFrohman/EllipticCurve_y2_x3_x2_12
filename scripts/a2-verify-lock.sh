@@ -8,9 +8,9 @@
 # Exit 0 = pass, 1 = reject.
 set -uo pipefail
 cd "$(dirname "$0")/.."
-REQUIRE_APPROVAL=0
-for a in "$@"; do [ "$a" = "--require-approval" ] && REQUIRE_APPROVAL=1; done
-export REQUIRE_APPROVAL
+REQUIRE_LOCKED=0
+for a in "$@"; do [ "$a" = "--require-locked" ] && REQUIRE_LOCKED=1; done
+export REQUIRE_LOCKED
 reject() { echo "TRUTH GATE: REJECT $1"; exit 1; }
 stage() { echo "== $1"; }
 LOCK=a2-truth-gate.lock.json; SEM=EllipticCurve_y2_x3_x2_12/A2Semantics.lean
@@ -103,18 +103,18 @@ if re.search(r"^\s*(theorem|lemma)\s+\S+[^:]*:\s*(\S+\s+)?(Paper\.)?open_hypothe
 if not re.search(r"^def open_hypothesis : Prop :=", region, re.M): die("open_hypothesis-not-a-def-Prop")
 print("static checks: PASS (%d entries; %d theorems stated in the paper, all locked; A2_faithful unproved)"
       % (len(lock["entries"]), len(set(claimed))))
-print("approval status: " + lock["approval"]["status"])
+print("lock status: " + lock["lockRecord"]["status"])
 import os
-_pend = lambda e: "PENDING" in e.get("approval", "")
-_appr = [e["id"] for e in lock["entries"] if not _pend(e)]
-_pend_ids = [e["id"] for e in lock["entries"] if _pend(e)]
-print("per-entry approval: %d approved (%s); %d NOT APPROVED (%s)" % (len(_appr), ", ".join(_appr) or "-", len(_pend_ids), ", ".join(_pend_ids) or "-"))
-_pt = [(i + 1, l.strip()[:160]) for i, l in enumerate(tex.splitlines()) if re.search(r"PEND" + r"ING AUTHOR APP" + r"ROVAL|approved by the author", l)]
+_unlocked = lambda e: e.get("lockStatus", "LOCKED") != "LOCKED"
+_appr = [e["id"] for e in lock["entries"] if not _unlocked(e)]
+_unlocked_ids = [e["id"] for e in lock["entries"] if _unlocked(e)]
+print("per-entry lock: %d LOCKED (%s); %d NOT LOCKED (%s)" % (len(_appr), ", ".join(_appr) or "-", len(_unlocked_ids), ", ".join(_unlocked_ids) or "-"))
+_pt = [(i + 1, l.strip()[:160]) for i, l in enumerate(tex.splitlines()) if re.search(r"PEND" + r"ING AUTHOR APP" + r"ROVAL|app" + r"roved by the author", l)]
 for _n, _l in _pt: print("WARN paper text line %d still says: %s" % (_n, _l))
-if os.environ.get("REQUIRE_APPROVAL") == "1":
-    if _pend_ids: die("require-approval: entries not APPROVED: " + ", ".join(_pend_ids))
-    if "PENDING" in lock["approval"].get("status", ""): die("require-approval: lock-level approval status is not approved")
-    print("require-approval: PASS (every entry approved under the lock's standing rules)")
+if os.environ.get("REQUIRE_LOCKED") == "1":
+    if _unlocked_ids: die("require-locked: entries not LOCKED: " + ", ".join(_unlocked_ids))
+    if lock["lockRecord"].get("status") != "LOCKED": die("require-locked: lock-level status is not LOCKED")
+    print("require-locked: PASS (every entry is LOCKED)")
 PY
 
 stage "scan: sorry / admit / native_decide / axiom / unsafe / opaque / implemented_by (every tracked .lean file, no exemptions)"

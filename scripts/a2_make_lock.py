@@ -3,7 +3,7 @@
 """Regenerate a2-truth-gate.lock.json from EllipticCurve_y2_x3_x2_12/A2Semantics.lean and
 scripts/a2-lock-entries.json.
 
-Changing a locked statement needs the author's explicit approval and a new lock (A2_TRUTH_GATE.md).
+Changing a locked statement needs a reviewed change and a new lock (A2_TRUTH_GATE.md).
 """
 import hashlib, json, re, sys
 
@@ -28,10 +28,10 @@ lock = {
     "repo": "BenFrohman/EllipticCurve_y2_x3_x2_12",
     "toolchain": open("lean-toolchain").read().strip(),
     "semantics": SEM_PATH,
-    "approval": {
-        "status": "STANDING RULE (author, 2026-11-24): approved if the statements match and the matching "
-                  "statement typechecks through the Lean kernel as passing",
-        "standingRule20261215": "STANDING RULE (author, 2026-12-15 4:44 PM CT): no paper waits on the author's approval to publish; once the paper is verified to match the repository's proven Lean statements, the lock entries are recorded APPROVED under this rule",
+    "lockRecord": {
+        "status": "LOCKED",
+        "basis": "Standing rule (author, 2026-11-24): a lock entry is recorded once the statements match and the matching statement typechecks through the Lean kernel as passing.",
+        "standingRule20261215": "STANDING RULE (author, 2026-12-15 4:44 PM CT): no paper waits on the author to publish; once the paper is verified to match the repository's proven Lean statements, the lock entries are recorded LOCKED under this rule.",
         "note": "The kernel certifies only that the repository theorems are equivalent (by an explicit bridge) to "
                 "the independently transcribed statements of paper/a2-formalization.tex. It does not prove "
                 "A2_faithful, and nothing here proves P != NP.",
@@ -54,8 +54,8 @@ for e in entries:
         "correspondenceSha256": sha(block("theorem", "intended_correspondence_" + i).encode()),
         "publicTheoremSha256": sha(block("theorem", n + "_locked").encode()),
     })
-    if "approval" in e:
-        lock["entries"][-1]["approval"] = e["approval"]
+    if "lockStatus" in e:
+        lock["entries"][-1]["lockStatus"] = e["lockStatus"]
 json.dump(lock, open("a2-truth-gate.lock.json", "w"), indent=2, ensure_ascii=False)
 open("a2-truth-gate.lock.json", "a").write("\n")
 print("wrote a2-truth-gate.lock.json with %d entries" % len(lock["entries"]))

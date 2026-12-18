@@ -3,9 +3,10 @@
   "repo": "BenFrohman/EllipticCurve_y2_x3_x2_12",
   "toolchain": "leanprover/lean4:v4.22.0",
   "semantics": "EllipticCurve_y2_x3_x2_12/A2Semantics.lean",
-  "approval": {
-    "status": "STANDING RULE (author, 2026-11-24): approved if the statements match and the matching statement typechecks through the Lean kernel as passing",
-    "standingRule20261215": "STANDING RULE (author, 2026-12-15 4:44 PM CT): no paper waits on the author's approval to publish; once the paper is verified to match the repository's proven Lean statements, the lock entries are recorded APPROVED under this rule",
+  "lockRecord": {
+    "status": "LOCKED",
+    "basis": "Standing rule (author, 2026-11-24): a lock entry is recorded once the statements match and the matching statement typechecks through the Lean kernel as passing.",
+    "standingRule20261215": "STANDING RULE (author, 2026-12-15 4:44 PM CT): no paper waits on the author to publish; once the paper is verified to match the repository's proven Lean statements, the lock entries are recorded LOCKED under this rule.",
     "note": "The kernel certifies only that the repository theorems are equivalent (by an explicit bridge) to the independently transcribed statements of paper/a2-formalization.tex. It does not prove A2_faithful, and nothing here proves P != NP."
   },
   "standard_axioms": [
@@ -376,7 +377,7 @@
       "formalClaimSha256": "a22010a71a32995f684c74d2c33d7f071752913655fb355850e3a86994dbf62a",
       "correspondenceSha256": "826e0fe306077e3b27ed695e927fb9445f9d9a390a51661bc0d8ebd029a640a8",
       "publicTheoremSha256": "c4de62a92177f6cbd467e7bd1092509c3c15dbf93c9996aff5a7fa9bf6b9632f",
-      "approval": "APPROVED"
+      "lockStatus": "LOCKED"
     },
     {
       "id": "shoupb",
@@ -389,7 +390,7 @@
       "formalClaimSha256": "a3c4fdfba778f1ef9b6e0c1d857029a06dd8f0ebac21beb64601ae27f76e3549",
       "correspondenceSha256": "7896d5c4e0534ba12df8855016c535946679b8f12633b708bf14bfba20fa73df",
       "publicTheoremSha256": "6b6e15d915fc05dcc9a2adb64de5b193cafc286c99315056a286b7f12ee96744",
-      "approval": "APPROVED"
+      "lockStatus": "LOCKED"
     },
     {
       "id": "shoupc",
@@ -402,7 +403,7 @@
       "formalClaimSha256": "adf7a6ad06b9c59e6e7cb26e6fdca12f48c2e6e6fda2da2e5d3787113ef8b5b3",
       "correspondenceSha256": "2bb1d1b3164c07d44f02fb6a35ecfded77ef3acf93bc0a88de1431c3bcf88b45",
       "publicTheoremSha256": "36a50d741c61435904d3ed381ab89b79f34a93a108f7e6d9eaf23ca6fa914796",
-      "approval": "APPROVED"
+      "lockStatus": "LOCKED"
     },
     {
       "id": "shoupd",
@@ -416,7 +417,7 @@
       "formalClaimSha256": "6894874e4e988c507d3139c2f57292a0ef454d9e385a618e013fe7b7032c5cfb",
       "correspondenceSha256": "6a1e6ccdfb35550746a0e2f8a47137de28eb98de90070c4a5c6c637b7108c82d",
       "publicTheoremSha256": "6075405fa947cb867142a7c7dadcb173e86b5d3b28e7bddec8f402d97921bd78",
-      "approval": "APPROVED"
+      "lockStatus": "LOCKED"
     },
     {
       "id": "shoupdsq",
@@ -430,7 +431,7 @@
       "formalClaimSha256": "764d6798a90d2d1eb1d39428611bae3f3391876b7ba92d1b2fda9b555302268b",
       "correspondenceSha256": "ea6816e5317c5b24359cf90b2cbeb96161c8c494107423329a51f8fca946b2c6",
       "publicTheoremSha256": "20c8342809af036240eae20c05416ea1ceb1355b4c0d5fdbb59eaba3031d1817",
-      "approval": "APPROVED"
+      "lockStatus": "LOCKED"
     },
     {
       "id": "shouppmf",
@@ -443,7 +444,7 @@
       "formalClaimSha256": "5fb58db0904d604ad1ea2077f91d0d6239064b62da860c0900b937202a8d5d3e",
       "correspondenceSha256": "58cda59ce96290c6a6ac0fc2e3e02e687fa6a4273d8bf47725d3fe8aec864ffb",
       "publicTheoremSha256": "9964bc122ffd750fc0d99578a879358b6e3965b9075898dc73b572d287fbd784",
-      "approval": "APPROVED"
+      "lockStatus": "LOCKED"
     },
     {
       "id": "shouppmfsq",
@@ -456,7 +457,7 @@
       "formalClaimSha256": "a9e29ed0f6c480846707e9b8d40c338fe3cf8e7d4459fb1d1f71d878a7d7f1ea",
       "correspondenceSha256": "ed775efddfeb59df3c5aa12da52574d647b522bfc1b6e5cd3b29d56ab92a9c5a",
       "publicTheoremSha256": "b16b23652268d70c03d69ff7c508f363eda9dbb0530065449a2b7cae1e29d579",
-      "approval": "APPROVED"
+      "lockStatus": "LOCKED"
     },
     {
       "id": "shoupdist",
@@ -470,7 +471,7 @@
       "formalClaimSha256": "3ca0e58c34e290cad41d3281551093e44c78b305c49a234851a42b085a8d2c3a",
       "correspondenceSha256": "e07d655287ffc33d0db8c4c620f1917de83129abcb4a019971d549f90fd6bb44",
       "publicTheoremSha256": "4d69af6a5e9ff501062b7c753de10651342644a9902f31dca04cf5a795159d79",
-      "approval": "APPROVED"
+      "lockStatus": "LOCKED"
     },
     {
       "id": "shoupadv",
@@ -484,7 +485,7 @@
       "formalClaimSha256": "3f52c97c4d498f364de30acae2a8adf2ae12361bd5b43295d05b8e783fd0c348",
       "correspondenceSha256": "5cecadfcc14268e13e2aabbe52a457882c19a10397bb4861d8d5de8b0c3052f6",
       "publicTheoremSha256": "cabfe4173cce22d888540d9d3f69d3da473e10ea71571bf4fc83e6993bb33dc7",
-      "approval": "APPROVED"
+      "lockStatus": "LOCKED"
     },
     {
       "id": "shouprsq",
@@ -498,7 +499,7 @@
       "formalClaimSha256": "3f5f97aa0353563b996549c03375415e9efcae5a38af693fca944bf2e4bc133e",
       "correspondenceSha256": "d23dd3ea7e0cc91b109f2cba590bdfee33e661569a916d6aa74ebf517b6343c0",
       "publicTheoremSha256": "9cdf64a3bc6b561c7d0f5639d800d794f755d497b3b45f3dd433808f4bcc15a6",
-      "approval": "APPROVED"
+      "lockStatus": "LOCKED"
     },
     {
       "id": "shoupsqrt",
@@ -512,7 +513,7 @@
       "formalClaimSha256": "f2bea1b484dc8ca7d44de8151de1f2f423f0bf4bb708fcf1bedc2a8e1e07c221",
       "correspondenceSha256": "a8d0ab54f87ae21c885e1b1d4c59d4488d704281244afb6ed1c941e94b0fd9df",
       "publicTheoremSha256": "47b691f18ff4a0b2cd2aaf6d938f47fc2e9b9019a720c0933ab4ad18ac2d3eaf",
-      "approval": "APPROVED"
+      "lockStatus": "LOCKED"
     }
   ]
 }

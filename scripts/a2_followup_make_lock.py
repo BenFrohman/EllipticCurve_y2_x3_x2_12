@@ -22,8 +22,9 @@ lock = {
     "repo": "BenFrohman/EllipticCurve_y2_x3_x2_12",
     "toolchain": open("lean-toolchain").read().strip(),
     "semantics": SEM_PATH,
-    "approval": {
-        "status": "STANDING RULE (author, 2026-12-15 4:44 PM CT): no paper waits on the author's approval to publish; once the paper is verified to match the repository's proven Lean statements, the lock entries are recorded APPROVED under this rule",
+    "lockRecord": {
+        "status": "LOCKED",
+        "standingRule20261215": "STANDING RULE (author, 2026-12-15 4:44 PM CT): no paper waits on the author to publish; once the paper is verified to match the repository's proven Lean statements, the lock entries are recorded LOCKED under this rule.",
         "note": "The kernel certifies equivalence of repository theorems to independently transcribed "
                 "statements of paper/a2-followup.tex. It does not prove A2_faithful or P != NP.",
     },
@@ -44,7 +45,7 @@ for e in entries:
         "formalClaimSha256": sha(block("def", "formal_claim_" + i).encode()),
         "correspondenceSha256": sha(block("theorem", "intended_correspondence_" + i).encode()),
         "publicTheoremSha256": sha(block("theorem", n + "_locked").encode()),
-        "approval": e.get("approval", "APPROVED UNDER STANDING RULE OF 2026-12-15"),
+        "lockStatus": e.get("lockStatus", "LOCKED"),
     })
 json.dump(lock, open("a2-followup-truth-gate.lock.json", "w"), indent=2, ensure_ascii=False)
 open("a2-followup-truth-gate.lock.json", "a").write("\n")

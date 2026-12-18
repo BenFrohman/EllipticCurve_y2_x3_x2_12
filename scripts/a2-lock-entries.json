@@ -244,7 +244,7 @@
   "quotes": [
    "Let $p$ be prime and let $aX+b$ and $cX+d$ be distinct linear polynomials over $\\mathbb{F}_p$, i.e.\\ $(a,b)\\neq(c,d)$. Then they agree at most at one point: if $ax+b=cx+d$ and $ay+b=cy+d$, then $x=y$."
   ],
-  "approval": "APPROVED"
+  "lockStatus": "LOCKED"
  },
  {
   "id": "shoupb",
@@ -253,7 +253,7 @@
   "quotes": [
    "Let $p$ be prime and let $L_1,\\dots,L_m$ be linear polynomials over $\\mathbb{F}_p$, not necessarily distinct. The set of $x\\in\\mathbb{F}_p$ with $L_i(x)=L_j(x)$ for some $i<j$ such that $L_i\\neq L_j$ has at most $\\binom m2$ elements."
   ],
-  "approval": "APPROVED"
+  "lockStatus": "LOCKED"
  },
  {
   "id": "shoupc",
@@ -262,7 +262,7 @@
   "quotes": [
    "Let $p$ be prime, $q\\in\\mathbb{N}$, and $L_1,\\dots,L_{q+2}$ linear polynomials over $\\mathbb{F}_p$. For $x$ uniform on $\\mathbb{F}_p$, the probability that $L_i(x)=L_j(x)$ for some $i<j$ such that $L_i\\neq L_j$ is at most $(q+2)^2/(2p)$."
   ],
-  "approval": "APPROVED"
+  "lockStatus": "LOCKED"
  },
  {
   "id": "shoupd",
@@ -272,7 +272,7 @@
    "Let $p$ be prime. For every deterministic generic algorithm that makes $q$ queries, and $x$ uniform on $\\mathbb{F}_p$, the probability that the algorithm outputs $x$ is at most $\\bigl(\\binom{q+2}{2}+1\\bigr)/p$.",
    "The oracle keeps a table of elements of the additive group $\\mathbb{F}_p$, initially $(1,x)$ for a secret $x$, and the algorithm is told whether $x=1$. A deterministic generic algorithm never sees table entries. At each of its $q$ steps it chooses, from the replies it has seen so far, handles $i,j$ and scalars $a,b$; the oracle appends $aT_i+bT_j$ (an out-of-range handle reads $0$) and replies, for every earlier entry, whether it equals the new one. At the end the algorithm outputs a guess computed from all the replies."
   ],
-  "approval": "APPROVED"
+  "lockStatus": "LOCKED"
  },
  {
   "id": "shoupdsq",
@@ -282,7 +282,7 @@
    "Let $p$ be prime. For every deterministic generic algorithm that makes $q$ queries, and $x$ uniform on $\\mathbb{F}_p$, the probability that the algorithm outputs $x$ is at most $(q+2)^2/(2p)$.",
    "The oracle keeps a table of elements of the additive group $\\mathbb{F}_p$, initially $(1,x)$ for a secret $x$, and the algorithm is told whether $x=1$. A deterministic generic algorithm never sees table entries. At each of its $q$ steps it chooses, from the replies it has seen so far, handles $i,j$ and scalars $a,b$; the oracle appends $aT_i+bT_j$ (an out-of-range handle reads $0$) and replies, for every earlier entry, whether it equals the new one. At the end the algorithm outputs a guess computed from all the replies."
   ],
-  "approval": "APPROVED"
+  "lockStatus": "LOCKED"
  },
  {
   "id": "shouppmf",
@@ -291,7 +291,7 @@
   "quotes": [
    "Let $p$ be prime and $q\\in\\mathbb{N}$. Let $\\mu$ be any probability distribution on finite sets of linear polynomials over $\\mathbb{F}_p$ whose support consists of sets of at most $q+2$ polynomials. If $T$ is drawn from $\\mu$ and $x$ is uniform on $\\mathbb{F}_p$ and independent of $T$, the probability that two distinct members of $T$ agree at $x$ is at most $\\binom{q+2}{2}/p$."
   ],
-  "approval": "APPROVED"
+  "lockStatus": "LOCKED"
  },
  {
   "id": "shouppmfsq",
@@ -300,7 +300,7 @@
   "quotes": [
    "Let $p$ be prime and $q\\in\\mathbb{N}$. Let $\\mu$ be any probability distribution on finite sets of linear polynomials over $\\mathbb{F}_p$ whose support consists of sets of at most $q+2$ polynomials. If $T$ is drawn from $\\mu$ and $x$ is uniform on $\\mathbb{F}_p$ and independent of $T$, the probability that two distinct members of $T$ agree at $x$ is at most $(q+2)^2/(2p)$."
   ],
-  "approval": "APPROVED"
+  "lockStatus": "LOCKED"
  },
  {
   "id": "shoupdist",
@@ -310,7 +310,7 @@
    "Let $p$ be prime. For every randomized generic algorithm making $q$ queries and every event $E$ on the moves, the guess and the secret, the probabilities of $E$ in the real and in the ideal game differ by at most the probability, in the ideal game, that two distinct polynomials of the simulated table agree at $x$.",
    "A randomized generic algorithm with moves in a set $M$ consists of a kernel that, from its own past moves and all oracle replies so far, gives a probability distribution over its next move; a map assigning to each move a query $(i,j,a,b)$; and a kernel that, from all moves and replies, gives a probability distribution over its final guess in $\\mathbb{F}_p$. In the real game the secret $x$ is uniform on $\\mathbb{F}_p$, the oracle table starts as $(1,x)$, each move's query appends $aT_i+bT_j$ (an out-of-range handle reads $0$) and the algorithm is told, for every earlier entry, whether it equals the new one; the game returns the moves, the guess and $x$. In the ideal game the same algorithm runs against the table of linear polynomials, starting from $(1,X)$, and the secret $x$ is drawn uniformly and independently of the run."
   ],
-  "approval": "APPROVED"
+  "lockStatus": "LOCKED"
  },
  {
   "id": "shoupadv",
@@ -320,7 +320,7 @@
    "Let $p$ be prime. For every randomized generic algorithm making $q$ queries and every event $E$ on the moves, the guess and the secret, the probabilities of $E$ in the real and in the ideal game differ by at most $(q+2)^2/(2p)$.",
    "A randomized generic algorithm with moves in a set $M$ consists of a kernel that, from its own past moves and all oracle replies so far, gives a probability distribution over its next move; a map assigning to each move a query $(i,j,a,b)$; and a kernel that, from all moves and replies, gives a probability distribution over its final guess in $\\mathbb{F}_p$. In the real game the secret $x$ is uniform on $\\mathbb{F}_p$, the oracle table starts as $(1,x)$, each move's query appends $aT_i+bT_j$ (an out-of-range handle reads $0$) and the algorithm is told, for every earlier entry, whether it equals the new one; the game returns the moves, the guess and $x$. In the ideal game the same algorithm runs against the table of linear polynomials, starting from $(1,X)$, and the secret $x$ is drawn uniformly and independently of the run."
   ],
-  "approval": "APPROVED"
+  "lockStatus": "LOCKED"
  },
  {
   "id": "shouprsq",
@@ -330,7 +330,7 @@
    "Let $p$ be prime. For every randomized generic algorithm making $q$ queries, the probability in the real game that its guess equals the secret $x$ is at most $(q+2)^2/(2p)$.",
    "A randomized generic algorithm with moves in a set $M$ consists of a kernel that, from its own past moves and all oracle replies so far, gives a probability distribution over its next move; a map assigning to each move a query $(i,j,a,b)$; and a kernel that, from all moves and replies, gives a probability distribution over its final guess in $\\mathbb{F}_p$. In the real game the secret $x$ is uniform on $\\mathbb{F}_p$, the oracle table starts as $(1,x)$, each move's query appends $aT_i+bT_j$ (an out-of-range handle reads $0$) and the algorithm is told, for every earlier entry, whether it equals the new one; the game returns the moves, the guess and $x$. In the ideal game the same algorithm runs against the table of linear polynomials, starting from $(1,X)$, and the secret $x$ is drawn uniformly and independently of the run."
   ],
-  "approval": "APPROVED"
+  "lockStatus": "LOCKED"
  },
  {
   "id": "shoupsqrt",
@@ -340,6 +340,6 @@
    "Let $p$ be prime. For every randomized generic algorithm making $q$ queries, if the probability in the real game that its guess equals the secret $x$ is at least $\\varepsilon\\ge0$, then $\\sqrt{2p\\varepsilon}\\le q+2$.",
    "A randomized generic algorithm with moves in a set $M$ consists of a kernel that, from its own past moves and all oracle replies so far, gives a probability distribution over its next move; a map assigning to each move a query $(i,j,a,b)$; and a kernel that, from all moves and replies, gives a probability distribution over its final guess in $\\mathbb{F}_p$. In the real game the secret $x$ is uniform on $\\mathbb{F}_p$, the oracle table starts as $(1,x)$, each move's query appends $aT_i+bT_j$ (an out-of-range handle reads $0$) and the algorithm is told, for every earlier entry, whether it equals the new one; the game returns the moves, the guess and $x$. In the ideal game the same algorithm runs against the table of linear polynomials, starting from $(1,X)$, and the secret $x$ is drawn uniformly and independently of the run."
   ],
-  "approval": "APPROVED"
+  "lockStatus": "LOCKED"
  }
 ]

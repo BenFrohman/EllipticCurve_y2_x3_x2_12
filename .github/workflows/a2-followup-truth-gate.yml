@@ -26,4 +26,4 @@ jobs:
       - name: Get Mathlib cache
         run: lake exe cache get
       - name: Verify follow-up lock
-        run: bash scripts/a2-followup-verify-lock.sh --require-approval
+        run: bash scripts/a2-followup-verify-lock.sh --require-locked
