@@ -31,6 +31,7 @@ import EllipticCurve_y2_x3_x2_12.A2Follow.ShoupGGM
 import EllipticCurve_y2_x3_x2_12.A2Follow.ShoupPMF
 import EllipticCurve_y2_x3_x2_12.A2Follow.Complexity
 import EllipticCurve_y2_x3_x2_12.A2Follow.Bridge
+import EllipticCurve_y2_x3_x2_12.A2Follow.Implications
 import EllipticCurve_y2_x3_x2_12.A2Follow.SqrtBarrier
 import EllipticCurve_y2_x3_x2_12.A2FollowupSemantics
 import EllipticCurve_y2_x3_x2_12.A2FollowupTruthGateAudit
