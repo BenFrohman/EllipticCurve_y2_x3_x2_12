@@ -3,7 +3,7 @@
   "semantics_module": "EllipticCurve_y2_x3_x2_12.Semantics",
   "audit_file": "EllipticCurve_y2_x3_x2_12/TruthGateAudit.lean",
   "paper_path": "paper/elliptic_curve_y2_x3_x2_12.tex",
-  "paper_sha256": "585de924290ce6386d6f3668f6d22b58c246d274a7e71de5a5c3dd90e21e33ed",
+  "paper_sha256": "d47f2db3f09029d458bb8e661faab512ab6663525e11b4162834e7e41ea0a7c7",
   "paper_section": "Whole paper. Every result the paper claims (its \"Scope of claims\" paragraph): Theorems thm:disc, thm:counts, thm:twotorsion, thm:half, thm:tors, thm:translate, thm:local, thm:rank, thm:liupass, Propositions prop:nonvacuous, prop:A1, prop:A2",
   "main_theorems": [
     "EllipticCurve_y2_x3_x2_12.Torsion.discriminant_eq",
@@ -37,6 +37,6 @@
   "toolchain": "leanprover/lean4:v4.22.0",
   "mathlib_rev": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
   "locked_on_base_commit": "9689cc17122f3dfd8f7766c74affc4eb23319818",
-  "approver": "Benjamin Stanley Frohman (approval relayed 2026-12-09 02:52 CT: put this repository's paper under the Truth Gate)",
+  "locked_by": "Benjamin Stanley Frohman (relayed 2026-12-09 02:52 CT: put this repository's paper under the Truth Gate)",
   "certifying": true
 }
