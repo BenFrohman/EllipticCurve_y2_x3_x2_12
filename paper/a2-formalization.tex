@@ -16,19 +16,18 @@
 % ---- Front matter: author + ORCID + affiliation; no email ----
 \renewcommand{\shorttitle}{Conditional Lean 4 framework toward (A2) $\Rightarrow\mathrm{P}\neq\mathrm{NP}$}
 \renewcommand{\papersubtitle}{(A2) is an open conjecture (Conjecture A2). Neither (A2) nor the implication (A2)~$\Rightarrow\mathrm{P}\neq\mathrm{NP}$ is proved here.}
-\renewcommand{\paperdate}{15 December 2026}
-% DOI reserved by Zenodo for version 1.1.1 (record 25139502; concept record 25012252, concept DOI 10.5281/zenodo.25012252). Prior versions: 25018501 (v1.1), 25012253 (v1.0).
-\renewcommand{\paperdoi}{10.5281/zenodo.25139502}
+\renewcommand{\paperdate}{18 December 2026}
+% Zenodo DOI for version 1.1.2 (record 25373397; concept record 25012252, concept DOI 10.5281/zenodo.25012252). Prior versions: 25139502 (v1.1.1), 25018501 (v1.1), 25012253 (v1.0).
+\renewcommand{\paperdoi}{10.5281/zenodo.25373397}
 \fancyhead[L]{\footnotesize\scshape B.\,S.~Frohman}
 \renewcommand{\frohmantitle}[1]{%
   \thispagestyle{plain}%
   \begin{center}
-  {\small\scshape\color{blue!50!black} Conditional framework --- (A2) is \emph{not} proved; this is not a proof of $\mathrm{P}\neq\mathrm{NP}$\par}\vspace{10pt}
   {\LARGE\bfseries #1\par}\vspace{6pt}
   \ifx\papersubtitle\empty\else{\large\itshape\papersubtitle\par}\vspace{6pt}\fi
   \vspace{6pt}{\large\scshape Benjamin Stanley Frohman\par}\vspace{2pt}
   {\small ORCID \href{https://orcid.org/0009-0006-7068-3718}{0009-0006-7068-3718}\quad$\cdot$\quad Independent Researcher, Texas, United States\par}\vspace{2pt}
-  {\small\paperdate\par}\vspace{2pt}
+  {\small Version 1.1.2 $\cdot$ \paperdate\par}\vspace{2pt}
   \ifdefempty{\paperdoi}%
     {}%
     {\small DOI \doi{\paperdoi}\par}
@@ -61,11 +60,6 @@
 \hypersetup{pdftitle={A Conditional Lean 4 Framework Toward A2 implies P != NP: Faithful Formalization of an Elliptic-Curve Discrete-Log Conjecture, Barrier Isolation, and Verified Sanity Checks},pdfauthor={Benjamin Stanley Frohman}}
 \frohmantitle{A Conditional Lean 4 Framework Toward (A2)\,$\Rightarrow\mathrm{P}\neq\mathrm{NP}$: Faithful Formalization of an Elliptic-Curve Discrete-Logarithm Conjecture, Barrier Isolation, and Verified Sanity Checks}
 
-\begin{scopebox}
-\textbf{In one sentence.} We formalize in Lean~4 the discrete-logarithm hardness conjecture (A2) on $y^2=x^3+x^2-12$ against Mathlib's polynomial-time Turing machines, prove it equivalent to one-wayness of $k\mapsto kP$ and audit it against degenerate readings, and prove, \emph{conditional on two named and unproved Turing-machine facts}, a generic reduction from fast inverters to fast distinguishers; (A2) itself and the implication (A2)~$\Rightarrow\Pclass\neq\NPclass$ are \textbf{not} proved.
-
-\textbf{Scope and honest framing.} (1)~\textbf{(A2) is an open conjecture (Conjecture A2)} ($\mathsf{A2}_{\mathrm{faithful}}$ in the Lean sources); no theorem proves it, and the repository states that no theorem may conclude it. (2)~\textbf{No theorem proves (A2)~$\Rightarrow\Pclass\neq\NPclass$.} That implication is the goal of the programme of which this note is a stage; here it appears only as an informal sketch (Section~\ref{sec:pnp}), and the Turing-machine formalization it needs is in progress, not done. This note resolves no open problem and makes no claim about the Millennium problem. (3)~The headline merged result is the \emph{conditional} reduction \lean{full_prg_distinguisher_reduction} (Section~\ref{sec:follow}); it depends on the named, \emph{unproved} propositions \lean{PolyTimeComp} and \lean{PolyTimeSelfEq}, and it is stated for an arbitrary bit-string map, not instantiated for $k\mapsto kP$ on $\EC$. (4)~The generic-group material is collision counting together with Shoup's bound for deterministic and for randomized adaptive generic algorithms in Maurer's handle model (Sections~\ref{sec:shoup} and~\ref{sec:shouppmf}); that bound limits only algorithms that touch the group through the oracle, so it says nothing about Turing machines that read the coordinates of points, and it does not support (A2). The efficiency of blinding is not formalized. No time-bounded Kolmogorov-complexity ($K^t$) statement is formalized, and ``ECDLP $\in\NPclass$'' is not a Lean theorem. All Lean-checked claims below carry their Lean name; everything else is cited or sketched and labelled as such.
-\end{scopebox}
 
 \begin{abstract}
 We give a faithful Lean~4 formalization of the discrete-logarithm hardness conjecture (A2) on the elliptic curve $\EC\colon y^2=x^3+x^2-12$ over finite fields $\mathbb{F}_p$, $p\nmid 30$. An adversary is a deterministic, uniform Turing machine in Mathlib's \mlean{FinTM2} model running in polynomial time in the length of its input $1^n\,0\,\langle p_n\rangle\langle P_n\rangle\langle Q\rangle$; its success is the exact rational probability, over a uniform exponent $k<\ord P_n$, of returning a preimage of $kP_n$. We prove that (A2) for a family of base points is \emph{equivalent} to one-wayness of $k\mapsto kP_n$ against polynomial-time adversaries, and that the existence of a polynomial-time samplable family satisfying (A2) is equivalent to an explicit lower bound against every polynomial-time Turing machine. A faithfulness audit shows the adversary class is non-empty, the measure is a genuine probability, (A2) forces $1/\ord P_n$ to be negligible, and (A2) is false for every bounded-order family (for instance $p=7$, $P=(2,0)$). We then record the follow-up modules: counting facts for maps between bit strings; a bridge between machines and bit maps; a reduction ``fast inverter $\Rightarrow$ fast distinguisher'' that is proved \emph{conditional on} two named, unproved facts about composition of polynomial-time machines; blinding on $\langle P\rangle$; generic-group collision counting; and Shoup's bound $\bigl(\binom{q+2}{2}+1\bigr)/p\le(q+2)^2/(2p)$ on the success probability of a deterministic generic algorithm making $q$ queries in Maurer's handle model, which limits generic algorithms only; the same bound for randomized adaptive generic algorithms, with the real-versus-ideal comparison and the square-root barrier $\sqrt{2p\varepsilon}\le q+2$ for success probability $\varepsilon$, is proved in Section~\ref{sec:shouppmf}. Related work and the barriers (relativization, natural proofs, algebrization, $\NPclass$-hardness of discrete logarithm) that any route from (A2) to $\Pclass\neq\NPclass$ must respect are stated and cited, not formalized. Conjecture A2 is open; no theorem here proves it, and none proves that it implies $\Pclass\neq\NPclass$. All Lean results depend only on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, with no \texttt{sorry}, as confirmed by the continuous-integration runs at the certified main commit \texttt{4b0462fd70c625c1eeb902dbef59df9f88391bfb}, which contains the Lean development cited here (Section~\ref{sec:repro}).
