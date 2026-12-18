@@ -13,18 +13,18 @@
 
 \renewcommand{\shorttitle}{Generic $\sqrt{p}$ barrier and the open bridge from A2 to P$\neq$NP}
 \renewcommand{\papersubtitle}{We prove unconditionally that no generic algorithm beats $\sqrt{p}$. Conjecture A2 and $\mathrm{P}\neq\mathrm{NP}$ remain open; NP membership of discrete-log bit-decision is not yet a Lean theorem.}
-\renewcommand{\paperdate}{15 December 2026}
-\renewcommand{\paperdoi}{}
+\renewcommand{\paperdate}{18 December 2026}
+\renewcommand{\paperdoi}{10.5281/zenodo.25373397}
 \fancyhead[L]{\footnotesize\scshape B.\,S.~Frohman}
 \renewcommand{\frohmantitle}[1]{%
   \thispagestyle{plain}%
   \begin{center}
-  {\small\scshape\color{blue!50!black} Follow-up --- Conjecture A2 is \emph{not} proved; this is not a proof of $\mathrm{P}\neq\mathrm{NP}$\par}\vspace{10pt}
   {\LARGE\bfseries #1\par}\vspace{6pt}
   \ifx\papersubtitle\empty\else{\large\itshape\papersubtitle\par}\vspace{6pt}\fi
   \vspace{6pt}{\large\scshape Benjamin Stanley Frohman\par}\vspace{2pt}
   {\small ORCID \href{https://orcid.org/0009-0006-7068-3718}{0009-0006-7068-3718}\quad$\cdot$\quad Independent Researcher, Texas, United States\par}\vspace{2pt}
-  {\small\paperdate\par}
+  {\small Version 1.1.2 $\cdot$ \paperdate\par}\vspace{2pt}
+  {\small DOI \doi{\paperdoi}\par}
   \end{center}\vspace{4pt}}
 
 \newcommand{\Fp}{\mathbb{F}_p}
@@ -36,11 +36,6 @@
 \hypersetup{pdftitle={Generic sqrt(p) barrier and the open bridge from A2 to P!=NP},pdfauthor={Benjamin Stanley Frohman}}
 \frohmantitle{The Unconditional Generic $\sqrt{p}$ Barrier, and an Honest Plan for (A2)\,$\Rightarrow\mathrm{P}\neq\mathrm{NP}$}
 
-\begin{scopebox}
-\textbf{In one sentence.} We prove unconditionally, in Maurer's equality-pattern handle model, that every randomized generic algorithm making $q$ group-oracle queries succeeds at discrete log with probability at most $(q+2)^2/(2p)$, hence needs $\Omega(\sqrt{p})$ queries for constant success; we prove the logical core that a perfect polynomial-time discrete-log inverter refutes Conjecture~A2; and we state plainly that a faithful Lean proof of $\mathrm{A2}\Rightarrow\Pclass\neq\NPclass$ still requires proving that discrete-log bit-decision is in $\NPclass$ as a \mlean{FinTM2} verifier, together with composition of polynomial-time machines (a Mathlib \texttt{proof\_wanted}) and NP-search self-reduction.
-
-\textbf{What is not claimed.} Conjecture A2 is \textbf{not} proved. $\Pclass\neq\NPclass$ is \textbf{not} proved. The Shoup bound does \textbf{not} imply A2. NP membership of the bit-decision language is \textbf{not} assumed as a hypothesis in any public theorem of this note. No ``first formalization'' claim (CertiCrypt, EasyCrypt and others have prior generic-group mechanizations).
-\end{scopebox}
 
 \begin{abstract}
 On $E\colon y^2=x^3+x^2-12$, Conjecture~A2 ($\mathsf{A2}_{\mathrm{faithful}}$) is an asymptotic hardness assumption against Mathlib's polynomial-time \mlean{FinTM2} adversaries. This follow-up records four steps.

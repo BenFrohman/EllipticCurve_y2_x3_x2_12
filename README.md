@@ -1,7 +1,7 @@
 # EllipticCurve_y2_x3_x2_12
 
 [![Lean CI](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/lean.yml) [![Kernel certificate](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/kernel-certificate.yml/badge.svg?branch=main)](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/kernel-certificate.yml) [![truth-gate](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/truth-gate.yml/badge.svg?branch=main)](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/truth-gate.yml) [![Paper PDF](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/paper.yml/badge.svg?branch=main)](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/paper.yml) [![Layout and headers](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/layout.yml/badge.svg?branch=main)](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/layout.yml) [![Lake manifest](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/lake-manifest.yml/badge.svg?branch=main)](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/lake-manifest.yml) [![A2 Truth Gate](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/a2-truth-gate.yml/badge.svg?branch=main)](https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/workflows/a2-truth-gate.yml)
-[![Code: Apache-2.0](https://img.shields.io/badge/code-Apache%202.0-blue.svg)](LICENSE) [![Paper: CC BY 4.0](https://img.shields.io/badge/paper-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/) [![Lean 4.22.0](https://img.shields.io/badge/Lean-v4.22.0-purple.svg)](lean-toolchain) [![ORCID](https://img.shields.io/badge/ORCID-0009--0006--7068--3718-brightgreen.svg)](https://orcid.org/0009-0006-7068-3718) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25139502.svg)](https://doi.org/10.5281/zenodo.25139502)
+[![Code: Apache-2.0](https://img.shields.io/badge/code-Apache%202.0-blue.svg)](LICENSE) [![Paper: CC BY 4.0](https://img.shields.io/badge/paper-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/) [![Lean 4.22.0](https://img.shields.io/badge/Lean-v4.22.0-purple.svg)](lean-toolchain) [![ORCID](https://img.shields.io/badge/ORCID-0009--0006--7068--3718-brightgreen.svg)](https://orcid.org/0009-0006-7068-3718) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25373397.svg)](https://doi.org/10.5281/zenodo.25373397)
 
 © 2026 Benjamin Stanley Frohman. Author: [Benjamin Stanley Frohman](https://orcid.org/0009-0006-7068-3718)
 (ORCID 0009-0006-7068-3718), Independent Researcher, Texas, United States.
@@ -49,7 +49,7 @@ equivalent to the statements of the Lean theorems, and CI fails if the paper and
 
 `LiuPass/A2.lean` states Conjecture A2 (formerly labeled assumption (A2)) of this repository's framework as a plain `Prop`, not an axiom, over deterministic,
 uniform polynomial-time Turing machines in Mathlib's model (`FinTM2`, `TM2ComputableInPolyTime`).
-**(A2) is not proved here, and is open.** Precisely, (A2) for a family of base points says that
+Conjecture (A2) is an open hypothesis in this framework. Precisely, (A2) for a family of base points says that
 the point generator `k ↦ k • Pₙ` on `E(𝔽_{pₙ})` is one-way against those adversaries. It is a
 statement about this specific family and adversary class, not the existence of one-way functions
 in general.
@@ -115,16 +115,16 @@ Paper PDF (artifact `paper-pdf` with SHA256SUMS), Layout and headers, Lake manif
 ## Citation
 
 Benjamin Stanley Frohman, *Point Counts, Rational 2-Power Torsion and a Liu–Pass-Style Bridge for
-the Curve y² = x³ + x² − 12*, Lean 4 formalization, version 1.1.1, published 15 December 2026, DOI [10.5281/zenodo.25139502](https://doi.org/10.5281/zenodo.25139502) (concept DOI [10.5281/zenodo.25012252](https://doi.org/10.5281/zenodo.25012252), which resolves to the newest version); repository https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12. See [CITATION.cff](CITATION.cff).
+the Curve y² = x³ + x² − 12*, Lean 4 formalization, version 1.1.2, 18 December 2026, DOI [10.5281/zenodo.25373397](https://doi.org/10.5281/zenodo.25373397) (concept DOI [10.5281/zenodo.25012252](https://doi.org/10.5281/zenodo.25012252), which resolves to the newest version); repository https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12. See [CITATION.cff](CITATION.cff).
 
 ```bibtex
 @software{frohman_ec_y2_x3_x2_12_2026,
   author  = {Frohman, Benjamin Stanley},
   title   = {Point Counts, Rational 2-Power Torsion and a Liu--Pass-Style Bridge for the Curve $y^2 = x^3 + x^2 - 12$ (Lean 4 formalization)},
   year    = {2026},
-  url     = {https://doi.org/10.5281/zenodo.25139502},
-  doi     = {10.5281/zenodo.25139502},
-  note    = {Version 1.1.1; concept DOI 10.5281/zenodo.25012252; ORCID 0009-0006-7068-3718}
+  url     = {https://doi.org/10.5281/zenodo.25373397},
+  doi     = {10.5281/zenodo.25373397},
+  note    = {Version 1.1.2; concept DOI 10.5281/zenodo.25012252; ORCID 0009-0006-7068-3718}
 }
 ```
 
