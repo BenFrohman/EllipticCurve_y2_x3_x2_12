@@ -130,3 +130,13 @@ open EllipticCurve_y2_x3_x2_12.LiuPass
 #print axioms EllipticCurve_y2_x3_x2_12.A2Follow.Shoup.ideal_success_le
 #print axioms EllipticCurve_y2_x3_x2_12.A2Follow.Shoup.prob_rand_dlog_success_le
 #print axioms EllipticCurve_y2_x3_x2_12.A2Follow.Shoup.prob_rand_dlog_success_le_sq
+
+#print axioms EllipticCurve_y2_x3_x2_12.A2Follow.HardCurveGenerator_iff_A2_faithful
+#print axioms EllipticCurve_y2_x3_x2_12.A2Follow.dlVerifierLang_inNP
+#print axioms EllipticCurve_y2_x3_x2_12.A2Follow.Hyp_DL_bit_decision_in_NP_of_verifier
+#print axioms EllipticCurve_y2_x3_x2_12.A2Follow.Hyp_NP_search_self_reduces_of_witness_finder
+#print axioms EllipticCurve_y2_x3_x2_12.A2Follow.invSucc_eq_one_of_forall_inv
+#print axioms EllipticCurve_y2_x3_x2_12.A2Follow.perfect_poly_inverter_of_PeqNP
+#print axioms EllipticCurve_y2_x3_x2_12.A2Follow.PeqNP_implies_not_HardCurveGenerator
+#print axioms EllipticCurve_y2_x3_x2_12.A2Follow.A2_implies_P_ne_NP
+#print axioms EllipticCurve_y2_x3_x2_12.A2Follow.A2_faithful_implies_P_ne_NP
