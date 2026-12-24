@@ -35,3 +35,5 @@ import EllipticCurve_y2_x3_x2_12.A2Follow.Implications
 import EllipticCurve_y2_x3_x2_12.A2Follow.SqrtBarrier
 import EllipticCurve_y2_x3_x2_12.A2FollowupSemantics
 import EllipticCurve_y2_x3_x2_12.A2FollowupTruthGateAudit
+import EllipticCurve_y2_x3_x2_12.A2ImplicationsSemantics
+import EllipticCurve_y2_x3_x2_12.A2ImplicationsTruthGateAudit
