@@ -38,9 +38,13 @@ equivalent to the statements of the Lean theorems, and CI fails if the paper and
 * **Conjecture A2** ((A2) for an efficient adversary class) is an open, named conjecture of the bridge, never an
   axiom. For the specific family of this repository it says exactly that `k ↦ k • Pₙ` on
   `E(𝔽_{pₙ})` is one-way against deterministic uniform polynomial-time adversaries (see the
-  section on (A2) below). That (A2) would imply P ≠ NP is only a sketch (paper
-  `paper/a2-formalization.tex`, Section 5) and is not formalized. The bridge is not the Liu–Pass
-  theorem.
+  section on (A2) below). The implication (A2) ⇒ P ≠ NP is formalized on `main` only as the
+  **conditional** theorem `A2_implies_P_ne_NP` (`A2Follow/Implications.lean`):
+  `Hyp_DL_verifier_in_NP → Hyp_NP_witness_finder → HardCurveGenerator → PneNP`, under three
+  explicit, unproved hypotheses: `HardCurveGenerator` (= `LiuPass.A2_faithful`, Conjecture A2),
+  `Hyp_DL_verifier_in_NP` and `Hyp_NP_witness_finder`. The paper's Section 5 sketch
+  (`paper/a2-formalization.tex`) is the informal source. Neither Conjecture A2 nor P ≠ NP is
+  proved unconditionally. The bridge is not the Liu–Pass theorem.
 * The injectivity of reduction on torsion (a hypothesis of Thm 5), the minimality of the model, the
   passage from the congruences of Thm 7 to local insolubility, the descent identity and the Selmer
   orders (hypotheses of Thm 8), and the rank of E(ℚ). No unconditional rank statement is claimed.
@@ -65,9 +69,13 @@ What is kernel-checked (the ten core theorems below, plus 25 more in the follow-
   is non-empty, the success measure is a genuine probability, and (A2) is **false** for every
   family of bounded order, so it cannot hold through a loophole.
 
-The informal implication "(A2) ⇒ P ≠ NP" is only a sketch (paper, section "One-way functions and P versus NP"); it is **not**
-formalized here. Nothing in this repository proves (A2), P ≠ NP, or the existence of one-way
-functions.
+The implication "(A2) ⇒ P ≠ NP" (paper, section "One-way functions and P versus NP", an informal
+sketch there) is formalized here only **conditionally**, as `A2_implies_P_ne_NP`
+(`A2Follow/Implications.lean`): `Hyp_DL_verifier_in_NP → Hyp_NP_witness_finder →
+HardCurveGenerator → PneNP`. Its three hypotheses, `HardCurveGenerator` (= `A2_faithful`,
+Conjecture A2), `Hyp_DL_verifier_in_NP` and `Hyp_NP_witness_finder`, are explicit named `Prop`s
+and are **not** proved. Nothing in this repository proves (A2), P ≠ NP, or the existence of
+one-way functions.
 
 ## A2 follow-up modules (`EllipticCurve_y2_x3_x2_12/A2Follow/`)
 
@@ -82,7 +90,9 @@ What these files prove, and what they do **not**:
 * `ShoupGGM`: Shoup's generic-group bound for discrete logarithms in Maurer's handle model. A deterministic generic algorithm that makes `q` adaptive queries (each appends `a·Tᵢ + b·Tⱼ` to a hidden table over `ZMod p` and reveals the equality pattern) outputs a uniform secret `x` with probability at most `((q+2).choose 2 + 1)/p ≤ (q+2)²/(2p)` (`prob_dlog_success_le`, `prob_dlog_success_le_sq`), together with the collision lemmas (a)–(c) (`linear_forms_agree_le_one`, `card_collisionSecrets_le`, `prob_collision_le_sq`). This bounds **generic** algorithms only: it says nothing about algorithms that read point coordinates on the curve, does not prove (A2) or any concrete discrete-log hardness, and says nothing about P vs NP. Randomized generic algorithms are covered by `ShoupPMF` below. Truth Gate lock entries `shoupa`–`shoupdsq` are **LOCKED** (recorded under the author's standing rule of 2026-12-15 (4:44 PM CT)).
 * `ShoupPMF`: the same bound for **randomized, adaptive** generic algorithms, with all randomness in Mathlib's `PMF` monad. For any distribution of transcripts (finite sets of at most `q+2` linear forms) independent of a uniform secret, the collision probability is at most `(q+2).choose 2/p ≤ (q+2)²/(2p)` (`prob_collision_pmf_le`, `prob_collision_pmf_le_sq`). The real game (oracle on `1, x`) and the ideal game (oracle on formal linear forms, independent of `x`) are run step by step in the `PMF` monad; `play_eq_of_good` proves by induction over the steps that they give the same probability to every history without a collision, so for every event `E` the two games differ by at most `Pr[collision]` (`real_ideal_dist_le_bad`) and by at most `(q+2)²/(2p)` (`real_ideal_advantage_le`), and the success probability is at most `(q+2)²/(2p)` (`prob_rand_dlog_success_le_sq`). The oracle reveals the equality pattern; Shoup's random labels are not modelled. Generic algorithms only: nothing about (A2), concrete curves, or P vs NP. Lock entries `shouppmf`, `shouppmfsq`, `shoupdist`, `shoupadv`, `shouprsq` and the square-root-barrier corollary `shoupsqrt` (`sqrt_le_of_rand_dlog_success_ge`: success `ε ≥ 0` forces `√(2pε) ≤ q + 2`) are **LOCKED** (recorded under the author's standing rule of 2026-12-15 (4:44 PM CT)).
 
-(A2) is Conjecture A2, an open `Prop` in Lean (not an axiom); nothing here proves A2 or A2 ⇒ P ≠ NP. Axiom output for every declaration is produced by CI (`AxiomAudit.lean`).
+* `Implications`: the **conditional** implication `A2_implies_P_ne_NP`, of type `Hyp_DL_verifier_in_NP → Hyp_NP_witness_finder → HardCurveGenerator → PneNP`, with all three hypotheses explicit and unproved. It is locked by the Truth Gate entry `a2pnp` (`EllipticCurve_y2_x3_x2_12/A2ImplicationsSemantics.lean`, `a2-implications-truth-gate.lock.json`, `scripts/a2-implications-verify-lock.sh`).
+
+(A2) is Conjecture A2, an open `Prop` in Lean (not an axiom); nothing here proves A2 or P ≠ NP, and A2 ⇒ P ≠ NP is proved only conditionally, under the three explicit hypotheses above. Axiom output for every declaration is produced by CI (`AxiomAudit.lean`).
 
 ## Truth Gate for (A2)
 

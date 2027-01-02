@@ -140,3 +140,5 @@ open EllipticCurve_y2_x3_x2_12.LiuPass
 #print axioms EllipticCurve_y2_x3_x2_12.A2Follow.PeqNP_implies_not_HardCurveGenerator
 #print axioms EllipticCurve_y2_x3_x2_12.A2Follow.A2_implies_P_ne_NP
 #print axioms EllipticCurve_y2_x3_x2_12.A2Follow.A2_faithful_implies_P_ne_NP
+#print axioms EllipticCurve_y2_x3_x2_12.A2ImplicationsSemantics.intended_correspondence_a2pnp
+#print axioms EllipticCurve_y2_x3_x2_12.A2ImplicationsSemantics.A2_implies_P_ne_NP_locked

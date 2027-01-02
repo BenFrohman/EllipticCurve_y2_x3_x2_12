@@ -1,0 +1,51 @@
+{
+  "schema": 2,
+  "repo": "BenFrohman/EllipticCurve_y2_x3_x2_12",
+  "toolchain": "leanprover/lean4:v4.22.0",
+  "semantics": "EllipticCurve_y2_x3_x2_12/A2ImplicationsSemantics.lean",
+  "lockRecord": {
+    "status": "LOCKED",
+    "standingRule20261215": "STANDING RULE (author, 2026-12-15 4:44 PM CT): no paper waits on the author to publish; once the paper is verified to match the repository's proven Lean statements, the lock entries are recorded LOCKED under this rule.",
+    "authorApproval": "Author approved the Semantics lock for A2_implies_P_ne_NP on 2026-12-23 (CT).",
+    "note": "The kernel certifies equivalence of the conditional repository theorem A2_implies_P_ne_NP (Hyp_DL_verifier_in_NP -> Hyp_NP_witness_finder -> HardCurveGenerator -> PneNP) to an independent transcription of the paper's informal implication, with all three hypotheses explicit on both sides. It does not prove A2_faithful / HardCurveGenerator, Hyp_DL_verifier_in_NP, Hyp_NP_witness_finder, or P != NP."
+  },
+  "standard_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "paper": {
+    "path": "paper/a2-formalization.tex",
+    "sha256": "e70e8c9ccce1a365ace0f9dc6d87544fffe38a054ac4fbb14d9f402c1a7262a0",
+    "section": "Section 5, One-way functions and P versus NP, paragraph (A2) implies P != NP (informal)"
+  },
+  "openHypothesis": "HardCurveGenerator (= A2_faithful), Hyp_DL_verifier_in_NP and Hyp_NP_witness_finder are unproved; PneNP is not proved",
+  "transcriptionRegionSha256": "45f693ef144c6f550edd2d00e7a5c1a037eeb0059c35283a75a68b51ef9c1013",
+  "entries": [
+    {
+      "id": "a2pnp",
+      "leanTheorem": "EllipticCurve_y2_x3_x2_12.A2Follow.A2_implies_P_ne_NP",
+      "publicTheorem": "EllipticCurve_y2_x3_x2_12.A2ImplicationsSemantics.A2_implies_P_ne_NP_locked",
+      "quotes": [
+        "Hence $\\mathsf{A2}_{\\mathrm{faithful}}\\Rightarrow\\Pclass\\neq\\NPclass$.",
+        "The relation $R=\\{(x,k): x\\text{ encodes }(1^n,p,P,Q)\\text{ and }kP=Q\\text{ with }k<2^{|x|}\\}$ is decidable in polynomial time by double-and-add",
+        "If $\\Pclass=\\NPclass$, a witness can be found in polynomial time by the standard self-reducibility of $\\NPclass$-search."
+      ],
+      "formalSideHypotheses": [
+        "Hyp_DL_verifier_in_NP",
+        "Hyp_NP_witness_finder",
+        "HardCurveGenerator"
+      ],
+      "paperSideHypotheses": [
+        "Paper.dlVerifierHyp",
+        "Paper.witnessFinderHyp",
+        "Paper.open_hypothesis"
+      ],
+      "paperClaimSha256": "fb65a91b7cdd73e79fc9de389865765d9047ca085dc59385daf23c6db48926a9",
+      "formalClaimSha256": "c0864fe13befa05a9dcd4a365d1ac50142511fb4368b9e74e88f1f1361daef26",
+      "correspondenceSha256": "9205e32ff40d5c4eda879b86a09345ec5a29e24093998f9c945b6e3a2c447375",
+      "publicTheoremSha256": "64d4d601bc110af344923d62eb98d19812e8f72144b4e0779e7e1b3588b0a95d",
+      "lockStatus": "LOCKED"
+    }
+  ]
+}

@@ -17,7 +17,14 @@ Hypotheses (not formalized):
 - Injectivity of reduction on torsion (red₇)
 - Minimality of the model; local insolubility from the congruences
 - Kummer kernel identification, Mordell–Weil structure, descent identity, Selmer orders, rank
-- (A2) for any efficient adversary class (open; one-wayness of this specific family against that class; (A2) ⇒ P ≠ NP is only a sketch, not formalized)
+- (A2) for any efficient adversary class (open; one-wayness of this specific family against that class)
+
+Conditional (formalized, with explicit unproved hypotheses):
+- (A2) ⇒ P ≠ NP is formalized on main as the conditional theorem `A2_implies_P_ne_NP`:
+  `Hyp_DL_verifier_in_NP → Hyp_NP_witness_finder → HardCurveGenerator → PneNP`, under the three
+  explicit unproved hypotheses `HardCurveGenerator` (= `A2_faithful`, Conjecture A2),
+  `Hyp_DL_verifier_in_NP` and `Hyp_NP_witness_finder`. Neither Conjecture A2 nor P ≠ NP is proved
+  unconditionally. Truth Gate lock entry `a2pnp`.
 
 No unconditional rank term is claimed.
 
