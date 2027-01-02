@@ -144,3 +144,13 @@ open EllipticCurve_y2_x3_x2_12.LiuPass
 #print axioms EllipticCurve_y2_x3_x2_12.A2Follow.tm2ComputableInPolyTime_comp
 #print axioms EllipticCurve_y2_x3_x2_12.A2Follow.polyTimeComp
 #print axioms EllipticCurve_y2_x3_x2_12.A2Follow.nonempty_tm2ComputableInPolyTime_comp
+
+#print axioms EllipticCurve_y2_x3_x2_12.A2Follow.selfEqComputerOfH
+#print axioms EllipticCurve_y2_x3_x2_12.A2Follow.polyTimeSelfEq
+#print axioms EllipticCurve_y2_x3_x2_12.A2Follow.distinguisher_is_polytime_uncond
+#print axioms EllipticCurve_y2_x3_x2_12.A2Follow.full_prg_distinguisher_reduction_uncond
+#print axioms EllipticCurve_y2_x3_x2_12.A2Follow.prependBits_polyTime
+#print axioms EllipticCurve_y2_x3_x2_12.A2Follow.appendBits_polyTime
+#print axioms EllipticCurve_y2_x3_x2_12.A2Follow.reverseBits_polyTime
+#print axioms EllipticCurve_y2_x3_x2_12.A2Follow.constBits_polyTime
+#print axioms EllipticCurve_y2_x3_x2_12.A2Follow.pairBitsLeft_polyTime
