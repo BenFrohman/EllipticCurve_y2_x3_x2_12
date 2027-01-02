@@ -1,0 +1,226 @@
+
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fontspec}
+\setmonofont[Scale=0.84]{DejaVu Sans Mono}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\emergencystretch=4em
+\sloppy
+
+\hypersetup{
+  pdftitle={Arithmetic of the Elliptic Curve y^2 = x^3 - x^2 - 12 and Conditional Complexity-Theoretic Reductions Under Explicitly Named Hypotheses: A Kernel-Certified Lean 4 Formalization},
+  pdfauthor={Benjamin Stanley Frohman},
+  pdfsubject={Kernel-certified Lean 4 formalization of E: y^2 = x^3 - x^2 - 12 and conditional complexity-theoretic reductions (BenFrohman/EllipticCurve_y2_x3_x2_12, commit 695a94bb5b55)},
+  pdfkeywords={elliptic curve 3936b1, Lean 4, Mathlib, Truth Gate, Semantics lock, conditional reductions, Shoup bound, one-way functions, formal verification}
+}
+
+\definecolor{codebg}{RGB}{248,249,250}
+\definecolor{codeframe}{RGB}{210,215,220}
+\definecolor{kwcolor}{RGB}{0,70,150}
+\definecolor{cmtcolor}{RGB}{90,110,95}
+
+\lstdefinelanguage{Lean4}{
+  morekeywords={theorem,lemma,def,structure,where,by,have,intro,exact,fun,forall,exists,open,namespace,end,noncomputable,abbrev,Prop,Type,let,in,if,then,else,import,unfold,constructor,refine,rw,simp},
+  sensitive=true,
+  morecomment=[l]{--},
+  morecomment=[n]{/-}{-/},
+  morestring=[b]"
+}
+
+\lstdefinestyle{lean}{
+  language=Lean4,
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\bfseries\color{kwcolor},
+  commentstyle=\itshape\color{cmtcolor},
+  backgroundcolor=\color{codebg},
+  frame=single,
+  rulecolor=\color{codeframe},
+  breaklines=true,
+  breakatwhitespace=false,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  aboveskip=8pt,
+  belowskip=8pt,
+  xleftmargin=4pt,
+  xrightmargin=4pt
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+
+\title{Arithmetic of the Elliptic Curve $y^2 = x^3 - x^2 - 12$ and\\
+Conditional Complexity-Theoretic Reductions Under Explicitly Named Hypotheses:\\
+A Kernel-Certified Lean~4 Formalization}
+\author{Benjamin Stanley Frohman\\
+Independent Researcher, Texas, United States\\
+ORCID: \href{https://orcid.org/0009-0006-7068-3718}{0009-0006-7068-3718}}
+\date{January 1, 2027}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present the kernel-certified Lean~4 and Mathlib formalization in \texttt{BenFrohman/EllipticCurve\_y2\_x3\_x2\_12} at commit \texttt{695a94bb5b55} (following the merge of PR~\#24), comprising 459 theorems across 25 built modules (35 of 35 source modules replayed through \texttt{lean4checker}, zero \texttt{sorry}, zero \texttt{admit}, and only standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}). The repository has two strictly separated layers. First, an unconditional arithmetic layer proves exact Weierstrass invariants of the elliptic curve $E : y^2 = x^3 - x^2 - 12$ (Cremona label \texttt{3936b1}): discriminant $\Delta = -2^9 \cdot 3 \cdot 41 = -62976$, bad-reduction primes $\{2, 3, 41\}$, good-reduction projective point counts $\#E(\F_7) = 10$ and $\#E(\F_{13}) = 19$, and structural torsion and translation lemmas. Second, a strictly conditional complexity-theoretic layer formalizes reductions connecting generic-group $\sqrt{p}$ lower bounds (Shoup~\cite{shoup1997}), one-wayness equivalences (\texttt{A2\_for\_iff\_oneWay\_poly}, \texttt{A2\_for\_iff\_oneWay}, \texttt{A2\_faithful\_iff\_core}), refutation of the open hardness hypothesis under a hypothetical perfect polynomial-time inverter (\texttt{not\_A2\_of\_perfect\_poly\_inverter\_locked}), and a conditional implication gated on three explicitly named open hypotheses: \texttt{Hyp\_DL\_verifier\_in\_NP}, \texttt{Hyp\_NP\_witness\_finder}, and \texttt{HardCurveGenerator} (Hypothesis~\texttt{A2}). Every public claim is locked by four independent, non-vacuous Truth Gate semantics files (\texttt{Semantics.lean}, \texttt{A2Semantics.lean}, \texttt{A2FollowupSemantics.lean}, and \texttt{A2ImplicationsSemantics.lean}), with all 40 \texttt{intended\_correspondence} theorems proved by bidirectional transport rather than \texttt{Iff.rfl}. None of the open complexity-theoretic hypotheses is proved or discharged here, and no unconditional separation of complexity classes is claimed.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction and Motivation}
+\label{sec:intro}
+
+The elliptic curve
+\[
+  E : y^2 = x^3 - x^2 - 12 \qquad (a_1 = 0,\; a_2 = -1,\; a_3 = 0,\; a_4 = 0,\; a_6 = -12)
+\]
+(Cremona label \texttt{3936b1}, conductor $3936 = 2^5 \cdot 3 \cdot 41$) serves as the concrete arithmetic host for a multi-stage Lean~4 formalization program examining both unconditional elliptic-curve arithmetic and strictly conditional cryptographic/complexity-theoretic reductions~\cite{frohman2026a2,frohman2026four_record,silverman2009}.
+
+When formalizing conditional complexity-theoretic reductions in a proof assistant, the paramount engineering requirement is \emph{hypothesis transparency}: every unproved cryptographic assumption, verifier-complexity hypothesis, and witness-finding hypothesis must appear as an explicit, named \texttt{Prop} parameter in both the formal Lean theorem and the independently transcribed paper claim. This paper documents the updated state of \texttt{BenFrohman/EllipticCurve\_y2\_x3\_x2\_12} at commit \texttt{695a94bb5b55}, including the newly locked conditional implication in \texttt{A2ImplicationsSemantics.lean} (PR~\#24), while preserving all previously locked manuscripts (\texttt{paper/a2-formalization.tex} and \texttt{paper/a2-followup.tex}) unmodified.
+
+\section{Unconditional Arithmetic Layer: Curve \texttt{3936b1}}
+\label{sec:arithmetic}
+
+In \texttt{Basic.lean}, \texttt{Curve12.lean}, and \texttt{Semantics.lean}, the Weierstrass model $E : y^2 = x^3 - x^2 - 12$ is constructed over $\Q$ and reduced modulo good primes.
+
+\begin{theorem}[Weierstrass Invariants and Good-Reduction Point Counts]
+\label{thm:ec-invariants}
+For $E : y^2 = x^3 - x^2 - 12$:
+\begin{enumerate}
+  \item The discriminant is $\Delta(E) = -62976 = -2^9 \cdot 3 \cdot 41$, so the primes of bad reduction are precisely $\{2, 3, 41\}$.
+  \item Over $\F_7$ and $\F_{13}$, $E$ has good reduction with projective group orders $\#E(\F_7) = 10$ and $\#E(\F_{13}) = 19$.
+  \item The point $P_0 = (4, 6)$ is a nonsingular affine rational point on $E(\Q)$ ($6^2 = 36 = 4^3 - 4^2 - 12$, $2 \cdot 6 \neq 0$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Direct evaluation of the Tate Weierstrass quantities gives $b_2 = 4a_2 = -4$, $b_4 = 0$, $b_6 = 4a_6 = -48$, $b_8 = 4 a_2 a_6 = 48$, and
+\[
+  \Delta = -b_2^2 b_8 - 8 b_4^3 - 27 b_6^2 + 9 b_2 b_4 b_6 = -16(48) - 27(2304) = -768 - 62208 = -62976 = -2^9 \cdot 3 \cdot 41.
+\]
+Exhaustive enumeration of $(x, y) \in \F_p^2$ solving $y^2 \equiv x^3 - x^2 - 12 \pmod p$ plus the point at infinity yields $\#E(\F_7) = 10$ and $\#E(\F_{13}) = 19$. Nonsingularity of $(4,6)$ follows from $y = 6 \neq 0$.
+\end{proof}
+
+\section{Conditional Complexity-Theoretic Reductions and Named Hypotheses}
+\label{sec:conditional}
+
+The second layer of the repository formalizes relationships between three explicitly named open hypotheses, none of which is proved in this repository:
+\begin{definition}[Explicitly Named Open Hypotheses]
+\begin{enumerate}
+  \item \texttt{HardCurveGenerator} (Hypothesis~\texttt{A2}): an open cryptographic hardness hypothesis postulating polynomial-time intractability of discrete-logarithm inversion for a designated curve-generator family.
+  \item \texttt{Hyp\_DL\_verifier\_in\_NP}: an explicit hypothesis stating that the discrete-logarithm relation admits a polynomial-time verifier in the formalized Turing-machine model.
+  \item \texttt{Hyp\_NP\_witness\_finder}: an explicit hypothesis stating that polynomial-time search-to-decision witness finding holds in the formalized model.
+\end{enumerate}
+\end{definition}
+
+Under these explicit hypotheses, the formalization proves four families of machine-checked conditional theorems:
+\begin{theorem}[Conditional Equivalences and Implication Chain]
+\label{thm:a2-chain}
+All hypotheses explicit:
+\begin{enumerate}
+  \item (\texttt{A2Semantics.lean}) Exact biconditional equivalences between the formalized \texttt{A2} predicate and polynomial-time one-wayness (\texttt{intended\_correspondence\_iffpoly}, \texttt{intended\_correspondence\_iffow}, \texttt{intended\_correspondence\_iffcore}, plus 32 additional locked correspondences).
+  \item (\texttt{A2FollowupSemantics.lean}) Generic-group $\sqrt{p}$ query barrier (\texttt{intended\_correspondence\_sqrt}), non-vacuity witness on $\F_7$ (\texttt{intended\_correspondence\_novac}), and refutation of \texttt{A2} under a hypothetical perfect polynomial-time inverter (\texttt{not\_A2\_of\_perfect\_poly\_inverter\_locked}).
+  \item (\texttt{A2ImplicationsSemantics.lean}, PR~\#24) The conditional implication
+  \[
+    \texttt{Hyp\_DL\_verifier\_in\_NP} \;\to\; \texttt{Hyp\_NP\_witness\_finder} \;\to\; \texttt{HardCurveGenerator} \;\to\; \mathrm{Consequence},
+  \]
+  locked by \texttt{intended\_correspondence\_a2pnp : formal\_claim\_a2pnp <-> paper\_claim\_a2pnp}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Each equivalence is proved in Lean~4 by explicit bidirectional transport between the repository's internal definitions and the independently transcribed paper vocabulary. For example, \texttt{intended\_correspondence\_a2pnp} translates each of the three explicit hypotheses via \texttt{dlVerifier\_iff}, \texttt{witnessFinder\_iff}, and \texttt{open\_iff}, and transports the conclusion via \texttt{pneNP\_iff}. Because all three antecedents remain open and unproved, the theorem is strictly conditional and establishes no unconditional complexity-class separation.
+\end{proof}
+
+In Lean~4 (\texttt{EllipticCurve\_y2\_x3\_x2\_12/A2ImplicationsSemantics.lean}), the lock reads verbatim:
+\begin{lstlisting}[style=lean]
+theorem intended_correspondence_a2pnp : formal_claim_a2pnp <-> paper_claim_a2pnp := by
+  unfold formal_claim_a2pnp paper_claim_a2pnp HardCurveGenerator
+  constructor
+  . intro h hDL hS hA2
+    exact (pneNP_iff).2
+      (h ((dlVerifier_iff).1 hDL) ((witnessFinder_iff).1 hS) ((open_iff).1 hA2))
+  . intro h hDL hS hA2
+    exact (pneNP_iff).1
+      (h ((dlVerifier_iff).2 hDL) ((witnessFinder_iff).2 hS) ((open_iff).2 hA2))
+\end{lstlisting}
+
+\section{Four Independent Truth Gate Semantics Locks}
+\label{sec:locks}
+
+Table~\ref{tab:ec-locks} audits all four Truth Gate semantics modules in \texttt{EllipticCurve\_y2\_x3\_x2\_12} at commit \texttt{695a94bb5b55}. Every single correspondence is proved by non-vacuous bidirectional transport (zero \texttt{intended\_correspondence := Iff.rfl} proofs).
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}llrl@{}}
+\toprule
+Semantics Module & CI Workflow & Correspondences & Status \\
+\midrule
+\texttt{Semantics.lean} & \texttt{truth-gate} & 1 (25-conjunct) & Non-vacuous PASS \\
+\texttt{A2Semantics.lean} & \texttt{a2-truth-gate} & 35 & Non-vacuous PASS \\
+\texttt{A2FollowupSemantics.lean} & \texttt{a2-followup-truth-gate} & 3 & Non-vacuous PASS \\
+\texttt{A2ImplicationsSemantics.lean} & \texttt{a2-implications-truth-gate} & 1 & Non-vacuous PASS \\
+\bottomrule
+\end{tabular}
+\caption{Audit of all four Truth Gate semantics locks at commit \texttt{695a94bb5b55}.}
+\label{tab:ec-locks}
+\end{table}
+
+\section{Reproducibility, Prior Work, and Limitations}
+\label{sec:repro}
+
+\begin{itemize}
+  \item \textbf{Repository:} \url{https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12}
+  \item \textbf{Commit SHA:} \texttt{695a94bb5b5528d507007ecbbde836525436fa1c}
+  \item \textbf{Lean Toolchain:} \texttt{leanprover/lean4:v4.22.0}
+  \item \textbf{Official CI Runs:} Kernel Certificate run \href{https://github.com/BenFrohman/EllipticCurve_y2_x3_x2_12/actions/runs/53237230361}{\texttt{53237230361}} (\texttt{AUDIT PASS: 459 theorems in 25 modules}, \texttt{35/35 source modules replayed}, \texttt{RESULT: 0 hits}, \texttt{NO-SKIP GUARD PASS}, \texttt{COVERAGE PASS}) plus all 7 companion workflows (8/8 \texttt{success}).
+\end{itemize}
+\paragraph{Prior work and versioning.} Extends Zenodo Concept DOI \href{https://doi.org/10.5281/zenodo.25012252}{10.5281/zenodo.25012252} (prior v1.1.2 record \href{https://doi.org/10.5281/zenodo.25373397}{10.5281/zenodo.25373397}) and complements~\cite{frohman2026four_record,frohman2026dks}.
+\paragraph{Limitations and scope.} Hypothesis~\texttt{A2} (\texttt{HardCurveGenerator}), \texttt{Hyp\_DL\_verifier\_in\_NP}, and \texttt{Hyp\_NP\_witness\_finder} are open, unproved hypotheses. Ongoing work in open PR~\#25 (\texttt{feat/tm2-polytime-comp}, including merged Milestone~2 PR~\#26) remains on a development branch and is not claimed discharged on \texttt{main}. No unconditional complexity-class separation is proved or claimed.
+
+\section*{Acknowledgments}
+Grok AI helped with scaffolding, LaTeX formatting, and verification scripting; it is not a co-author.
+
+\section*{License and Copyright}
+\copyright~2027 Benjamin Stanley Frohman. Paper licensed under CC BY 4.0; code licensed under Apache-2.0.
+
+\begin{thebibliography}{6}
+
+\bibitem{shoup1997}
+V.~Shoup, \textquotedblleft Lower bounds for discrete logarithms and related problems,\textquotedblright\ in \emph{Advances in Cryptology -- EUROCRYPT '97}, LNCS 1233, Springer, 1997, pp.~256--266.
+
+\bibitem{silverman2009}
+J.~H.~Silverman, \emph{The Arithmetic of Elliptic Curves}, 2nd ed., GTM 106, Springer, 2009.
+
+\bibitem{frohman2026a2}
+B.~S.~Frohman, \textquotedblleft Formalization of Elliptic Curve $y^2 = x^3 - x^2 - 12$ and Conditional Hypothesis A2,\textquotedblright\ Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.25373397}{doi:10.5281/zenodo.25373397} (Concept DOI: \href{https://doi.org/10.5281/zenodo.25012252}{10.5281/zenodo.25012252}).
+
+\bibitem{frohman2026four_record}
+B.~S.~Frohman, \textquotedblleft Unconditional Lean~4 Records and Bounds for Open Frontiers in Hodge, Clemens, and Elliptic Curves,\textquotedblright\ Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.24545484}{doi:10.5281/zenodo.24545484}.
+
+\bibitem{frohman2026dks}
+B.~S.~Frohman, \textquotedblleft The Double Kerr--Schild Ansatz over an Arbitrary Field: A Kernel-Certified Lean~4 Formalization,\textquotedblright\ Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.25865461}{doi:10.5281/zenodo.25865461}.
+
+\bibitem{demoura2021lean4}
+L.~de~Moura and S.~Ullrich, \textquotedblleft The Lean~4 Theorem Prover and Programming Language,\textquotedblright\ in \emph{Automated Deduction -- CADE 28}, LNCS 12699, Springer, 2021, pp.~625--635.
+
+\end{thebibliography}
+
+\end{document}
